@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.aux
+*.out
+*.log
+*.toc
+*.synctex.gz
+/topics/root-subgroup-invariants/b4/census.json
+/topics/root-subgroup-invariants/c4/census.json
+/topics/root-subgroup-invariants/c4/duality-comparison.json

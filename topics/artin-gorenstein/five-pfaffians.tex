@@ -1,0 +1,341 @@
+\documentclass[a4paper,reqno,12pt]{amsart}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1,T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}[SmallCapsFont={Times New Roman}]}
+    {\setmainfont{CMU Serif}[
+      Extension=.otf,
+      UprightFont=cmunrm,
+      BoldFont=cmunbx,
+      ItalicFont=cmunti,
+      BoldItalicFont=cmunbi]}
+\fi
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools,amscd}
+\usepackage[margin=23mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Пять пфаффианов и неограниченный дефект Эйлера}}
+\setlength{\emergencystretch}{3em}
+\tolerance=3500
+\hyphenation{диф-фе-рен-ци-аль-ных диф-фе-рен-ци-аль-ны-ми
+  диф-фе-рен-ци-ро-ва-ний диф-фе-рен-ци-ро-ва-ния диф-фе-рен-ци-ро-ва-ние
+  од-но-па-ра-мет-ри-че-ская од-но-па-ра-мет-ри-че-ских
+  горен-штей-но-вом горен-штей-но-вой горен-штей-но-вых
+  не-вы-рож-ден-ность не-вы-рож-ден-ной не-вы-рож-ден-на
+  гипер-пло-ско-стей гипер-по-верх-но-стей гипер-по-верх-но-сти
+  эк-ви-ва-ри-ант-ная эк-ви-ва-ри-ант-ной гра-ду-и-ро-ван-ных
+  до-пол-ни-тель-ных до-пол-ни-тель-ные ста-би-ли-за-то-ра
+  непо-сред-ствен-но ком-пен-си-ро-вать ав-то-мор-физ-мов}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Теорема}[section]
+\newtheorem{lemma}[theorem]{Лемма}
+\newtheorem{proposition}[theorem]{Предложение}
+\newtheorem{corollary}[theorem]{Следствие}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Определение}
+\newtheorem{example}[theorem]{Пример}
+\newtheorem{question}[theorem]{Вопрос}
+\newtheorem{conjecture}[theorem]{Гипотеза}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Замечание}
+\providecommand{\C}{}
+\renewcommand{\C}{\mathbb C}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Pn}{\mathbb P^n}
+\DeclareMathOperator{\len}{length}
+\DeclareMathOperator{\Soc}{Soc}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\edim}{edim}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Derdiag}{\Der_{\mathrm{diag}}}
+\newcommand{\soc}{\Soc}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\codim}{\operatorname{codim}}
+
+\title{Пять пфаффианов и неограниченный дефект Эйлера}
+\date{}
+\begin{document}
+\maketitle
+
+Пусть $P=\C[[x_1,\ldots,x_e]]$, $\p=(x_1,\ldots,x_e)$, $A=P/K$ --- конечномерная локальная алгебра с $K\subset\p^2$, $\m=\p A$, $\ell=\dim_\C A$. Здесь $\mu_A$ обозначает минимальное число образующих, $r=r(A)=\dim K/\p K$, $L=L_A$ --- образ $K\to A^e$, $f\mapsto(\partial_i f)_i$. Это $A$-подмодуль, поскольку $a\,df=d(af)$ modulo $K\widehat\Omega_P$. Положим $\lambda_A=\mu_A(L)$, $q=r-\lambda_A$, $h_j=\dim \m^j/\m^{j+1}$. Обозначение AG означает артинову горенштейнову алгебру. Запись $X^{[j]}=X^j/j!$ относится к обычному дифференцированию обратной системы. Обозначим через $\Delta_T=\dim\Der A-\ell-e+2-q$ превышение над целевой оценкой с поправкой $q$. В комплексе Кошуля на образах $x_i$ обозначим через $B_1(x;A)$ пространство границ первой степени. Для горенштейновой $A$ имеем
+\[
+ \dim B_1(x;A)=e\ell-(\ell-1)-r,\qquad \dim \m L=e\ell-\dim\Der A-\lambda_A.
+\]
+Действительно, первая дифференциальная стрелка имеет образ $\m$, а первая гомология равна $K/\p K$. Вторая формула следует из $\Omega_A=A^e/L$ и двойственности Фробениуса. Значит $\Delta_T=\dim B_1-\dim\m L-e+1$. Ниже вычисляется поправка в явном семействе без ограничения длины.
+
+\section{Глобальная оценка через Эйлера}
+
+\begin{theorem}\label{thm:euler-drift}
+Пусть $A=P/K$ горенштейнова, $K\subset\p^2$, $e\ge2$, $E=\sum x_i\partial_i$, $d_E=\dim(E(\p K)+\p K)/\p K$, $M=\m L$, $B=B_1(x;A)$. Имеется изоморфизм $(M+B)/B\simeq(E(\p K)+\p K)/\p K$. Следовательно
+\[
+ \Delta_T=\binom{e-1}{2}+b_E-d_E\ge\binom{e-1}{2}-d_E,
+\]
+где $b_E=\dim B/(B\cap M)-\binom{e}{2}$. В частности при $e=3$ условие $d_E\le1$ доказывает компенсацию при любой степени цоколя.
+\end{theorem}
+
+\begin{proof}
+По Лейбницу $M=\{df\bmod K\Omega_P:f\in\p K\}$. Если $df=0$ в $A^e$, то $Ef\in\p K$; отображение $df\mapsto Ef\bmod\p K$ корректно. Цикл является границей Кошуля тогда и только тогда, когда $Ef\in\p K$, по отождествлению $H_1(x;A)\simeq K/\p K$. Отсюда изоморфизм. Так как $M\subset\m^2 A^e$, линейные границы $x_ie_j-x_je_i$ сохраняются в $B/(B\cap M)$, значит $\dim M\le\dim B-\binom{e}{2}+d_E$. Подстановка $\Delta_T=\dim B-\dim M-e+1$ даёт формулу.
+\end{proof}
+
+Дефект $d_E$ не ограничен константой при фиксированных $e,r$: в семействе теоремы~\ref{thm:drift} имеем $d_E=a$ при произвольном $a\ge2$, одновременно с $b_E=4a-2$ и $\Delta_T=3a-1$.
+
+\section{Пфаффианное семейство с неограниченным дефектом Эйлера}
+
+\begin{theorem}\label{thm:drift}
+Пусть $a\ge2$, $s\ge2a+1$ и
+\[
+ F_{a,s}=X^{[s]}+Y^{[s]}+Z^{[s]}+X^{[a]}YZ,
+ \qquad A_{a,s}=\C[[x,y,z]]/\Ann(F_{a,s}).
+\]
+Тогда $e=3$, $r=5$, $\ell=3s+2a-3$ и
+\[
+ H(A_{a,s})=(1,3,[5]^{a-1},[3]^{s-a-1},1),
+ \qquad \dim\Der A_{a,s}=3s+5a-3,
+\]
+\[
+ q=0,\qquad d_E=a,\qquad b_E=4a-2,
+ \qquad\Delta_T=3a-1.
+\]
+Все дифференцирования имеют нулевую линейную часть.
+В частности, положительная градуировка невозможна.
+\end{theorem}
+
+\begin{proof}
+Рассмотрим пять соотношений
+\[
+ (g_1,\ldots,g_5)=
+ (xy^2,\ xz^2,\ x^{s-a}-yz,\ y^{s-1}-x^az,\ z^{s-1}-x^ay).
+\]
+Они аннулируют $F_{a,s}$. Из них следуют
+\[
+ yz=x^{s-a},\quad x^ay=z^{s-1},\quad x^az=y^{s-1},
+ \quad y^s=z^s=x^s,
+\]
+\[
+ x^{a+1}y=x^{a+1}z=y^2z=yz^2=0,
+ \quad x^{s+1}=y^{s+1}=z^{s+1}=0.
+\]
+Здесь $s-a\ge a+1$. Все мономы сводятся к
+\begin{equation}\label{core:drift-basis}
+ 1;\ x,\ldots,x^s;\ y,\ldots,y^{s-1};\ z,\ldots,z^{s-1};
+ \ x^iy,x^iz\quad(1\le i\le a-1).
+\end{equation}
+Их действия на $F_{a,s}$ независимы. Чистые производные имеют
+различные старшие чистые мономы. Смешанные производные дают
+различные $X^{[a-i]}Z$ и $X^{[a-i]}Y$ степеней не больше $a$;
+добавочные части чистых $x$-производных сопровождаются старшими
+чистыми степенями не меньше $s-a>a$. Поэтому
+$K=(g_1,\ldots,g_5)=\Ann(F_{a,s})$,
+\eqref{core:drift-basis} --- базис и $\Soc A=\C x^s$.
+Это также даёт длину и функцию Гильберта.
+
+Для полноты приведём минимальную кососимметрическую матрицу.
+Её верхние элементы, при индексах $1,\ldots,5$, равны
+\[
+\begin{array}{c|ccccc}
+ ij&12&13&14&15&23\\\hline
+ \Phi_{ij}&x^{a-1}-x^{s-2a-1}y^{s-3}z^{s-3}
+           &y^{s-2}&z&x^{s-2a}y^{s-3}&-z^{s-2}
+\end{array}
+\]
+\[
+\begin{array}{c|ccccc}
+ ij&24&25&34&35&45\\\hline
+ \Phi_{ij}&-x^{s-2a}z^{s-3}&-y&xy&-xz&-x^{s-2a+1}.
+\end{array}
+\]
+Все элементы лежат в $\p$, а знаковые пфаффианы равны $-g_i$
+тождественно над $P$. Поскольку $P/K$ конечномерна, высота $K$
+равна $3$. Критерий Бухсбаума--Айзенбуда~\cite{Diesel}
+даёт минимальную свободную резольвенту, следовательно $r=5$.
+
+Теперь вычислим все дифференцирования. Для
+$(u,v,w)=(D(x),D(y),D(z))$ условия имеют вид
+\begin{equation}\label{core:drift-system}
+\begin{aligned}
+ y^2u+2xyv&=0,\\
+ z^2u+2xzw&=0,\\
+ (s-a)x^{s-a-1}u-zv-yw&=0,\\
+ (s-1)y^{s-2}v-a x^{a-1}zu-x^aw&=0,\\
+ (s-1)z^{s-2}w-a x^{a-1}yu-x^av&=0.
+\end{aligned}
+\end{equation}
+Постоянные коэффициенты равны нулю. Обозначая коэффициент
+при базисном мономе $t$ через $u_t,v_t,w_t$, получаем следующую
+таблицу всех допустимых мономов:
+\[
+\begin{array}{c|l|c}
+ &\text{допустимые мономы}&\text{число}\\\hline
+ u&x^2,\ldots,x^s;\ y^{s-2},y^{s-1},z^{s-2},z^{s-1};
+       \ x^iy,x^iz\ (1\le i\le a-1)&s+2a+1\\
+ v&x^{s-a},\ldots,x^s;\ y^2,\ldots,y^{s-1};\ z^{s-1};
+       \ x^iy\ (1\le i\le a-1);\ x^{a-1}z&s+2a\\
+ w&x^{s-a},\ldots,x^s;\ z^2,\ldots,z^{s-1};\ y^{s-1};
+       \ x^iz\ (1\le i\le a-1);\ x^{a-1}y&s+2a.
+\end{array}
+\]
+На них остаются ровно $a+4$ связей:
+\begin{equation}\label{core:drift-relations}
+\begin{aligned}
+ u_{y^{s-2}}+2v_{x^{a-1}z}&=0,\\
+ u_{z^{s-2}}+2w_{x^{a-1}y}&=0,\\
+ v_{x^iy}+w_{x^iz}-(s-a)u_{x^{i+1}}&=0
+                      &&(1\le i\le a-1),\\
+ v_{z^{s-1}}+w_{y^{s-1}}-(s-a)u_{x^{a+1}}&=0,\\
+ w_{x^{s-a}}+a u_{xy}-(s-1)v_{y^2}&=0,\\
+ v_{x^{s-a}}+a u_{xz}-(s-1)w_{z^2}&=0.
+\end{aligned}
+\end{equation}
+
+Объясним исключение всех остальных коэффициентов.
+В первом уравнении \eqref{core:drift-system} чистые степени $y$
+убивают $u_{y^j}$, $1\le j\le s-3$; смешанные $x^iy$ и
+$z^{s-1}$ убивают $v_{x^i}$, $1\le i\le a-1$;
+чистые степени $x$ убивают $v_z$ и $v_{x^iz}$,
+$1\le i\le a-2$. Коэффициент при $x^s$ даёт первую связь
+\eqref{core:drift-relations}. Второе уравнение симметрично.
+
+В третьем уравнении $x^{s-a-1}u$ зависит только от
+$u_{x^i}$, $1\le i\le a+1$. Чистые степени $y,z$ убивают
+$w_{y^j},v_{z^j}$, $2\le j\le s-3$, и дают
+\[
+ w_{y^{s-2}}+v_{x^a}=0,\qquad
+ v_{z^{s-2}}+w_{x^a}=0.
+\]
+Чистые степени $x$ дают третью группу, четвёртую связь и
+$v_y+w_z=(s-a)u_x$.
+В четвёртом уравнении после этих исключений
+\[
+ y^{s-2}v=v_y y^{s-1}+v_{y^2}x^s,
+ \qquad x^{a-1}zu=u_x y^{s-1}+u_{xy}x^s,
+\]
+\[
+ x^aw=w_z y^{s-1}+\sum_{i=a}^{s-a}w_{x^i}x^{a+i}.
+\]
+Оно убивает $w_{x^i}$, $a\le i\le s-a-1$, даёт
+предпоследнюю связь и $(s-1)v_y=a u_x+w_z$.
+Пятое уравнение симметрично и дополнительно убивает
+$v_{x^i}$, $a\le i\le s-a-1$.
+В частности, промежуточные связи убивают $w_{y^{s-2}}$
+и $v_{z^{s-2}}$.
+Для оставшихся линейных коэффициентов
+\[
+ (s-a)u_x=v_y+w_z,\quad
+ (s-1)v_y=a u_x+w_z,\quad (s-1)w_z=a u_x+v_y.
+\]
+Следовательно $v_y=w_z$ и $s(s-a-2)u_x=0$.
+Так как $s-a-2\ge a-1>0$, линейная часть нулевая.
+Обратная подстановка таблицы и \eqref{core:drift-relations}
+проверяет достаточность.
+
+Связи независимы: их разрешают относительно
+$u_{y^{s-2}}$, $u_{z^{s-2}}$, $v_{x^iy}$,
+$v_{z^{s-1}}$, $w_{x^{s-a}}$, $v_{x^{s-a}}$.
+Поэтому
+\[
+ \dim\Der A=(s+2a+1)+2(s+2a)-(a+4)=3s+5a-3.
+\]
+Нулевая линейная часть исключает положительную градуировку.
+
+
+Докажем $q=0$. Начальная часть $dg_3$ имеет степень $1$,
+так что его постоянный коэффициент в зависимости modulo
+$\m L$ исчезает. При $a=2$ начальные $dx$-компоненты остальных
+четырёх дифференциалов равны $y^2,z^2,-2xz,-2xy$;
+они независимы, а $dx$-компонента $\m dg_3$ имеет порядок
+не меньше $s-a\ge3$. При $a>2$ сначала исчезают коэффициенты
+при $dg_1,dg_2$ благодаря $y^2,z^2$. Затем $dx$-компоненты
+$dg_4,dg_5$ в степени $a$ равны
+$-a x^{a-1}z,-a x^{a-1}y$ и независимы modulo $(y^2,z^2)$.
+Все $dx$-компоненты $\m dg_i$ либо лежат в этом идеале,
+либо имеют порядок не меньше $a+1$. Поэтому $\mu_A(L)=5$.
+
+Остаётся дефект Эйлера. В $P/\p K$ положим $c=s-a-2>0$.
+Однородные $g_1,g_2$ не дают вклада. Остальные генераторы
+эйлерова идеала имеют вид $c x_i x^{s-a}$,
+$c x_i y^{s-1}$, $c x_i z^{s-1}$.
+Равенства
+\[
+ x^ag_3-yg_4=x^s-y^s,\qquad
+ x^ag_3-zg_5=x^s-z^s
+\]
+дают $y^s=z^s=x^s$ уже в $P/\p K$.
+Кроме того, $x^{s-a}y,x^{s-a}z,xy^{s-1},xz^{s-1},
+zy^{s-1},yz^{s-1}$ лежат в $\p K$.
+Например,
+\[
+ x^{s-a}y=x^{s-2a}(x^ay-z^{s-1})+x^{s-2a}z^{s-1}
+                 \in\p K.
+\]
+Используя $x^s-y^s\in\p K$, получаем также $x^{s+1}\in\p K$.
+Значит эйлеров идеал имеет базис
+\[
+ x^{s-a+1},x^{s-a+2},\ldots,x^s.
+\]
+Независимость следует после проекции в $A$, поэтому $d_E=a$.
+Из формулы теоремы~\ref{thm:euler-drift} и уже доказанных
+$\dim\Der A,q$ получаем
+$\Delta_T=3a-1$, $b_E=4a-2$.
+\end{proof}
+
+\begin{corollary}\label{thm:five}
+Для $s\ge6$ и $F_s=X^{[s]}+Y^{[s]}+Z^{[s]}+X^2YZ$
+аполярная алгебра имеет
+\[
+ e=3,\quad r=5,\quad\ell=3s+1,\quad q=0,
+ \quad\dim\Der A_s=3s+7,
+\]
+\[
+ d_E=2,\qquad b_E=6,\qquad\Delta_T=5.
+\]
+Все её дифференцирования имеют нулевую линейную часть.
+\end{corollary}
+
+\begin{proof}
+Одновременное масштабирование переменных и умножение $F$ на
+ненулевую константу приводят коэффициент при $X^2YZ$ к $1/2$.
+Далее применяется теорема~\ref{thm:drift} с $a=2$.
+\end{proof}
+
+Таким образом $d_E$ не ограничен при фиксированных $e=3$, $r=5$
+и $h_j\le5$. В то же время избыток $\Delta_T=3a-1$
+растёт: неограниченность эйлеровой потери не является
+контрпримером численной оценке.
+
+\begin{thebibliography}{9}
+\bibitem{Diesel} S.~J.~Diesel.
+\emph{Irreducibility and dimension theorems for families of height~3 Gorenstein algebras}.
+Pacific J.~Math.~172 (1996), no.~2, 365--397.
+\href{https://msp.org/pjm/1996/172-2/pjm-v172-n2-p05-p.pdf}{Текст издателя}.
+\end{thebibliography}
+
+\end{document}

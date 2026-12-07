@@ -1,0 +1,321 @@
+\documentclass[a4paper,reqno,12pt]{amsart}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1,T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}[SmallCapsFont={Times New Roman}]}
+    {\setmainfont{CMU Serif}[
+      Extension=.otf,
+      UprightFont=cmunrm,
+      BoldFont=cmunbx,
+      ItalicFont=cmunti,
+      BoldItalicFont=cmunbi]}
+\fi
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools,amscd}
+\usepackage[margin=23mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Цокольные факторы и дифференцирования до степени цоколя четыре}}
+\setlength{\emergencystretch}{3em}
+\tolerance=3500
+\hyphenation{диф-фе-рен-ци-аль-ных диф-фе-рен-ци-аль-ны-ми
+  диф-фе-рен-ци-ро-ва-ний диф-фе-рен-ци-ро-ва-ния диф-фе-рен-ци-ро-ва-ние
+  од-но-па-ра-мет-ри-че-ская од-но-па-ра-мет-ри-че-ских
+  горен-штей-но-вом горен-штей-но-вой горен-штей-но-вых
+  не-вы-рож-ден-ность не-вы-рож-ден-ной не-вы-рож-ден-на
+  гипер-пло-ско-стей гипер-по-верх-но-стей гипер-по-верх-но-сти
+  эк-ви-ва-ри-ант-ная эк-ви-ва-ри-ант-ной гра-ду-и-ро-ван-ных
+  до-пол-ни-тель-ных до-пол-ни-тель-ные ста-би-ли-за-то-ра
+  непо-сред-ствен-но ком-пен-си-ро-вать ав-то-мор-физ-мов}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Теорема}[section]
+\newtheorem{lemma}[theorem]{Лемма}
+\newtheorem{proposition}[theorem]{Предложение}
+\newtheorem{corollary}[theorem]{Следствие}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Определение}
+\newtheorem{example}[theorem]{Пример}
+\newtheorem{question}[theorem]{Вопрос}
+\newtheorem{conjecture}[theorem]{Гипотеза}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Замечание}
+\providecommand{\C}{}
+\renewcommand{\C}{\mathbb C}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Pn}{\mathbb P^n}
+\DeclareMathOperator{\len}{length}
+\DeclareMathOperator{\Soc}{Soc}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\edim}{edim}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Derdiag}{\Der_{\mathrm{diag}}}
+\newcommand{\soc}{\Soc}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\codim}{\operatorname{codim}}
+
+\title{Цокольные факторы и дифференцирования до степени цоколя четыре}
+\date{}
+\begin{document}
+\maketitle
+
+Пусть $P=\C[[x_1,\ldots,x_e]]$, $\p=(x_1,\ldots,x_e)$, $A=P/K$ --- конечномерная локальная алгебра с $K\subset\p^2$, $\m=\p A$, $\ell=\dim_\C A$. Здесь $\mu_A$ обозначает минимальное число образующих, $r=r(A)=\dim K/\p K$, $L=L_A$ --- образ $K\to A^e$, $f\mapsto(\partial_i f)_i$. Это $A$-подмодуль, поскольку $a\,df=d(af)$ modulo $K\widehat\Omega_P$. Положим $\lambda_A=\mu_A(L)$, $q=r-\lambda_A$, $h_j=\dim \m^j/\m^{j+1}$. Обозначение AG означает артинову горенштейнову алгебру.
+Пусть $V=\m/\m^2$, $s=\max\{j:\m^j\ne0\}$, $K^*\subset\Sym V$ --- начальный однородный идеал, $C_j=\{c\in\Sym^jV:\partial_i c\in K^*_{j-1}\ \forall i\}$ и $c_j=\dim C_j$. При обратных системах используется обычное дифференцирование по двойственным переменным. Для горенштейновой $A$ пишем $\kappa=\dim\ker(d:A\to\Omega_A)$ и $\dim\Der A=\dim\Omega_A$ по двойственности Фробениуса. Сравниваются оценки
+\begin{align}
+ \dim\Der A&\ge\ell+e-2,\label{eq:S}\tag{S}\\
+ \dim\Der B&\ge\dim B+r(B)-2,\qquad B=A/\Soc A,\quad e\ge2.\label{eq:T}\tag{T}
+\end{align}
+Через $\delta_S(A)$ и $\delta_T(B)$ обозначаются разности левой и правой частей соответствующих неравенств; $\Delta_T=\delta_S(A)-q$. Для $t=\binom {t_j}{j}+\cdots+\binom{t_i}{i}$ в единственном разложении Маколея с $t_j>\cdots>t_i\ge i$ пишем $t^{\langle j\rangle}=\binom{t_j+1}{j+1}+\cdots+\binom{t_i+1}{i+1}$. Тексты ниже дают рабочие доказательства для указанных классов.
+
+\section{Точная последовательность примитивных классов и гипотеза T}
+
+\begin{lemma}\label{lem:primitive}
+Пусть $A=P/K$ --- локальная артинова $\C$-алгебра, $K\subset\p^2$. Положим $T=\{f\in\p^3:df\in K\Omega_P\}$, $U=T\cap\p K$, $Q=\ker(K/\p K\to L/\m L)$. Имеется точная последовательность
+\[
+ 0\to Q\to T/U\to\ker(d:A\to\Omega_A)/\C\to0.
+\]
+В частности $\dim(T/U)=q+\kappa-1$, где $\kappa=\dim\ker d$. Горенштейновость не нужна.
+\end{lemma}
+
+\begin{proof}
+Отображение $K/\p K\to L/\m L$ корректно и сюръективно, $\dim Q=q$. Для $a\in\ker d$ поднятие $f_0$ удовлетворяет $df_0=\sum a_j dg_j$ modulo $K\Omega_P$; замена $f=f_0-\sum a_jg_j$ даёт $df\in K\Omega_P$. После вычитания константы $f$ имеет порядок $\ge3$. Ядро $T\to\ker d/\C$ равно $T\cap K$. Образ $T\cap K$ в $K/\p K$ есть в точности $Q$: класс в $Q$ примитивизуется вычитанием $\sum a_jg_j$ с $a_j\in\p$. Ядро этого отображения --- $U$.
+\end{proof}
+
+Пусть теперь $A$ горенштейнова степени цоколя $s\ge3$, $e\ge2$. Цокольная лемма $\p^{s+1}\subset\p K$ следует из $r(A/\Soc A)=r(A)+1$ (теорема~\ref{thm:teter-formula} ниже). Если $f\in T\cap\p^s$, то $E(f)\in\p K$ и $E(f)-sf\in\p^{s+1}$, поэтому $T\cap\p^s\subset U$. Фильтрация $T/U$ имеет слои $j=3,\dots,s-1$, каждый --- фактор подпространства $C_j=\{c\in\Sym^j V:\partial_ic\in K^*_{j-1}\}$. Следовательно $\kappa-1+q\le\sum_{j=3}^{s-1}c_j$. При $s=4$ это $\kappa-1+q\le c_3$. При $s=2$ или $s=3$ получаем $q=0$, $\kappa=1$.
+
+\begin{lemma}\label{lem:H-c3}
+Для любой локальной артиновой $\C$-алгебры
+\[
+ \dim(\Omega_A/dA)\ge\binom{e}{2}+e h_2-\binom{e+2}{3}+c_3.
+\]
+\end{lemma}
+
+\begin{proof}
+Сюръекция на $B=A/\m^3$; степень $2$ пространства $\Omega_B/dB$ равна $\Lambda^2 V$, степень $3$ --- коядру $d:\Sym^3 V\to(\Sym^2 V/K^*_2)\otimes V$. Его ядро равно $C_3$. Элементы $V\,dK^*_2$ избыточны modulo $K^*_2\otimes V+d\Sym^3 V$ по тождеству $d(\xi q)=\xi dq+q d\xi$.
+\end{proof}
+
+\begin{theorem}\label{thm:teter-formula}
+Пусть $A$ горенштейнова, $e\ge2$, $B=A/\Soc A$. Тогда $r(B)=r(A)+1$ и
+\[
+ \dim\Der B=\dim\Der A-e+\lambda_A,\qquad \lambda_A=\mu_A(L_A).
+\]
+Следовательно $\delta_T(B)=\delta_S(A)-q(A)$. Если $A$ положительно градуирована, то $\lambda_A=r_A$, $q=0$ и
+\[
+ \dim\Der B\ge\dim B+r(B)-2+\binom{e-1}{2}.
+\]
+В частности, все цокольные факторы положительно градуированных AG удовлетворяют~\eqref{eq:T}.
+\end{theorem}
+
+\begin{proof}
+Сначала $r(B)=r_A+1$. Применяем $\Tor^P(-,\C)$ к $0\to S\to A\to B\to0$. Фрагмент
+\[
+ \Tor_1^P(S,\C)\to\Tor_1^P(A,\C)\to\Tor_1^P(B,\C)\to\C\to0
+\]
+имеет нулевую первую стрелку: горенштейново спаривание и самодвойственность Кошуля отождествляют её двойственную с отображением гомологий степени $e-1$, индуцированным $A\to\C$. Оно нулевое, так как $\Lambda^i V\to V\otimes\Lambda^{i-1}V$ инъективно при $i>0$ в характеристике нуль (после внешнего умножения --- умножение на $i$). Из равенства размерностей $\p I=\p K$ для $I=K+(s)$.
+
+Дифференцирование $A\to B$ сохраняет максимальный идеал. Иначе постоянная часть $\delta$ и линейная форма $v$ с $\delta(v)\equiv1$ дают поле $E=v\delta$, сохраняющее $K$, с $E(s_0)=-s_0$ для цокольного образующего $s_0$: равенство $\p I=\p K$ даёт $v s_0\in\p K$ и $\delta(\p K)\subset K$, поэтому $0=\delta(vs_0)=s_0+E(s_0)$ в $A$. Линейная часть $E$ --- проектор ранга $1$ со спектром $\{1,0,\dots,0\}$; на слоях $\mathrm{gr}_\m^j A$ собственные значения неотрицательны, противоречие.
+
+Выберем минимальные соотношения $g_1,\dots,g_r$. Якобиево отображение $J:A^e\to A^r$ имеет транспонированное с образом $L_A$. Горенштейново спаривание даёт $\dim(\im J\cap S^r)=\lambda_A$. Положим $U'=J^{-1}((\Soc A)^r)$. Его размерность равна $\dim\Der A+\lambda_A$. Любой вектор из $U'$ задаёт поле $A\to B$ со значениями на образующих в $\m_B$. Прообраз его коэффициентов в $A$ поэтому лежит в $\m_A^e$. На цокольном образующем, представимом многочленом из $\p^s$, такое поле принимает нулевое значение в $B$, где $\m_B^s=0$. Значит это дифференцирование $B$. Обратно, поднятие значений любого поля $B$ на образующих до $A$ принадлежит $U'$. Ядро проекции $U'\to\Der B$ состоит из всех $e$-наборов цокольных элементов, откуда $\dim\Der B=\dim\Der A+\lambda_A-e$.
+
+Если $A$ положительно градуирована, свёртка предполагаемой зависимости $\sum c_j dg_j\in\m L_A$ с взвешенным Эйлером даёт $\sum c_j d_j g_j\in\p K$, откуда $c_j=0$ и $\lambda_A=r_A$. Эйлерово поле также даёт $\ker d=\C$, а сюръекция $\Omega_A/dA\to\Lambda^2 V$ --- оценку $\dim\Der A\ge \ell-1+\binom{e}{2}$.
+\end{proof}
+
+\begin{proposition}\label{core:teter-fiber-product}
+Пусть $A_i$ --- локальные горенштейновы алгебры,
+$\Soc A_i\subset\m_{A_i}^2$, и $B_i=A_i/\Soc A_i$.
+Для $B=B_1\times_{\C}B_2$ положим
+$\delta_T(B)=\dim\Der B-\dim B-r(B)+2$.
+Тогда
+\[
+ \delta_T(B)=\delta_T(B_1)+\delta_T(B_2)+e_1e_2-1.
+\]
+В частности, гипотеза~\eqref{eq:T} сохраняется при такой операции.
+\end{proposition}
+
+\begin{proof}
+Горенштейново спаривание даёт
+$\Soc B_i=\Ann_{A_i}(\m_{A_i}^2)/\Soc A_i$ размерности $e_i$.
+Дифференцирование $B$ состоит из двух дифференцирований факторов
+и двух смешанных отображений
+$\m_{B_i}/\m_{B_i}^2\to\Soc B_j$, $i\ne j$:
+это следует непосредственно из правила Лейбница на
+$\m_{B_1}\m_{B_2}=0$. Поэтому
+\[
+ \dim\Der B=\dim\Der B_1+\dim\Der B_2+2e_1e_2.
+\]
+В минимальном представлении к соотношениям двух факторов добавляются
+$e_1e_2$ независимых смешанных квадрик, а
+$\dim B=\dim B_1+\dim B_2-1$.
+Подстановка доказывает формулу.
+\end{proof}
+
+\section{Компенсация для всех горенштейновых алгебр с \texorpdfstring{$\mathfrak m^5=0$}{m^5=0}}
+
+\begin{theorem}\label{thm:m5}
+Пусть $A$ --- локальная артинова горенштейнова $\C$-алгебра, $e\ge1$ и $\m^5=0$. Тогда $\dim\Der A\ge \ell+e-2+q$. В частности выполнены~\eqref{eq:S} и, при $e\ge2$, соответствующая~\eqref{eq:T} для $A/\Soc A$.
+\end{theorem}
+
+Для $e=1$ алгебра криволинейна, $q=0$, $\dim\Der=\ell-1$. При $e\ge2$ и степени цоколя $\le3$ лемма~\ref{lem:primitive} даёт $q=0$, $\kappa=1$, откуда $\dim\Der A\ge \ell-1+\binom{e}{2}\ge \ell+e-2$. Далее степень цоколя равна $4$ и $e\ge2$.
+
+\subsection{Объединённая оценка двух потерь}
+
+Горенштейнова двойственность: $\dim\Der A=\dim\Omega_A=\ell-\kappa+\dim H$, $H=\Omega_A/dA$. При степени цоколя $4$ имеем $\kappa-1+q\le c_3$. Лемма~\ref{lem:H-c3} даёт
+\begin{equation}\label{eq:m5-main}
+ \Delta_T\ge\binom{e-1}{2}+e h_2-\binom{e+2}{3}.
+\end{equation}
+Одно пространство $C_3$ одновременно ограничивает обе потери и входит с тем же коэффициентом в нижнюю оценку числа форм. Это доказывает компенсацию при $e=2$, $h_2\ge2$; $e=3$, $h_2\ge3$; $e=4$, $h_2\ge5$.
+
+Оценка~\eqref{eq:m5-main} --- случай $s=4$ общей струйной оценки (теорема~\ref{thm:jet}).
+
+\subsection{Малые \texorpdfstring{$h_2$}{h2} при \texorpdfstring{$e=2$}{e=2} и \texorpdfstring{$e=3$}{e=3}}
+
+При $e=2$ остался $h_2=1$. Выберем $x$ с $x^4\neq0$. Тогда $\m^2=(x^2)$; замена второй образующей даёт $xy=0$, $y^2=cx^4$ с $c\neq0$ (иначе второй цокольный элемент). После масштабирования: $xy=0$, $y^2=x^4$, $x^5=0$, положительные веса, $q=0$, и~\eqref{eq:S} следует из градуированной оценки теоремы~\ref{thm:teter-formula}.
+
+При $e=3$, если $h_2\le2$, то $h_3\le2$ по Маколею. При $h_3=1$ оценка $q\le h_3^{\langle3\rangle}-1$ даёт $q=0$; сама~\eqref{eq:S} при $e\ge3$ уже следует из $\kappa\le2$ и $\dim H\ge\binom{e}{2}$ (см.\ ниже §\ref{subsec:e-ge-5}). Остаётся $H=(1,3,2,2,1)$.
+
+\begin{lemma}
+Любая локальная артинова горенштейнова $\C$-алгебра с $H=(1,3,2,2,1)$ имеет обратную систему одного из видов $F=X^4+Y^4+Z^2$ или $F=X^3Y+aY^3+Z^2$. Оба вида положительно взвешенно однородны, следовательно $q=0$.
+\end{lemma}
+
+\begin{proof}
+Поскольку $h_3=2$, после линейной замены $F_4$ существенна ровно в $X,Y$. Ранг среднего катализанта равен $2$ (иначе Маколей). Интегрирование аполярной квадрики даёт $F_4=X^4+Y^4$ или $X^3Y$. Начальные квадрики $K$ совпадают с $\Ann(F_4)_2$. Формальное поле $\delta=\sum q_i(x)\partial_i$ степени $d\ge2$ действует на двойственной стороне оператором $\sum X_i(q_i\circ F)$ и понижает степень на $d-1$. При $d=2$ доступное пространство кубических изменений устраняет $F_3$ целиком для $X^4+Y^4$ и оставляет лишь $aY^3$ для $X^3Y$. При $d=3,4$ устраняются квадратичные члены кроме $cZ^2$ и все линейные. Коэффициент $c\neq0$ (иначе $\edim=2$). Веса $(1,1,2)$ или $(4,6,9)$ положительны; для взвешенно однородного идеала $q=0$ по взвешенному Эйлеру.
+\end{proof}
+
+\subsection{Четыре переменные}
+
+Диапазон $h_3\le3$ закрыт оценкой $q$ через Маколея вместе с~\eqref{eq:S} при $e\ge3$. Пусть $h_3=4$. Старшая квартика существенна во всех четырёх переменных, $h_2$ равен рангу среднего катализанта (каждая аполярная квадрика поднимается в $K$). Возможность $H=(1,4,3,4,1)$ исключается: для ненулевой $\xi$ фактор $C/(0:\xi)$ имел бы $H=(1,b,b,1)$, а $C/(\xi)$ --- $H=(1,3,3-b,4-b,0)$, что нарушает Маколей. При $h_2\ge5$ применяем~\eqref{eq:m5-main}. Остаётся $H=(1,4,4,4,1)$.
+
+\begin{lemma}[центр квартики]\label{lem:quartic-center}
+При $H=(1,4,4,4,1)$ выполнена компенсация.
+\end{lemma}
+
+\begin{proof}
+Пусть $T$ --- поляризация $F_4$, $Z(T)$ --- центр, $z=\dim Z(T)$. Докажем сначала $q\le z-1$. Обозначим через $I_d$ степень $d$ однородного аполярного идеала $\Ann(F_4)$, а через $P_d$ --- пространство однородных операторов степени $d$. Каждый $c_3\in I_3$ можно поднять до $c_3+c_4\in K$, отменив константу $c_3\circ F_3$ подходящим $c_4\in P_4$. Поскольку $\p^5\subset\p K$, получаем $P_1I_3\subset\p K\cap P_4$. Уже установленная редукция примитивных минимальных классов к чистым соотношениям степени четыре поэтому даёт
+\[
+ q\le\dim I_4/(P_1I_3)=\dim\mathcal C(F_4)-1,
+ \quad
+ \mathcal C(F_4)=\{G_4:\partial_iG_4\in\Span(\partial_jF_4)\text{ для всех }i\}.
+\]
+Последнее равенство следует из аполярного спаривания. Так как $F_4$ существенна во всех переменных, равенство $\nabla G_4=M\nabla F_4$ однозначно определяет $M$; условие интегрируемости эквивалентно принадлежности транспонированного оператора центру $Z(T)$. Следовательно $\dim\mathcal C(F_4)=z$.
+
+По теореме Гордана--Нётера~\cite{BFP} для существенной формы в четырёх переменных существует $v$ с невырожденной $b_v(u,w)=T(u,w,v,v)$. Отображение $Z(T)\to V$, $a\mapsto av$, инъективно: если $av=0$, то $b_v(au,w)=0$ для всех $u,w$, значит $a=0$. Поэтому $z\le4$. При $z\le3$ имеем $q\le2$, а $\dim H\ge\binom{4}{2}=6$ и $\kappa\le2$ дают $\delta_S\ge2$.
+
+При $z=4$ отождествим $V$ с $R=Z(T)$ через $v\leftrightarrow1_R$. Перенос центральных операторов между слотами $T$ показывает, что $R$ --- коммутативная ассоциативная алгебра с единицей. Функционал $\tau(a)=T(av,v,v,v)$ задаёт невырожденное спаривание $\tau(ab)=b_v(av,bv)$, $F_4(a)=\tau(a^4)$, и $R$ --- четырёхмерная алгебра Фробениуса. Ядро среднего катализанта совпадает с ядром умножения $\Sym^2 R\to R$: оба условия эквивалентны $\tau(\mu(Q)cd)=0$ для всех $c,d\in R$, а невырожденность спаривания позволяет взять $d=1_R$. Поэтому
+\[
+ B=A/\m^3\simeq\C\oplus tR\oplus t^2R,
+ \qquad (ta)(tb)=t^2ab,\qquad B_+^3=0.
+\]
+В степени три пространство $(\Omega_B/dB)_3$ порождается символами $[a,b]=t^2a\,d(tb)$ с отношениями
+\[
+ \sum_j([ca_j,b_j]+[cb_j,a_j])=0
+ \quad\text{при }\sum_j a_jb_j=0,
+ \qquad [ab,c]+[ac,b]+[bc,a]=0.
+\]
+Это производные квадратичных соотношений, умноженные на элементы степени один, и производные всех кубических произведений. Отображение
+\[
+ \Phi([a,b])=a\,d_Rb-\tfrac13d_R(ab)
+\]
+сохраняет первый тип отношений, поскольку
+\[
+ \Phi([ca,b]+[cb,a])
+ =\tfrac13c\,d_R(ab)-\tfrac23ab\,d_Rc,
+\]
+и второй тип, поскольку сумма образов равна $d_R(abc)-d_R(abc)=0$. Оно сюръективно: $\Phi([a,b]-[ab,1_R])=a\,d_Rb$. Здесь второй аргумент $1_R$ обозначает элемент $t1_R$ степени один в $B$.
+
+Если $R$ неприведена, то $\Omega_R\ne0$: у неприведённого локального фактора $R'$ с максимальным идеалом $\mathfrak n$ имеем $\Omega_{R'}\otimes_{R'}\C\simeq\mathfrak n/\mathfrak n^2\ne0$. Вместе со слоем $(\Omega_B/dB)_2\simeq\Lambda^2 V$ сюръекция $\Phi$ даёт $\dim H\ge7$, $\delta_S\ge3\ge q$.
+
+Если $R$ приведена, то $R\simeq\C^4$ и после масштабирования $F_4=\sum X_i^4/24$. Квадратичные замены устраняют кубики с повторяющейся переменной; замены более высоких степеней устраняют младшие члены. Остаётся $F=\sum X_i^4/24+\sum_{|E|=3}c_E\prod_{i\in E}X_i$. При отсутствии рёбер $q=0$ по градуировке. При наличии рёбер любые два трёхэлементных подмножества четырёх вершин пересекаются, поэтому связных компонент с рёбрами ровно одна, и формула гиперграфового семейства (предложение~\ref{prop:hypergraph}) даёт $q=k-1=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:hypergraph}
+Для обратной системы $F=\frac1{24}\sum_{i=1}^e X_i^4+\sum_{\{i,j,k\}\in E}c_{ijk}X_iX_jX_k$ с непустым множеством рёбер $E$, ненулевыми коэффициентами, $k$ связными компонентами, содержащими ребро, и $l$ изолированными вершинами,
+\[
+ \ell=3e+2,\quad r=\binom{e}{2}+k+l-1,\quad \lambda_J=\binom{e}{2}+l,\quad q=k-1,
+\]
+\[
+ \dim\Der A=\tfrac{e(e+5)}{2},\qquad \delta_S=\tfrac{e(e-3)}{2}\ge k-1.
+\]
+\end{proposition}
+
+\begin{proof}
+Базис: $1$, $x_i$, $u_i=x_i^2$, $v_i=x_i^3$, общий $s=x_i^4$. Основные соотношения $p_{ij}=x_ix_j-\sum_{k\neq i,j}c_{ijk}x_k^3$ независимы в $I/\m I$ по квадратичным частям. В степени четыре отождествление чистых четвёртых степеней происходит в пределах ребра, поэтому остаётся $k+l-1$ дополнительных минимальных соотношений. Классы $w_i=[v_i dx_i]$ зануляются на неизолированных вершинах (три перестановки $c_{ijk}(w_i+w_j-3w_k)=0$) и независимы для изолированных; вместе с $\binom{e}{2}$ классами $dp_{ij}$ это даёт $\lambda_J$. Линейная часть каждого $D$ диагональна; при наличии ребра $a=0$. Остаются $D(x_i)=b_iu_i+\sum_j h_{ij}v_j+z_is$ с независимыми условиями $h_{ij}+h_{ji}=3\sum_k c_{ijk}b_k$, откуда $\dim\Der=e(e+5)/2$.
+\end{proof}
+
+\subsection{Размерности \texorpdfstring{$e\ge5$}{e≥5}}\label{subsec:e-ge-5}
+
+\begin{lemma}
+При $\m^5=0\neq\m^4$ и $e\ge2$ имеем $\kappa\le2$ и $\dim\Der A\ge \ell-2+\binom{e}{2}$. Также $q\le t^{\langle3\rangle}-1$, где $t=\dim\m^3/\m^4\le e$.
+\end{lemma}
+
+\begin{proof}
+Каждый $a\in\ker d$ имеет поднятие $f$ с $df\in K\Omega_P$; тогда $f$ не содержит членов степеней $1$ и $2$, то есть $\ker d\subset\C+\m^3$. Для $v\in\m$ построим $D_v\in\Der A$ с $D_v(a)=3va$ на $\m^3$. Поле $vE$ имеет ошибку на квадратичных соотношениях, являющуюся функционалом $K_2^*\to\Soc A$. Совершенное спаривание $(\m/\m^2)\times(\Ann(\m^2)/\Soc)\to\Soc$ позволяет отменить любой такой функционал поправкой $\delta_c$ со значениями в $\Ann(\m^2)$. Тогда $D_v=vE+\delta_c$ сохраняет $K$ и на $\m^3$ совпадает с $3v$. Если $a\in\ker d\cap\m^3$, то $D_v(a)=0$ для всех $v$, значит $a\in\Soc A$ и $\kappa\le2$. Сюръекция $H\to\Lambda^2(\m/\m^2)$ даёт $\dim H\ge\binom{e}{2}$.
+
+Цокольная лемма даёт $\p^5\subset\p K$. Класс в $Q$ имеет примитивного представителя $f=f_3+f_4+h$, $h\in\p^5$; свёртка с $E$ даёт $[f]=-[f_4]/3$ в $K/\p K$. Пространство $(K\cap\p^4)/(\p K\cap\p^4)$ вкладывается в $p^4/(\p K\cap\p^4)$, а последнее имеет размерность $\le t^{\langle3\rangle}$ по Маколею~\cite{Mac}. Образ на $\m^4$ одномерен, поэтому $q\le t^{\langle3\rangle}-1$. Инъекция $\m^3/\m^4\to\Hom(\m/\m^2,\Soc)$ даёт $t\le e$.
+\end{proof}
+
+Запас оценки над~\eqref{eq:S} равен $\binom{e-1}{2}-1$. Достаточно $e^{\langle3\rangle}\le\binom{e-1}{2}$. При $e=5$ имеем $5^{\langle3\rangle}=6=\binom{4}{2}$. При $e\ge6$ рост Маколея даёт $e^{\langle3\rangle}\le e(e-3)/2=\binom{e-1}{2}-1$. Вместе с малыми случаями это доказывает теорему~\ref{thm:m5}.
+
+\section{Струйная оценка и включение \texorpdfstring{$\ker d\subset\mathbb C+\mathfrak m^4$}{ker d ⊂ C+m^4}}
+
+\begin{theorem}\label{thm:jet}
+Для горенштейновой $A$ степени цоколя $s\ge3$ и $e\ge2$
+\[
+ \Delta_T\ge e\cdot\dim(A/\m^{s-1})-\binom{e+s-1}{s-1}-e+2.
+\]
+При $s=4$ это~\eqref{eq:m5-main}; при $s=5$
+\[
+ \Delta_T\ge\binom{e-1}{2}+e(h_2+h_3)-\binom{e+2}{3}-\binom{e+3}{4}.
+\]
+Правая часть может быть отрицательной; оценка достаточна, но не необходима.
+\end{theorem}
+
+\begin{proof}
+Оператор $\partial:P/\p^s\to(A/\m^{s-1})^e$ имеет коядро $\Omega_B/dB$ для $B=A/\m^{s-1}$ и $\dim\ker\partial-1\ge\kappa-1+q$, поскольку образ $T$ в $P/\p^s$ лежит в $\ker\partial$ и $T\cap\p^s\subset U$. Теорема о ранге даёт $\dim(\Omega_B/dB)-(\kappa-1+q)\ge e\cdot\len B-\dim(P/\p^s)+1$. Сюръекция $\Omega_A/dA\to\Omega_B/dB$ и двойственность завершают оценку.
+\end{proof}
+
+\begin{lemma}
+Для любой локальной артиновой $\C$-алгебры $A=P/K$ с $K\subset\p^\nu$ имеем $\ker d\subset\C+\m^{\nu+2}$. В частности при $\nu=2$ выполнено $\ker d\subset\C+\m^4$, без горенштейновости.
+\end{lemma}
+
+\begin{proof}
+Примитивное поднятие $f$ элемента $\ker d$ имеет порядок $\ge\nu+1$. Производные начального члена $f_{\nu+1}$ лежат в $K^*_\nu$, поэтому по Эйлеру $f_{\nu+1}\in K^*_{\nu+1}$. Вычитание элемента $K$ даёт представитель порядка $\ge\nu+2$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BFP} D.~Bricalli, F.~F.~Favale, G.~P.~Pirola.
+\emph{A theorem of Gordan and Noether via Gorenstein rings}.
+Selecta Math.~29 (2023), article~74.
+\href{https://arxiv.org/abs/2201.07550}{arXiv:2201.07550}.
+\bibitem{Mac} J.~C.~Migliore.
+\emph{The geometry of Hilbert functions}.
+\href{https://arxiv.org/abs/math/0502145}{arXiv:math/0502145}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,474 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{DejaVu Serif}{\setmainfont{DejaVu Serif}}{\setmainfont{Times New Roman}}
+\IfFontExistsTF{DejaVu Sans}{\setsansfont{DejaVu Sans}}{\setsansfont{Arial}}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\usepackage{microtype,booktabs,fancyhdr,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Усиленная гипотеза Кристоферсена для алгебр с m^4=0}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily Усиленная гипотеза Кристоферсена при $\mathfrak m^4=0$}
+
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{4em}\tolerance=5000
+\newcommand{\C}{\mathbb C}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Soc}{\operatorname{Soc}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\edim}{\operatorname{edim}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rad}{\operatorname{rad}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Теорема}[section]
+\newtheorem{lemma}[theorem]{Лемма}
+\newtheorem{proposition}[theorem]{Предложение}
+\newtheorem{corollary}[theorem]{Следствие}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Замечание}
+\begin{document}
+\begin{center}
+{\Large\bfseries Усиленная гипотеза Кристоферсена\\[4pt] для локальных алгебр с $\mathfrak m^4=0$}\par
+\vspace{8pt}
+{\large Самодостаточное доказательство}\par
+\vspace{6pt}
+
+\end{center}
+
+\begin{abstract}
+Пусть $A$ --- конечномерная коммутативная алгебра над $\C$ с единственным максимальным идеалом $\m$ (такие алгебры называются локальными), причём произведение любых четырёх элементов из $\m$ равно нулю: $\m^4=0$. Обозначим через $n$ размерность $A$ как векторного пространства, через $e$ --- минимальное число образующих идеала $\m$, а через $\Der A$ --- пространство дифференцирований алгебры $A$, то есть линейных отображений $D\colon A\to A$ с $D(ab)=D(a)\,b+a\,D(b)$. Мы доказываем неравенство
+\[
+ \dim\Der A\ \ge\ n+e-2 .
+\]
+Оно сильнее гипотезы Кристоферсена ($\dim\Der A\ge n-1$) на $e-1$. Алгебра не обязана быть горенштейновой или градуированной, на её функцию Гильберта ограничений нет. Если $e\ge3$ и $\dim\m^3\ge3$, оценка улучшается ещё на единицу. Улучшить её в целом нельзя: она достигается на явном семействе алгебр с непрерывными параметрами. Доказательство элементарно: достаточно много линейно независимых дифференцирований выписывается явными формулами, и для них проверяется правило Лейбница. Что происходит при $\m^4\ne0$, здесь не обсуждается.
+\end{abstract}
+
+\section{Что доказывается}
+
+\subsection*{Понятия и обозначения}
+
+Все алгебры ниже коммутативны, ассоциативны, с единицей и конечномерны над $\C$. Алгебра $A$ \emph{локальна}, если у неё единственный максимальный идеал $\m$; тогда $A=\C\cdot1\oplus\m$, и $\m$ нильпотентен. Через $\m^k$ обозначается линейная оболочка произведений $k$ элементов из $\m$, так что условие $\m^4=0$ означает: любое произведение четырёх элементов из $\m$ равно нулю. Примеры: $\C[x_1,\dots,x_e]/(x_1,\dots,x_e)^4$ (все одночлены степени $\ge4$ приравнены нулю); $\C[x,y,z]\big/\bigl((x^2+yz,\ y^2+2xz,\ z^2+3xy)+(x,y,z)^4\bigr)$; алгебры $A_k$ из §\ref{sec:sharp}.
+
+\begin{itemize}
+\item $n=\dim_\C A$ --- размерность (``длина'') алгебры.
+\item $e=\dim_\C\m/\m^2$ --- \emph{вложенная размерность}. По лемме Накаямы это наименьшее число образующих идеала $\m$, то есть наименьшее число переменных, через которые $A$ записывается как фактор алгебры многочленов.
+\item $h_i=\dim\m^i/\m^{i+1}$ --- значения \emph{функции Гильберта} $H=(h_0,h_1,h_2,\dots)$. При $\m^4=0$ она имеет вид $H=(1,e,r,t)$, где $r=\dim\m^2/\m^3$, $t=\dim\m^3$, и $n=1+e+r+t$.
+\item $\Der A$ --- пространство (над $\C$) дифференцирований $D\colon A\to A$, то есть линейных отображений с правилом Лейбница $D(ab)=D(a)b+aD(b)$. Это алгебра Ли группы автоморфизмов $\operatorname{Aut}A$. Пример: у $A=\C[t]/(t^n)$ дифференцирование определяется элементом $D(t)\in\m$, поэтому $\dim\Der A=n-1$.
+\item $\Soc A=\{a\in A:\ a\m=0\}$ --- \emph{цоколь}. Алгебра $A$ \emph{горенштейнова}, если $\dim\Soc A=1$. Она \emph{градуирована} (стандартно), если $A=\bigoplus_{i\ge0}A_i$ с $A_iA_j\subset A_{i+j}$, $A_0=\C$, и $A$ порождена $A_1$; тогда есть \emph{эйлерово дифференцирование} $E(a)=i\,a$ при $a\in A_i$.
+\end{itemize}
+
+\subsection*{Формулировки}
+
+Гипотеза Кристоферсена утверждает, что для любой локальной алгебры $A$ длины $n$
+\[
+ \dim\Der A\ge n-1 .
+\]
+Для $A=\C[t]/(t^n)$ это равенство. Мы доказываем усиление
+\begin{equation}\label{eq:S}
+ \tag{S}\dim_\C\Der A\ge n+e-2 .
+\end{equation}
+При $e=1$ оно совпадает с исходным неравенством, при $e\ge2$ строго сильнее (на $e-1$).
+
+\begin{theorem}\label{thm:main}
+Если $\m^4=0$, то $\dim\Der A\ge n+e-2$.
+\end{theorem}
+
+\begin{corollary}\label{cor:strict}
+Если $\m^4=0$, $e\ge3$ и $\dim\m^3\ge3$, то $\dim\Der A\ge n+e-1$.
+\end{corollary}
+
+\begin{theorem}\label{thm:sharp}
+Для каждого целого $k\ge0$ и попарно различных чисел $\lambda_1,\dots,\lambda_k\in\C\setminus\{0,1\}$ существует алгебра $A_k=A_k(\lambda_1,\dots,\lambda_k)$ с $\m^4=0$, функцией Гильберта $H=(1,\,k+3,\,3,\,2)$ (то есть $e=k+3$, $r=3$, $t=2$), длиной $n=k+9$ и
+\[
+ \dim\Der A_k=2k+10=n+e-2 .
+\]
+Явная таблица умножения дана в §\ref{sec:sharp}. Класс изоморфизма $A_k$ зависит от $k$ непрерывных параметров (набор $\{\lambda_a\}$ определён с точностью до действия конечной группы), поэтому равенство в~\eqref{eq:S} достигается на семействе положительной размерности.
+\end{theorem}
+
+Класс $\m^4=0$ --- это все локальные алгебры с фильтрацией радикала длины не выше трёх. Он содержит негоренштейновы алгебры с цоколем любой размерности, алгебры с любой допустимой функцией Гильберта $(1,e,r,t)$ и неградуируемые алгебры. Ни горенштейновость, ни существование эйлерова поля заранее не предполагаются: в ключевом подсчёте (лемма~\ref{lem:B}) скалярная часть дифференцирования входит как неизвестная.
+
+\subsection*{Идея доказательства}
+
+Условие $D(ab)=D(a)b+aD(b)$ на базисных элементах --- система линейных уравнений на значения $D$, поэтому достаточно предъявить много линейно независимых решений. Запишем $A$ как сумму ``слоёв'': $A=\C\oplus V\oplus W\oplus U$, где $V\simeq\m/\m^2$ (образующие, $\dim V=e$), $W\simeq\m^2/\m^3$ (их попарные произведения, $\dim W=r$), $U=\m^3$ (тройные произведения, $\dim U=t$); точные определения в §\ref{sec:setup}. Пусть $Z\subset V$ --- образующие, которые на любой элемент из $V$ умножаются в нуль по модулю $\m^3$ (``радикал квадратичного умножения''), а $V_0$ --- дополнение к $Z$ в $V$; $\dim Z=k$, $\dim V_0=q=e-k$. Строятся два семейства дифференцирований.
+\begin{enumerate}
+\item (Лемма~\ref{lem:M}.) Любое линейное отображение $V\to U$, продолженное нулём на $\m^2$, --- дифференцирование; к ним добавляются умножения на элементы $V_0$. Всего $et+q$ независимых дифференцирований.
+\item (Лемма~\ref{lem:B}.) Решения линейной системы, в которой неизвестны: число $\lambda$ (``растяжение'' слоёв $V_0,W,U$ с весами $\lambda,2\lambda,3\lambda$ и слоя $Z$ с весом $\tfrac32\lambda$) и поправки, смешивающие слои (отображения $V_0\to Z$, $V_0\to W$, $Z\to W$, $V\to U$, $W\to U$). Размерность пространства неизвестных минус число уравнений даёт вторую оценку.
+\end{enumerate}
+Эти две оценки покрывают взаимодополняющие диапазоны $r=\dim\m^2/\m^3$ при $t\ge2$; случай $t=1$ разобран отдельно (§\ref{sec:t1}): там добавляется третья оценка, и единственный не покрытый ею набор параметров закрывается явным дифференцированием. Случай $\m^3=0$ разобран прямым подсчётом.
+
+\section{Разложение и таблица умножения}\label{sec:setup}
+
+Предположим сначала $\m^3\neq0$ и положим
+\[
+ V=\m/\m^2,\qquad W=\m^2/\m^3,\qquad U=\m^3,\qquad
+ \dim V=e,\quad\dim W=r,\quad\dim U=t.
+\]
+Тогда $n=1+e+r+t$, и порог~\eqref{eq:S} равен
+\begin{equation}\label{eq:T}
+ T:=n+e-2=2e+r+t-1.
+\end{equation}
+Умножение индуцирует сюръекцию $\alpha:\Sym^2V\to W$: здесь $\Sym^2V$ --- симметрический квадрат (пространство выражений $\sum v_iv_i'$ с $vv'=v'v$), а $\alpha(v,v')$ --- класс произведения $vv'\in\m^2$ в $W=\m^2/\m^3$ (он зависит только от классов $v,v'$ в $V=\m/\m^2$). Положим
+\[
+ Z=\{z\in V:\alpha(z,V)=0\},\qquad k=\dim Z,\qquad q=e-k,
+\]
+и выберем дополнение $V=V_0\oplus Z$. Ограничение $\alpha$ на $\Sym^2V_0$ сюръективно (образ $\alpha$ порождён произведениями элементов $V_0$, поскольку $\alpha(Z,V)=0$) и имеет нулевой радикал (если $\alpha(v,V_0)=0$ для $v\in V_0$, то и $\alpha(v,Z)=0$, значит $v\in Z\cap V_0=0$). Положим
+\[
+ N_q=\binom{q+1}{2},\qquad K=\ker\bigl(\alpha:\Sym^2V_0\to W\bigr),\qquad\dim K=N_q-r.
+\]
+
+Выберем линейные поднятия $V_0,Z\subset\m$ и $W\subset\m^2$, так что как векторное пространство
+\[
+ A=\C\oplus V_0\oplus Z\oplus W\oplus U,\qquad \m=V_0\oplus Z\oplus W\oplus U,\qquad \m^2=W\oplus U.
+\]
+Ниже $v,v'\in V_0$, $z,z'\in Z$, $w\in W$, $u\in U$.
+
+\begin{lemma}\label{lem:table}
+Умножение имеет вид
+\begin{equation}\label{eq:table}
+ vv'=\alpha(v,v')+\gamma(v,v'),\qquad vz=\eta(v,z),\qquad zz'=Q(z,z'),\qquad vw=\mu(v,w),
+\end{equation}
+где $\gamma:\Sym^2V_0\to U$, $\eta:V_0\times Z\to U$, $Q:\Sym^2Z\to U$, $\mu:V_0\times W\to U$ --- билинейные отображения, а
+\[
+ ZW=0,\qquad W^2=0,\qquad \m U=0.
+\]
+Трилинейная форма $(v,v',v'')\mapsto\mu(v,\alpha(v',v''))$ симметрична, и её значения порождают $U$.
+\end{lemma}
+
+\begin{proof}
+Произведение двух элементов $\m$ лежит в $\m^2=W\oplus U$; его $W$-компонента равна $\alpha$ классов. Для $z\in Z$ эта компонента нулевая, поэтому $vz,zz'\in U$. Произведения $\m\cdot\m^2\subset\m^3=U$ и $\m\cdot\m^3\subset\m^4=0$, $\m^2\cdot\m^2\subset\m^4=0$. Для $ZW$: пространство $W$ порождено по модулю $U$ произведениями $vv'$, поэтому для $w=\sum v_iv_i'+u$ имеем $zw=\sum(zv_i)v_i'+zu=0$, так как $zv_i\in U$ и $U\m=0$. Симметричность трилинейной формы --- ассоциативность и коммутативность: $\mu(v,\alpha(v',v''))=v(v'v'')=v'(vv'')$. Значения порождают $U=\m^3$, поскольку $\m^3$ порождено тройными произведениями образующих, а вклад $Z$ и $U$-поправок в такие произведения нулевой.
+\end{proof}
+
+В частности $\mu(z,w)=0$ для $z\in Z$: обозначение $\mu$ ниже используется только на $V_0\times W$, а при необходимости продолжается нулём на $Z$.
+
+Дифференцирование $D\in\Der A$ удовлетворяет $D(1)=0$ и $D(\m)\subset\m$: если $a\in\m$ имеет минимальный индекс нильпотентности $s$, то $0=D(a^s)=sa^{s-1}D(a)$, и обратимость $D(a)$ противоречила бы $a^{s-1}\neq0$. Обратно, линейное $D:A\to A$ с $D(1)=0$ является дифференцированием тогда и только тогда, когда правило Лейбница выполнено на всех парах элементов из $V_0\cup Z\cup W\cup U$; по билинейности достаточно пар базисных элементов.
+
+\section{Первая оценка: умножение на образующие}
+
+\begin{lemma}\label{lem:M}
+При $\m^4=0\neq\m^3$
+\[
+ \dim\Der A\ge M:=et+q.
+\]
+\end{lemma}
+
+\begin{proof}
+Всякое линейное $\varphi:V=V_0\oplus Z\to U$, продолженное нулём на $\m^2$, --- дифференцирование: обе стороны правила Лейбница на любой паре из $\m$ лежат в $\m U+U\m=0$, а на парах с участием $\m^2$ равны нулю. Это $et$ независимых параметров.
+
+Для $a\in V_0$ определим
+\[
+ D_a(x)=ax\ (x\in V_0\oplus Z),\qquad D_a(w)=2aw\ (w\in W),\qquad D_a(U)=0.
+\]
+Проверка Лейбница. Для $x,x'\in V_0\oplus Z$ запишем $xx'=w+u$; тогда $D_a(xx')=2aw$, а $D_a(x)x'+xD_a(x')=2a\,xx'=2aw+2au=2aw$. Для $x\in V_0\oplus Z$, $w\in W$: $D_a(xw)=0$, а $D_a(x)w+xD_a(w)=axw+2axw\in\m\cdot\m\cdot\m^2=0$. Пары с $U$ и пары внутри $W$ дают нуль с обеих сторон.
+
+Независимость. Пусть $\sum_ic_iD_{a_i}+\varphi=0$, где $\varphi:V\to U$ продолжено нулём. Сравним $W$-компоненты на $V_0$: $\alpha\bigl(\sum c_ia_i,v\bigr)=0$ для всех $v\in V_0$. Радикал $\alpha|_{\Sym^2V_0}$ нулевой, поэтому $\sum c_ia_i=0$, а тогда и $\varphi=0$. Итого $et+q$ независимых дифференцирований.
+\end{proof}
+
+\section{Вторая оценка: линейная часть с двумя весами}
+
+\begin{lemma}\label{lem:B}
+При $\m^4=0\neq\m^3$
+\begin{equation}\label{eq:B}
+ \dim\Der A\ge B:=et+(e+t)r-t\binom{q+1}{2}-(t-1)kq+1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Рассмотрим линейные отображения $D:A\to A$ вида
+\begin{equation}\label{eq:ansatz}
+\begin{aligned}
+ D(v)&=\lambda v+L(v)+f(v)+s(v),&& v\in V_0,\\
+ D(z)&=\tfrac32\lambda z+h(z)+s(z),&& z\in Z,\\
+ D(w)&=2\lambda w+C(w),&& w\in W,\\
+ D(u)&=3\lambda u,&& u\in U,
+\end{aligned}
+\end{equation}
+где
+\[
+ \begin{gathered}
+ \lambda\in\C,\quad L\in\Hom(V_0,Z),\quad f\in\Hom(V_0,W),\\
+ h\in\Hom(Z,W),\quad s\in\Hom(V_0\oplus Z,U),\quad C\in\Hom(W,U).
+ \end{gathered}
+\]
+Проверим правило Лейбница на всех парах базисных элементов.
+
+\emph{Пара $(v,v')$, $v,v'\in V_0$.} Пусть $vv'=\alpha(v,v')+\gamma(v,v')$. Левая часть: $D(vv')=2\lambda\alpha(v,v')+C(\alpha(v,v'))+3\lambda\gamma(v,v')$. Правая часть:
+\[
+ D(v)v'+vD(v')=2\lambda vv'+L(v)v'+vL(v')+f(v)v'+vf(v')+s(v)v'+vs(v').
+\]
+Здесь $L(v)v'=\eta(v',L(v))$, $f(v)v'=\mu(v',f(v))$, $s(v)v'\in U\m=0$. Сравнение даёт условие
+\begin{equation}\label{eq:C}
+ C(\alpha(v,v'))=\mu(v,f(v'))+\mu(v',f(v))+\eta(v,L(v'))+\eta(v',L(v))-\lambda\gamma(v,v').
+\end{equation}
+Правая часть~\eqref{eq:C} --- симметричная билинейная функция $(v,v')$, то есть линейное отображение $\Sym^2V_0\to U$. Поскольку $\alpha:\Sym^2V_0\to W$ сюръективно, отображение $C$, удовлетворяющее~\eqref{eq:C}, существует и единственно тогда и только тогда, когда правая часть обращается в нуль на $K=\ker\alpha$. Это не более $t\cdot\dim K=t(N_q-r)$ линейных уравнений на $(L,f,\lambda)$.
+
+\emph{Пара $(v,z)$.} Левая часть: $D(\eta(v,z))=3\lambda\eta(v,z)$. Правая:
+\[
+ \begin{aligned}
+ D(v)z+vD(z)&=\lambda vz+L(v)z+f(v)z+s(v)z+\tfrac32\lambda vz+vh(z)+vs(z)\\
+ &=\tfrac52\lambda\eta(v,z)+Q(L(v),z)+\mu(v,h(z)),
+ \end{aligned}
+\]
+так как $f(v)z\in WZ=0$, $s(v)z,vs(z)\in U\m=0$. Условие:
+\begin{equation}\label{eq:vz}
+ Q(L(v),z)+\mu(v,h(z))=\tfrac12\lambda\,\eta(v,z).
+\end{equation}
+Это не более $qkt$ линейных уравнений на $(L,h,\lambda)$.
+
+\emph{Пара $(z,z')$.} Левая часть $3\lambda Q(z,z')$. Правая: $\tfrac32\lambda zz'+h(z)z'+s(z)z'+\tfrac32\lambda zz'+zh(z')+zs(z')=3\lambda Q(z,z')$, так как $h(z)z'\in WZ=0$ и $s(z)z'\in U\m=0$. Выполнено автоматически.
+
+\emph{Пара $(v,w)$.} Левая часть $3\lambda\mu(v,w)$. Правая: $\lambda vw+L(v)w+f(v)w+s(v)w+2\lambda vw+vC(w)=3\lambda\mu(v,w)$, так как $L(v)w\in ZW=0$, $f(v)w\in W^2=0$, $s(v)w\in U\m=0$, $vC(w)\in\m U=0$. Автоматически.
+
+\emph{Пара $(z,w)$.} Обе части нулевые: $zw=0$, а $D(z)w+zD(w)=\tfrac32\lambda zw+h(z)w+s(z)w+2\lambda zw+zC(w)=0$.
+
+\emph{Пары $(w,w')$ и $(x,u)$, $x\in\m$.} Обе части лежат в $\m^2\cdot\m^2+\m\cdot U=0$: например $D(x)u+xD(u)=D(x)u+3\lambda xu$, где $D(x)\in\m$.
+
+Итак, набор $(\lambda,L,f,h,s)$ определяет дифференцирование тогда и только тогда, когда выполнены линейные уравнения~\eqref{eq:C} на $K$ и~\eqref{eq:vz}; при этом $C$ восстанавливается однозначно. Пространство параметров имеет размерность
+\[
+ 1+qk+qr+kr+et,
+\]
+и различные наборы дают различные $D$ (набор читается по ограничению $D$ на $V_0\oplus Z$). Число уравнений не превосходит $t(N_q-r)+qkt$. Следовательно
+\[
+ \dim\Der A\ge1+qk+qr+kr+et-t(N_q-r)-qkt=B.
+\]
+Никакого предположения о существовании решения с $\lambda\neq0$ не делается: если система вынуждает $\lambda=0$, соответствующая размерность остаётся среди решений с нулевой линейной частью. Именно поэтому $\lambda$ можно учитывать до решения системы.
+\end{proof}
+
+\begin{remark}
+Подстановка $e=q+k$ даёт тождество
+\[
+ B=\Bigl[e(r+t)-t\Bigl(\binom{e+1}{2}-r\Bigr)\Bigr]+1+kq+t\binom{k+1}{2}.
+\]
+Выражение в квадратных скобках --- подсчёт без учёта линейной части и радикала; добавка $1$ отвечает параметру $\lambda$, слагаемые $kq$ и $t\binom{k+1}{2}$ --- смешанным компонентам $V_0\to Z$ и снятию условий на $Z^2$ благодаря весу $\tfrac32$.
+\end{remark}
+
+\section{Случай \texorpdfstring{$\dim\m^3\ge2$}{dim m^3 ≥ 2}}
+
+\begin{proposition}\label{prop:t2}
+Если $\m^4=0$ и $t=\dim\m^3\ge2$, то $\dim\Der A\ge T$. Если дополнительно $e\ge3$ и $t\ge3$, то $\dim\Der A\ge T+1$.
+\end{proposition}
+
+\begin{proof}
+Положим $a=t-2\ge0$ и $r_0=q+a(e-1)$.
+
+\emph{Область $r\le r_0-1$.} По лемме~\ref{lem:M} и~\eqref{eq:T}
+\[
+ M-T=et+q-2e-r-t+1=r_0-r-1\ge0,
+\]
+где использовано $et-2e-t+2=a(e-1)$.
+
+\emph{Область $r\ge r_0$.} Коэффициент при $r$ в $B-T$ равен $e+t-1>0$, поэтому достаточно проверить неотрицательность при $r=r_0$. Подставим $t=a+2$, $r=r_0$ в~\eqref{eq:B} и~\eqref{eq:T}:
+\begin{align*}
+ B-T&=\bigl[et-2e-t+2\bigr]+(e+a+1)\bigl(q+a(e-1)\bigr)-(a+2)\binom{q+1}{2}-(a+1)kq\\
+ &=a(e-1)(e+a+2)+q\Bigl[(e+a+1)-\tfrac{(a+2)(q+1)}2-(a+1)k\Bigr].
+\end{align*}
+С учётом $e=q+k$ квадратная скобка равна $-a\bigl[\tfrac{q-1}2+k\bigr]$, поэтому
+\begin{equation}\label{eq:BT}
+ B-T\Big|_{r=r_0}=a\Bigl[(e-1)(e+a+2)-\binom q2-qk\Bigr]
+ =a\Bigl[(e-1)\Bigl(\frac e2+a+2\Bigr)+\binom k2\Bigr]\ge0,
+\end{equation}
+где второе равенство следует из $\binom q2+qk+\binom k2=\binom e2$. Обе области вместе покрывают все $r$, что доказывает первое утверждение.
+
+\emph{Строгая оценка.} Пусть $e\ge3$, $a\ge1$. Если $r\le r_0-2$, то $M-T=r_0-r-1\ge1$. Если $r\ge r_0-1$, то по монотонности $B-T\ge(B-T)|_{r=r_0}-(e+a+1)$. По~\eqref{eq:BT} правая часть равна
+\[
+ a(e-1)\Bigl(\frac e2+a+2\Bigr)+a\binom k2-e-a-1.
+\]
+Она возрастает по $a$ (производная $(e-1)(\tfrac e2+2a+2)-1>0$) и не убывает по $k$; при $a=1$, $k=0$ равна
+\[
+ (e-1)\Bigl(\frac e2+3\Bigr)-e-2=\frac{(e-2)(e+5)}2>0.
+\]
+Так как $B-T$ --- целое число, получаем $B-T\ge1$.
+\end{proof}
+
+При $t=2$ разграничение особенно простое: $r\le q-1$ закрывается $M=2e+q$, а $r\ge q$ --- оценкой $B$, причём $B-T=(e+1)(r-q)$. Граничный случай $r=q$ даёт равенство $B=T$; именно здесь лежит экстремальное семейство §\ref{sec:sharp}.
+
+\section{Случай \texorpdfstring{$\dim\m^3=1$}{dim m^3 = 1}}\label{sec:t1}
+
+Пусть $t=1$, $U=\C c$. Спаривание $\mu:V\times W\to U\simeq\C$ (продолженное нулём на $Z\times W$) имеет ранг $d\ge1$: иначе $\m\cdot\m^2=0$. Обозначим радикалы $\rad_V\mu\subset V$, $\rad_W\mu\subset W$ и положим
+\[
+ w:=\dim\rad_W\mu=r-d.
+\]
+Выберем дополнения $V=V_1\oplus\rad_V\mu$, $W=W_1\oplus\rad_W\mu$; тогда $\dim V_1=\dim W_1=d$ и $\mu$ на $V_1\times W_1$ совершенно.
+
+\begin{lemma}\label{lem:rad}
+\begin{enumerate}
+\item Всякое поднятие элемента $\rad_W\mu$ лежит в $\Soc A$; поэтому $U\oplus\rad_W\mu\subset\Soc A$ имеет размерность $\ge w+1$.
+\item Для $z\in\rad_V\mu$ и любого $v\in V$: $\pr_{W_1}\alpha(z,v)=0$. Следовательно $\pr_{W_1}\circ\alpha$ зависит только от $V_1$-компонент аргументов и сюръективно отображает $\Sym^2V_1$ на $W_1$.
+\item Если $w=0$, то $\rad_V\mu=Z$; в частности $q=d=r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Для $w'\in\rad_W\mu$ имеем $w'\cdot V=\mu(V,w')=0$ и $w'\cdot\m^2\subset\m^4=0$.
+
+(2) Для любых $u,v\in V$ и $z\in\rad_V\mu$ по симметричности тройного произведения $\mu(u,\alpha(z,v))=\mu(z,\alpha(u,v))=0$. Значит $\alpha(z,v)\in\rad_W\mu$, то есть $\pr_{W_1}\alpha(z,v)=0$. Сюръективность: $\alpha(\Sym^2V)=W$, а по доказанному $\pr_{W_1}\alpha(\Sym^2V)=\pr_{W_1}\alpha(\Sym^2V_1)$.
+
+(3) Если $z\in\rad_V\mu$, то по (2) $\alpha(z,V)\subset\rad_W\mu=0$, значит $z\in Z$. Обратно, если $\alpha(z,V)=0$, то $\mu(z,\alpha(u,v))=\mu(u,\alpha(z,v))=0$, а $W$ порождено значениями $\alpha$; значит $z\in\rad_V\mu$. Тогда $q=\dim V/Z=\dim V/\rad_V\mu=d$, и $d=r$ при $w=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:C1}
+При $t=1$
+\[
+ \dim\Der A\ge C_1:=e(w+1)+\frac{d(d+1)}2.
+\]
+\end{lemma}
+
+\begin{proof}
+Линейные отображения $V\to U\oplus\rad_W\mu\subset\Soc A$, продолженные нулём на $\m^2$, --- дифференцирования (обе части Лейбница лежат в $\Soc A\cdot\m=0$). Это $e(w+1)$ параметров; все они переводят $\m$ в $\m^2$ и имеют нулевую $W_1$-компоненту.
+
+Каждому $\varphi\in\Hom(V_1,W_1)$ сопоставим билинейную форму $\beta_\varphi(v,v')=\mu(v,\varphi(v'))$ на $V_1$; по совершенности $\mu$ это изоморфизм $\Hom(V_1,W_1)\simeq(V_1^{\otimes2})^*$.
+
+\emph{Кососимметрические формы.} Пусть $\beta_\varphi$ кососимметрична. Положим $D(v)=\varphi(v)$ для $v\in V_1$, $D=0$ на $\rad_V\mu\oplus W\oplus U$. Проверка Лейбница: для $v,v'\in V_1$ левая часть $D(vv')=0$, правая $\varphi(v)v'+v\varphi(v')=\mu(v',\varphi(v))+\mu(v,\varphi(v'))=0$. Для $v\in V_1$, $z\in\rad_V\mu$: правая часть $\varphi(v)z=\mu(z,\varphi(v))=0$. Для $v\in V_1$, $w'\in W$: $\varphi(v)w'\in W^2=0$. Остальные пары нулевые. Получено $d(d-1)/2$ дифференцирований.
+
+\emph{Симметрические формы из кубического умножения.} Для $a\in V_1$ положим
+\[
+ \begin{gathered}
+ D_a(v)=\pr_{W_1}\alpha(a,v)\ (v\in V_1),\qquad D_a(\rad_V\mu)=0,\\
+ D_a(w')=2\mu(a,w')\ (w'\in W),\qquad D_a(U)=0.
+ \end{gathered}
+\]
+По лемме~\ref{lem:rad}(2) это согласовано: $\pr_{W_1}\alpha(a,z)=0$ для $z\in\rad_V\mu$. Проверка Лейбница для $v,v'\in V_1$: левая часть $D_a(\alpha(v,v')+\gamma)=2\mu(a,\alpha(v,v'))$; правая $\pr_{W_1}\alpha(a,v)\cdot v'+v\cdot\pr_{W_1}\alpha(a,v')=\mu(v',\alpha(a,v))+\mu(v,\alpha(a,v'))$, так как $\mu$ обращается в нуль на $\rad_W\mu$. По симметричности тройного произведения обе части равны $2\mu(a,\alpha(v,v'))$. Для $v\in V$, $z\in\rad_V\mu$: правая часть $D_a(v)z+vD_a(z)=\mu(z,\cdot)=0$, левая $D_a(vz)=0$. Для $x\in V$, $w'\in W$: левая часть $D_a(xw')=0$, правая $D_a(x)w'+2x\mu(a,w')\in W^2+\m U=0$. Остальные пары нулевые.
+
+Независимость $D_a$: если $b=\sum c_aa$ и $\pr_{W_1}\alpha(b,V_1)=0$, то $\mu(u,\alpha(b,v))=\mu(b,\alpha(u,v))=0$ для всех $u,v\in V_1$; по лемме~\ref{lem:rad}(2) $\pr_{W_1}\alpha(\Sym^2V_1)=W_1$, поэтому $\mu(b,W_1)=0$, а $\mu(b,\rad_W\mu)=0$ всегда. Значит $b\in\rad_V\mu\cap V_1=0$. Получено $d$ дифференцирований, чьи формы $\beta$ симметричны: $\mu(v,D_a(v'))=\mu(a,\alpha(v,v'))$.
+
+Симметрические и кососимметрические формы пересекаются по нулю; оба семейства имеют ненулевую $W_1$-компоненту на $V_1$, поэтому независимы от цокольных отображений. Итого $e(w+1)+d(d-1)/2+d=C_1$.
+\end{proof}
+
+\begin{proposition}\label{prop:t1}
+Если $\m^4=0$ и $\dim\m^3=1$, то $\dim\Der A\ge T=2e+r$.
+\end{proposition}
+
+\begin{proof}
+\emph{Случай $w=0$.} По лемме~\ref{lem:rad}(3) $q=r$. Подстановка $t=1$, $q=r$ в~\eqref{eq:B}:
+\[
+ B-T=e+(e+1)r-\binom{r+1}2+1-2e-r=(r-1)\Bigl(e-\frac{r+2}2\Bigr).
+\]
+Так как $r=q\le e$: при $r=1$ разность равна $0$, при $r\ge2$ имеем $e-\tfrac{r+2}2\ge\tfrac{r-2}2\ge0$. Лемма~\ref{lem:B} даёт требуемое.
+
+\emph{Случай $w\ge1$.} Тогда $r\ge2$, и из сюръективности $\Sym^2V\to W$ следует $e\ge2$. По лемме~\ref{lem:C1}
+\[
+ C_1-T=(e-1)(w-1)+\binom d2-1.
+\]
+Это $\ge0$ при $w\ge2$, а также при $w=1$, $d\ge2$. Остаётся единственный случай $d=w=1$, $r=2$.
+
+\emph{Случай $d=w=1$, $r=2$.} Здесь $C_1=2e+1=T-1$; построим ещё одно дифференцирование с ненулевой линейной частью. Пусть $V_1=\C x$, $W_1=\C u_0$, $\rad_W\mu=\C v$, $U=\C c$, а $y_1,\dots,y_{e-1}$ --- базис $\rad_V\mu$. По лемме~\ref{lem:rad}(2) $\pr_{W_1}\alpha(x,x)\neq0$, поэтому можно взять $u:=x^2$ в качестве образующей $W$ по модулю $\rad_W\mu$; далее $\mu(x,u)\neq0$ по совершенности, и мы полагаем $c:=xu=x^3$. Элемент $v$ лежит в $\Soc A$ по лемме~\ref{lem:rad}(1). Так как $y_i\in\rad_V\mu$, имеем $y_iu=0$ и $\pr_{W_1}\alpha(x,y_i)=\pr_{W_1}\alpha(y_i,y_j)=0$, откуда $xy_i=a_iv+b_ic$, $y_iy_j\in\C v\oplus\C c$. Заменив $y_i$ на $y_i-b_iu$ (что не меняет $\rad_V\mu$ по модулю $\m^2$ и сохраняет $y_iu=0$), получаем таблицу
+\begin{equation}\label{eq:table13}
+ x^2=u,\quad xu=c,\quad xy_i=a_iv,\quad y_iy_j=Q_{ij}v+P_{ij}c,\quad
+ y_iu=u^2=xv=0,\quad v,c\in\Soc A,
+\end{equation}
+с симметричными матрицами $Q,P$ и вектором $a\in\C^{e-1}$.
+
+Если $Q$ невырождена, положим $b=\tfrac12Q^{-1}a$ и
+\begin{equation}\label{eq:D14}
+ D(x)=x+\sum_ib_iy_i,\quad D(y_i)=\tfrac32y_i-(Pb)_iu,\quad
+ D(u)=2u+2(a^{\mathsf T}b)v,\quad D(v)=3v,\quad D(c)=3c.
+\end{equation}
+Проверка на соотношениях~\eqref{eq:table13}:
+\begin{itemize}
+\item $x^2=u$: $2xD(x)=2u+2\sum b_ia_iv=D(u)$.
+\item $xu=c$: $D(x)u+xD(u)=c+\sum b_iy_iu+2c+2(a^{\mathsf T}b)xv=3c=D(c)$.
+\item $xy_i=a_iv$: $D(x)y_i+xD(y_i)=a_iv+\sum_jb_j(Q_{ji}v+P_{ji}c)+\tfrac32a_iv-(Pb)_ic=\bigl(\tfrac52a_i+(Qb)_i\bigr)v=3a_iv=D(a_iv)$, поскольку $Qb=\tfrac12a$.
+\item $y_iy_j$: $D(y_i)y_j+y_iD(y_j)=3y_iy_j-(Pb)_iuy_j-(Pb)_jy_iu=3(Q_{ij}v+P_{ij}c)=D(y_iy_j)$.
+\item $y_iu=0$: $D(y_i)u+y_iD(u)=\tfrac32y_iu-(Pb)_iu^2+2y_iu+2(a^{\mathsf T}b)y_iv=0$.
+\item $u^2=0$, $xv=0$ и все пары с $\Soc A$: обе части нулевые.
+\end{itemize}
+Линейная часть $D$ имеет собственные значения $1$ и $\tfrac32$.
+
+Если $Q$ вырождена, выберем $0\neq b\in\ker Q$ и
+\begin{equation}\label{eq:D15}
+ D(x)=\sum_ib_iy_i,\quad D(y_i)=-(Pb)_iu,\quad D(u)=2(a^{\mathsf T}b)v,\quad D(v)=D(c)=0.
+\end{equation}
+Проверка: $2xD(x)=2\sum b_ia_iv=D(u)$; $D(x)u+xD(u)=\sum b_iy_iu+2(a^{\mathsf T}b)xv=0=D(c)$; $D(x)y_i+xD(y_i)=\sum_jb_j(Q_{ji}v+P_{ji}c)-(Pb)_ic=(Qb)_iv=0=D(a_iv)$; $D(y_i)y_j+y_iD(y_j)=-(Pb)_iuy_j-(Pb)_jy_iu=0$; остальные пары нулевые. Линейная часть $D(x)=\sum b_iy_i\neq0$.
+
+В обоих случаях $D$ имеет ненулевую линейную часть, тогда как все дифференцирования из леммы~\ref{lem:C1} переводят $\m$ в $\m^2$. Поэтому $D$ не лежит в их линейной оболочке, и $\dim\Der A\ge C_1+1=2e+2=T$.
+\end{proof}
+
+\section{Случай \texorpdfstring{$\m^3=0$}{m^3 = 0}}
+
+\begin{proposition}\label{prop:m3}
+Если $\m^3=0$, то $\dim\Der A\ge n+e-2$.
+\end{proposition}
+
+\begin{proof}
+Пишем $A=\C\oplus V\oplus W$, $W=\m^2$, $\dim W=r$, $n=1+e+r$, порог $2e+r-1$.
+
+\emph{$r\ge2$.} Все линейные $V\to W$, продолженные нулём на $W$, --- дифференцирования ($er$ параметров, все с нулевой линейной частью). Эйлерово поле $E|_V=\mathrm{id}$, $E|_W=2\,\mathrm{id}$ --- дифференцирование: $E(vv')=2vv'=E(v)v'+vE(v')$. Итого
+\[
+ \dim\Der A\ge er+1,\qquad(er+1)-(2e+r-1)=(e-1)(r-2)\ge0.
+\]
+
+\emph{$r=1$.} Умножение задано ненулевой симметричной формой $\beta:\Sym^2V\to W=\C w$. Всякая такая форма определяет ассоциативную коммутативную алгебру $A_\beta$ с $\m^3=0$, и структурные константы полиномиальны по $\beta$. Условие $\dim\Der A_\beta\ge2e$ --- обращение в нуль миноров линейной системы Лейбница, то есть замкнутое условие на $\beta$; невырожденные формы плотны в пространстве ненулевых форм. Достаточно разобрать невырожденную $\beta$. Дифференцирование имеет вид $D(v)=Lv+\varphi(v)w$, $D(w)=\lambda w$ с условием $\beta(Lv,v')+\beta(v,Lv')=\lambda\beta(v,v')$, то есть $L\in\tfrac\lambda2\mathrm{id}+\mathfrak{so}(\beta)$. Размерность равна $e+1+\binom e2$, и
+\[
+ e+1+\binom e2-2e=\frac{(e-1)(e-2)}2\ge0.
+\]
+
+\emph{$r=0$.} $A=\C\oplus V$, $V^2=0$, $\Der A=\mathrm{End}(V)$, $e^2\ge2e-1$. Алгебра $A=\C$ ($n=1$, $e=0$) удовлетворяет оценке тривиально.
+\end{proof}
+
+\begin{proof}[Доказательство теоремы~\ref{thm:main} и следствия~\ref{cor:strict}]
+Если $\m^3=0$, применяем предложение~\ref{prop:m3}. Если $\m^3\neq0$, то по лемме~\ref{lem:table} выполнена структура §\ref{sec:setup}; при $t\ge2$ применяем предложение~\ref{prop:t2}, при $t=1$ --- предложение~\ref{prop:t1}. Следствие~\ref{cor:strict} --- второе утверждение предложения~\ref{prop:t2}.
+\end{proof}
+
+\begin{remark}
+Следствие~\ref{cor:strict} означает, что при $e\ge3$ равенство в~\eqref{eq:S} внутри класса $\m^4=0$ возможно только при $\dim\m^3\le2$. Семейство следующего раздела показывает, что $\dim\m^3=2$ действительно реализуется при каждом $e\ge3$.
+\end{remark}
+
+\section{Точность: семейство \texorpdfstring{$H=(1,e,3,2)$}{H=(1,e,3,2)}}\label{sec:sharp}
+
+Зафиксируем $k\ge0$ и попарно различные $\lambda_1,\dots,\lambda_k\in\C\setminus\{0,1\}$. Пусть $A_k$ --- алгебра с базисом
+\[
+ 1;\quad x_1,x_2,x_3,\ z_1,\dots,z_k;\quad x_1^2,x_2^2,x_3^2;\quad c,d
+\]
+и таблицей умножения
+\begin{equation}\label{eq:family}
+\begin{gathered}
+ x_ix_j=0\ (i\neq j),\qquad x_iz_a=0,\qquad z_az_b=0\ (a\neq b),\\
+ x_1^3=c,\qquad x_2^3=d,\qquad x_3^3=c+d,\qquad z_a^2=c+\lambda_ad,\qquad
+ \m^4=0,
+\end{gathered}
+\end{equation}
+где все прочие произведения базисных элементов степени $\ge2$ равны нулю. Ассоциативность проверяется непосредственно: любое произведение трёх элементов $\m$ лежит в $\m^3=\langle c,d\rangle$, а $\m\cdot\m^3=0$; тройные произведения образующих ненулевые лишь для $x_i\cdot x_i\cdot x_i$, и эти значения согласованы при любой расстановке скобок. Имеем $H=(1,k+3,3,2)$, $n=k+9$, $e=k+3$, $n+e-2=2k+10$.
+
+\begin{proof}[Доказательство теоремы~\ref{thm:sharp}]
+Положим $U=\langle c,d\rangle$, $u_1=c$, $u_2=d$, $u_3=c+d$; любые два из $u_i$ независимы, и для каждого $i$ и $a$ векторы $u_i$ и $c+\lambda_ad$ независимы, поскольку $\lambda_a\notin\{0,1\}$. Всякое $D\in\Der A_k$ сохраняет $\m$; запишем
+\[
+ D(x_i)=\sum_ja_{ij}x_j+\sum_ac_{ia}z_a+\sum_jb_{ij}x_j^2+s_i,\qquad
+ D(z_a)=\sum_j\alpha_{aj}x_j+\sum_b\beta_{ab}z_b+\sum_j\gamma_{aj}x_j^2+\sigma_a,
+\]
+с $s_i,\sigma_a\in U$.
+
+\emph{Соотношения $x_ix_j=0$, $i\neq j$.} $D(x_i)x_j+x_iD(x_j)=a_{ij}x_j^2+b_{ij}x_j^3+a_{ji}x_i^2+b_{ji}x_i^3=0$. Компоненты в $W=\langle x_l^2\rangle$ дают $a_{ij}=a_{ji}=0$; компоненты в $U$ дают $b_{ij}u_j+b_{ji}u_i=0$, откуда $b_{ij}=b_{ji}=0$ по независимости $u_i,u_j$.
+
+\emph{Соотношения $x_iz_a=0$.} $D(x_i)z_a+x_iD(z_a)=c_{ia}z_a^2+\alpha_{ai}x_i^2+\gamma_{ai}x_i^3=c_{ia}(c+\lambda_ad)+\alpha_{ai}x_i^2+\gamma_{ai}u_i=0$. Отсюда $\alpha_{ai}=0$, а независимость $c+\lambda_ad$ и $u_i$ даёт $c_{ia}=\gamma_{ai}=0$.
+
+Итак $D(x_i)=a_ix_i+b_ix_i^2+s_i$ и $D(z_a)=\sum_b\beta_{ab}z_b+\sigma_a$.
+
+\emph{Кубы.} $D(x_i^3)=3x_i^2D(x_i)=3a_iu_i$. Соотношение $x_3^3=x_1^3+x_2^3$ даёт $3a_3(c+d)=3a_1c+3a_2d$, то есть $a_1=a_2=a_3=:a$.
+
+\emph{Соотношения $z_a^2=c+\lambda_ad$.} $2z_aD(z_a)=2\beta_{aa}z_a^2$, а $D(c+\lambda_ad)=D(x_1^3)+\lambda_aD(x_2^3)=3a(c+\lambda_ad)$. Значит $\beta_{aa}=\tfrac32a$.
+
+\emph{Соотношения $z_az_b=0$, $a\neq b$.} $D(z_a)z_b+z_aD(z_b)=\beta_{ab}z_b^2+\beta_{ba}z_a^2=\beta_{ab}(c+\lambda_bd)+\beta_{ba}(c+\lambda_ad)=0$. Сравнение коэффициентов: $\beta_{ab}+\beta_{ba}=0$ и $\lambda_b\beta_{ab}+\lambda_a\beta_{ba}=0$, откуда $(\lambda_b-\lambda_a)\beta_{ab}=0$ и $\beta_{ab}=\beta_{ba}=0$.
+
+\emph{Обратно}, при произвольных $a\in\C$, $b_i\in\C$, $s_i,\sigma_a\in U$ отображение
+\[
+ D(x_i)=ax_i+b_ix_i^2+s_i,\qquad D(z_a)=\tfrac32az_a+\sigma_a
+\]
+удовлетворяет всем соотношениям~\eqref{eq:family}: для $x_ix_j$, $x_iz_a$, $z_az_b$ обе части Лейбница лежат в $\m\cdot\m^3+\langle x_i^2x_j,x_i^2z_a\rangle=0$; для кубов и квадратов $z_a$ проверка совпадает с вычислениями выше; соотношения $\m^4=0$ сохраняются, так как $D(\m)\subset\m$. Поэтому $D$ корректно определено на $A_k$ и является дифференцированием. Свободных параметров: $a$ --- один, $b_i$ --- три, $s_i$ --- шесть, $\sigma_a$ --- $2k$. Итого $\dim\Der A_k=2k+10=n+e-2$.
+
+\emph{Параметры различают алгебры.} Радикал $Z_0=\rad\alpha$ квадратичного умножения $\alpha:\Sym^2V\to\m^2/\m^3$ канонически определён и равен $\langle z_a\rangle$ по модулю $\m^2$. На $V/Z_0$ ненулевые $v$ с $\rank\alpha(v,-)=1$ образуют ровно три прямые $\langle x_i\rangle$ (ранг равен числу ненулевых координат $v$ в базисе $x_1,x_2,x_3$). Кубическое умножение $\Sym^3(V/Z_0)\to U$ корректно ($\m^4=0$, поднятия $Z_0$ убивают $\m^2$) и переводит эти прямые в точки $[c],[d],[c+d]\in\mathbb P(U)$. Форма $Q:\Sym^2Z_0\to U$, $Q(z_a,z_b)=\delta_{ab}(c+\lambda_ad)$, также канонична: изменение поднятий на $\m^2$ не меняет произведений, поскольку $Z_0\m^2=0$. Для $\ell\in U^*$ матрица $\ell\circ Q$ диагональна с элементами $\ell(c)+\lambda_a\ell(d)$, поэтому дивизор её вырождения в $\mathbb P(U^*)$ состоит из $k$ точек, отвечающих $[c+\lambda_ad]\in\mathbb P(U)$. Итак, всякий изоморфизм $A_k(\lambda)\simeq A_k(\lambda')$ переводит конфигурацию $\{[c],[d],[c+d]\}\cup\{[c+\lambda_ad]\}$ в аналогичную; после нормировки тройки $\{0,\infty,1\}\subset\mathbb P^1$ набор $\{\lambda_a\}$ определён с точностью до действия $\mathrm{Aut}(\mathbb P^1,\{0,1,\infty\})\simeq S_3$. Это конечная группа, поэтому классы изоморфизма зависят от $k$ непрерывных параметров.
+\end{proof}
+
+\begin{remark}
+Обратное утверждение --- что действие $S_3$ на наборах даёт изоморфные алгебры --- также верно: линейное преобразование $U$, реализующее $g\in S_3$, поднимается до изоморфизма извлечением кубических и квадратных корней из скаляров над $\C$. Для теоремы~\ref{thm:sharp} достаточно доказанной инъективности.
+\end{remark}
+
+\section{Границы применимости}
+
+Доказательство существенно использует $\m^4=0$ в трёх местах: обнуление $ZW$, $W^2$ и $\m U$ (лемма~\ref{lem:table}), автоматичность условий Лейбница на парах $(z,z')$, $(v,w)$ в лемме~\ref{lem:B}, и структуру $U\subset\Soc A$ при $t=1$. При $\m^4\neq0$ в произведениях с поправками $f,h,C$ появляются члены четвёртой степени, и объявленные автоматическими уравнения становятся нетривиальными. Поэтому теорема~\ref{thm:main} не переносится тем же подсчётом на $\m^5=0$; этот класс требует других аргументов и здесь не рассматривается.
+
+\end{document}

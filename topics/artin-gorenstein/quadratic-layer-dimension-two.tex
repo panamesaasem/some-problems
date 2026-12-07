@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{DejaVu Serif}{\setmainfont{DejaVu Serif}}{\setmainfont{Times New Roman}}
+\IfFontExistsTF{DejaVu Sans}{\setsansfont{DejaVu Sans}}{\setsansfont{Arial}}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\usepackage{microtype,booktabs,fancyhdr,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Дифференцирования при двумерном квадратичном слое}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily Дифференцирования при двумерном квадратичном слое}
+
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{4em}\tolerance=5000
+\newcommand{\C}{\mathbb C}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Soc}{\operatorname{Soc}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\edim}{\operatorname{edim}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rad}{\operatorname{rad}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Теорема}[section]
+\newtheorem{lemma}[theorem]{Лемма}
+\newtheorem{proposition}[theorem]{Предложение}
+\newtheorem{corollary}[theorem]{Следствие}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Замечание}
+
+
+
+\newcommand{\p}{\mathfrak p}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Дифференцирования локальных алгебр\\[3pt] с двумерным квадратичным слоем}
+\end{center}
+Пусть $A$ --- конечномерная коммутативная локальная алгебра с единицей над $\C$, $\m$ --- её максимальный идеал. Пишем $n=\dim A$, $e=\dim \m/\m^2$, $h_2=\dim \m^2/\m^3$. Через $\Der A$ обозначаем $\C$-линейные дифференцирования. При $h_2=2$ докажем
+\begin{equation}\label{eq:S}\tag{S}
+\dim\Der A\ge n+e-2.
+\end{equation}
+
+
+\section{Плоский случай: следствие теоремы Брианссона}
+
+Первый вход --- размерность орбиты идеала на пунктуальной схеме Гильберта плоскости.
+
+\begin{theorem}[Следствие теоремы Брианссона]\label{thm:briancon}
+Пусть $A$ --- конечномерная коммутативная локальная $\C$-алгебра длины $n$ с $\edim A=2$. Тогда $\dim\Der A\ge n$, то есть выполнено~\eqref{eq:S}.
+\end{theorem}
+
+\begin{proof}
+Пунктуальная схема Гильберта $H_n$ плоскости неприводима размерности $n-1$~\cite{Briancon,Premet}. Криволинейные точки образуют непустое открытое множество $C_n\subset H_n$: условие $\edim\le1$ открыто. Для $n\ge2$ это одна орбита группы конечных струй, состоящая из идеалов, переводимых в $(x,y^n)$. Замкнутое дополнение $B_n=H_n\setminus C_n$ собственно, поэтому $\dim B_n\le n-2$. При $\edim A=2$ орбита идеала лежит в $B_n$.
+
+Пусть $P=\C[[x,y]]$, $\p=(x,y)$, $A=P/K$, $\p^n\subset K$. Для $N=n+1$ группа $G_N=\Aut(P/\p^N)$ имеет размерность $2\dim(\p/\p^N)$. В характеристике нуль алгебраические группы гладкие. Алгебра Ли $G_N$ состоит из полей $a\partial_x+b\partial_y$, $a,b\in\p/\p^N$. Редукция коэффициентов $\mathrm{Lie}(G_N)\to\m_A\oplus\m_A$ сюръективна с ядром $(K/\p^N)^2$. Прообраз $\Der A$ --- в точности алгебра Ли стабилизатора $K/\p^N$: дифференцирование $A$ сохраняет $\m_A$ (иначе $D(a^r)=r a^{r-1}D(a)$ противоречило бы минимальному индексу нильпотентности). Следовательно
+\[
+ \dim(G_N\cdot K)=2(n-1)-\dim\Der A.
+\]
+Так как орбита лежит в $B_n$, получаем $2(n-1)-\dim\Der A\le n-2$, откуда $\dim\Der A\ge n$.
+\end{proof}
+
+\section{Квадратичное присоединение}
+
+\begin{theorem}\label{thm:quad-add}
+Пусть $B$ --- горенштейнова локальная алгебра, $\m_B^2\neq0$, $d=\edim B$, $\Soc B=\C\sigma$. На пространстве $A=B\oplus Z$, $Z=\langle z_1,\dots,z_k\rangle$, зададим $z_i\m_B=0$, $z_iz_j=\delta_{ij}\sigma$. Тогда $A$ горенштейнова, $n_A=n_B+k$, $e_A=d+k$ и
+\[
+ \dim\Der A=\dim\Der B+dk+\tfrac{k(k+1)}2.
+\]
+\end{theorem}
+
+\begin{proof}
+Для $D\in\Der A$ и $b\in\m_B$ пишем $D(b)=D_B(b)+\ell(b)$, $D(z_i)=c_i+\sum_j P_{ji}z_j$, где $D_B(b),c_i\in\m_B$ и $\ell(b)\in Z$. Правило Лейбница на $B$ означает $D_B\in\Der B$ и факторизацию $\ell$ через $\m_B/\m_B^2$ ($dk$ параметров). Поскольку $\sigma\in\m_B^2$, имеем $D(\sigma)=D_B(\sigma)=\lambda\sigma$. Из $bz_i=0$ получается $bc_i=-\ell_i(b)\sigma$. Совершенное спаривание даёт
+\[
+ \Ann_B(\m_B^2)/\Soc B\simeq(\m_B/\m_B^2)^*,
+\]
+поэтому для каждого $\ell$ элементы $c_i$ существуют и определены с точностью до $\C\sigma$ ($k$ параметров). Условие $\m_B^2\neq0$ гарантирует $\Ann_B(\m_B^2)\subset\m_B$. Дифференцирование $z_iz_j=\delta_{ij}\sigma$ даёт $P+P^t=\lambda\mathrm{Id}$; кососимметрическая часть свободна ($k(k-1)/2$ параметров).
+\end{proof}
+
+\begin{corollary}
+Если~\eqref{eq:S} верна для $B$, то она верна для $A$: добавка равна $k(d-2)+k(k+1)/2\ge0$ при $d\ge1$. Для плоской горенштейновой $B$ теорема~\ref{thm:briancon} даёт $\dim\Der A\ge n_A+e_A-2+k(k+1)/2$.
+\end{corollary}
+
+\section{Страт \texorpdfstring{$h_2=2$}{h2=2}}
+
+\begin{theorem}\label{thm:h2}
+Если $\dim\m^2/\m^3=2$, то $\dim\Der A\ge n+e-2$. Горенштейновость, градуируемость и невырожденность дополнительных квадратичных форм не предполагаются.
+\end{theorem}
+
+Достаточно получить оценку на плотном открытом подмножестве каждой ветви плоского семейства нормальных форм и применить верхнюю полунепрерывность размерности ядра. Единственный существенный внешний вход --- теорема~\ref{thm:briancon} для плоского ядра ветви $c\neq0$.
+
+\subsection{Нормальная форма}
+
+Пусть $V=\m/\m^2$, $W=\m^2/\m^3$, $\dim W=2$. Для симметричного умножения $\mu:\Sym^2 V\to W$ существует $v$ с $\rank\mu(v,-)=2$. Действительно, линейное пространство операторов ранга $\le1$ либо имеет общий одномерный образ, либо общий линейный функционал; второй случай сводится к первому из-за симметричности $\mu$. Оба варианта противоречат сюръективности $\Sym^2 V\to W$.
+
+Для поднятия общего такого $v$ имеем $x\m+\m^3=\m^2$. Лемма Накаямы для $\m^2/x\m$ даёт $\m^2=x\m$. Если $\ell$ --- степень цоколя, можно одновременно потребовать $x^\ell\neq0$: в характеристике нуль степени $\ell$ линейно порождают $\m^\ell$ по поляризации. В частности $x\notin\m^2$.
+
+Как $\C[x]$-модуль $A$ имеет прямое слагаемое $\C[x]/(x^{\ell+1})$, порождённое $1$: элемент $1$ имеет максимальную длину $\ell+1$. Ранг умножения на $x^\ell$ равен $1$, поэтому такое слагаемое единственно. Число циклических слагаемых равно $\dim A/xA=e$. Из $\m^d=x^{d-1}\m$ условие $h_2=2$ означает, что ровно одно из остальных слагаемых имеет длину $t\ge2$, а все прочие --- длину $1$. Имеем $t\le\ell$. При $k=e-2$ существует базис
+\begin{equation}\label{eq:h2-basis}
+ 1,x,\dots,x^\ell,\quad y,xy,\dots,x^{t-1}y,\quad z_1,\dots,z_k,
+ \qquad n=\ell+t+k+1.
+\end{equation}
+Положим $\sigma=x^\ell$, $\tau=x^{t-1}y$. Умножение задаётся
+\begin{equation}\label{eq:h2-mult}
+\begin{aligned}
+ x^{\ell+1}&=x^ty=xz_i=0,\\
+ y^2&=a(x)+b(x)y,\qquad
+ yz_i=\alpha_i\sigma+\beta_i\tau,\qquad
+ z_iz_j=\Gamma_{ij}\sigma+\Delta_{ij}\tau,
+\end{aligned}
+\end{equation}
+где $\Gamma,\Delta$ симметричны,
+\[
+ a(x)=\sum_{d=\max(2,\ell-t+1)}^\ell a_d x^d,\qquad
+ b(x)=\sum_{d=1}^{t-1}b_d x^d.
+\]
+Обозначим $c=a_{\ell-t+1}$; при $\ell=t$ полагаем $c=0$. Ассоциативность даёт $c\beta_i=c\Delta_{ij}=0$. На свободном пространстве с базисом~\eqref{eq:h2-basis} операторы умножения попарно коммутируют ровно при этих условиях, и структурные константы полиномиальны по параметрам.
+
+При $c=0$ оставшиеся параметры независимы (аффинное пространство $P_2$); при $c\neq0$ имеем $\beta=\Delta=0$, остальные параметры образуют неприводимое открытое $P_1$. Оба семейства свободны с базисом~\eqref{eq:h2-basis}, следовательно плоские. Функция Гильберта постоянна:
+\[
+ H=(1,e,\underbrace{2,\dots,2}_{t-1},\underbrace{1,\dots,1}_{\ell-t}).
+\]
+
+\subsection{Специализация и эйлерова оценка}
+
+В семействе алгебр на фиксированном векторном пространстве дифференцирования --- ядро линейной системы $D(ab)-D(a)b-aD(b)=0$, коэффициенты которой полиномиальны по структурным константам. Условие $\dim\Der\ge d$ задаётся обращением в нуль миноров и потому замкнуто. Оценка, доказанная на плотном подмножестве $P_1$ или $P_2$, верна на всём семействе.
+
+\begin{lemma}\label{lem:euler-socle}
+Пусть $S=\Soc A$, $S_2=\Ann(\m^2)$, $s=\dim S$, $s_2=\dim(S_2/S)$. Если $E\in\Der A$ имеет обратимую линейную часть на $\m/\m^2$, то
+\[
+ \dim\Der A\ge es+n-s-s_2.
+\]
+В частности, при $s=2$ и $s_2=e$ правая часть равна $n+e-2$.
+\end{lemma}
+
+\begin{proof}
+Пространство $C=\Hom(\m/\m^2,S)$ состоит из дифференцирований и имеет размерность $es$. Образы $E$ минимальных образующих порождают $\m$, поэтому $\Ann(E)=S$ и $\dim AE=n-s$. Условие $aE\in C$ равносильно $am\subset S$, то есть $a\in S_2$. Следовательно $\dim(AE\cap C)=s_2$.
+\end{proof}
+
+\subsection{Ветвь \texorpdfstring{$c=0$}{c=0} при \texorpdfstring{$t\ge3$}{t≥3}}
+
+Пусть $B=\C[x,y]\subset A$. Здесь $c=0$, поэтому $\ord a\ge\ell-t+2$. На непустом открытом множестве кривая $y^2-b(x)y-a(x)=0$ имеет обыкновенный узел: при $\ell>t$ достаточно $b_1\neq0$; при $\ell=t$ достаточно $b_1^2+4a_2\neq0$. Над алгебраическим замыканием поля параметров существуют формальные корни $r_1,r_2$ с $r_1-r_2=x\cdot\mathrm{unit}$. Координаты $u=y-r_1$, $v=y-r_2$ дают $uv=0$. Идеал $(x^{\ell+1},x^ty)$ становится $(u^{\ell+1},v^{t+1})$ с точностью до перестановки. Таким образом
+\[
+ B\simeq\C[u,v]/(uv,u^{p+1},v^{q+1}),\qquad p=\ell,\quad q=t.
+\]
+Обозначим новые цокольные элементы $\sigma=u^p$, $\tau=v^q$; здесь $p,q\ge3$.
+
+Умножение имеет вид $uz_i=a_i\sigma+b_i\tau$, $vz_i=c_i\sigma+d_i\tau$, $z_iz_j=Q_{ij}\sigma+P_{ij}\tau$. Для общих параметров формы $Q,P$ невырождены. Столбцы $\alpha=-P^{-1}b$, $\beta=-Q^{-1}c$ и замены $U_0=u+\sum\alpha_iz_i$, $V_0=v+\sum\beta_iz_i$ устраняют смешанные компоненты: $U_0z_i$ имеет только $\sigma$, $V_0z_i$ --- только $\tau$. При $p,q\ge3$ также $U_0^p=\sigma$, $V_0^q=\tau$, поскольку смешанные члены убиваются условиями $Z\m_B^2=0$, $Z^2\subset S$, $ZS=0$. Если $U_0V_0=a\sigma+b\tau$, замена $U=U_0-bV_0^{q-1}$, $V=V_0-aU_0^{p-1}$ даёт $UV=0$. Затем $Z_i=z_i-a'_iU^{p-1}-d'_iV^{q-1}$ обращает в нуль $UZ_i,VZ_i$. Использованы $2(p-1)>p$, $2(q-1)>q$ и $U^{p-1}V^{q-1}=0$. Все замены обратимы на $\m/\m^2$.
+
+Общий член $P_2$ приводится к
+\begin{equation}\label{eq:h2-normal}
+ UV=UZ_i=VZ_i=0,\quad U^{p+1}=V^{q+1}=0,\quad
+ Z_iZ_j=Q_{ij}U^p+P_{ij}V^q.
+\end{equation}
+Эта алгебра положительно градуирована весами $\wt(U)=1/p$, $\wt(V)=1/q$, $\wt(Z_i)=1/2$. При невырожденных $Q,P$ цоколь равен $\langle U^p,V^q\rangle$, а
+\[
+ \Ann(\m^2)=\langle U^{p-1},U^p,V^{q-1},V^q,Z_1,\dots,Z_k\rangle,
+\]
+то есть $s=2$, $s_2=k+2=e$. Эйлерово поле и лемма~\ref{lem:euler-socle} дают~\eqref{eq:S} на плотном открытом, значит на всей ветви $c=0$, $t\ge3$.
+
+\subsection{Ветвь \texorpdfstring{$c=0$}{c=0} при \texorpdfstring{$t=2$}{t=2}}
+
+Случай $\ell=2$ есть $\m^3=0$: $2e$ цокольных дифференцирований и эйлерово поле дают $2e+1=n+e-2$.
+
+Пусть $\ell\ge3$. На $W=\langle y,z_1,\dots,z_k\rangle$ обозначим через $\varepsilon$ коэффициент при $y$. Для $\sigma=x^\ell$, $\tau=xy$
+\[
+ xw=\varepsilon(w)\tau,\qquad ww'=F(w,w')\sigma+G(w,w')\tau,\qquad x^2W=0.
+\]
+Для общего члена $G$ невырождена. Пусть $\omega=(\ell/2-1)G^{-1}\varepsilon$. Поле
+\[
+ E(x)=x+\omega,\qquad E(w)=\tfrac\ell2 w-F(\omega,w)x^{\ell-1}
+\]
+--- дифференцирование: $E(\sigma)=\ell\sigma$, $E(\tau)=\ell\tau$, а проверка $xw$ использует $G(\omega,w)=(\ell/2-1)\varepsilon(w)$. Линейная часть имеет собственные значения $1$ и $\ell/2$, то есть обратима. При невырожденной $G$ цоколь двумерен, $\Ann(\m^2)=\langle x^{\ell-1},\sigma,\tau,W\rangle$ имеет размерность $k+4=e+2$, снова $s=2$, $s_2=e$. Полунепрерывность даёт~\eqref{eq:S} для всего $P_2$ при $t=2$.
+
+\subsection{Ветвь \texorpdfstring{$c\neq0$}{c≠0}}
+
+Здесь $\beta=\Delta=0$. Замена $z_i\mapsto z_i-(\alpha_i/c)\tau$ даёт $yz_i=xz_i=0$. Плоское ядро $B$ имеет цоколь $\langle\sigma\rangle$. Для невырожденной $\Gamma$ алгебра $A$ --- квадратичное присоединение $k$ переменных к плоской горенштейновой $B$. Формула теоремы~\ref{thm:quad-add} даёт $\dim\Der A=\dim\Der B+2k+k(k+1)/2$. По теореме~\ref{thm:briancon} $\dim\Der B\ge\dim B$, откуда
+\[
+ \dim\Der A\ge n+e-2+\tfrac{k(k+1)}2.
+\]
+Невырожденные $\Gamma$ плотны, семейство свободно, поэтому оценка сохраняется при вырождении $\Gamma$.
+
+Этим исчерпана нормальная форма, что доказывает теорему~\ref{thm:h2}.
+
+\subsection{Точность}
+
+\begin{proposition}
+При любых $p\ge q\ge3$, $k\ge1$ алгебра~\eqref{eq:h2-normal} с $Q=I_k$ и $P=\mathrm{diag}(\lambda_1,\dots,\lambda_k)$, где $\lambda_i$ попарно различны и ненулевые, имеет $\dim\Der A=p+q+2k+1=n+e-2$. При фиксированных $k\ge1$, $t\ge3$, $\ell\ge t$ общий член ветви $c=0$ экстремален.
+\end{proposition}
+
+\begin{proof}
+Из $UZ_i=VZ_i=UV=0$ следует $D(U)\in\langle U,\dots,U^p,V^q\rangle$, $D(V)\in\langle V,\dots,V^q,U^p\rangle$, $D(Z_i)\in\langle U^p,V^q,Z\rangle$. Отсутствие $Z$-компоненты в $D(U)$: $V^q$-компоненты равенств $Z_iD(U)+UD(Z_i)=0$ дают $P\cdot(D(U))_Z=0$. Аналогично $Q$ убивает $Z$-компоненту $D(V)$. Пусть $a,b$ --- коэффициенты при $U,V$, $M$ --- матрица на $Z$. Произведения $Z_iZ_j$ дают $M+M^t=pa I_k$ и $PM+M^tP=qb P$. Отсюда $pa=qb$, а попарная различность $\lambda_i$ убивает кососимметрическую часть $M$. Для линейной части остаётся один параметр; нелинейные и цокольные компоненты дают $p+q+2k$ параметров.
+\end{proof}
+
+Равенство не обязано сохраняться при вырождении: $A=\C[x,y,z]/(x^5,x^3y,y^2,xz,yz,z^2)$ имеет $H=(1,3,2,2,1)$, $n=9$, $e=3$ и $\dim\Der=17>10$.
+
+
+\begin{thebibliography}{2}
+\bibitem{Briancon} J. Briançon, \emph{Description de $\operatorname{Hilb}^{n}\mathbb C\{x,y\}$}, Invent. Math. 41 (1977), 45--89. \href{https://doi.org/10.1007/BF01390164}{DOI}.
+\bibitem{Premet} A. Premet, \emph{Nilpotent commuting varieties of reductive Lie algebras}, Invent. Math. 154 (2003), 653--683, Corollary 4.1. \href{https://arxiv.org/abs/math/0302204}{arXiv}.
+\end{thebibliography}
+\end{document}

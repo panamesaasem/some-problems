@@ -1,0 +1,738 @@
+\documentclass[12pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm,top=27mm,bottom=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{array,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On finiteness of additive actions on complete toric varieties},
+  pdfsubject={Additive actions, toric threefolds, and diagonal congruence}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Aaff}{\mathbb A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+
+\title{On finiteness of additive actions on complete toric varieties}
+\date{}
+\subjclass[2020]{Primary 14M25, 14L30; Secondary 14J50, 14R20}
+\keywords{Toric variety, additive action, automorphism group, Demazure root,
+  unipotent subgroup, diagonal congruence}
+
+\begin{document}
+\begin{abstract}
+\textit{Working manuscript.} 
+We construct a smooth projective toric threefold with infinitely many
+equivalence classes of additive actions and classify all these actions.
+Their classes form a one-parameter family and seven additional classes.
+This gives a negative answer to the question whether every complete toric
+threefold has only finitely many additive actions up to equivalence.
+For a specified configuration of all Demazure roots, we identify the
+classification with diagonal congruence of symmetric matrices and obtain
+a finiteness criterion. We also construct examples in every dimension at
+least three and prove finiteness when a maximal unipotent subgroup has
+dimension at most one more than the variety.
+\end{abstract}
+\maketitle
+
+\section*{Introduction}
+
+Let $k$ be an algebraically closed field of characteristic zero. All
+varieties and algebraic groups are defined over~$k$, and all open subsets
+are understood in the Zariski topology. We denote the additive group of
+$k$ by~$\Ga$ and its multiplicative group by~$\Gm$.
+
+\begin{definition}
+An \emph{additive action} on an $n$-dimensional variety~$X$ is an effective
+regular action of~$\Ga^n$ with an open orbit. Two such actions $a$ and $a'$
+are \emph{equivalent} if there exist $f\in\Aut(X)$ and
+$\phi\in\Aut(\Ga^n)=\GL_n(k)$ such that
+\begin{equation}\label{eq:equivalence}
+ f(a(g,x))=a'(\phi(g),f(x))
+ \qquad(g\in\Ga^n,\ x\in X).
+\end{equation}
+\end{definition}
+
+Thus equivalence concerns both the variety and the acting group. It is
+equivalent to conjugacy of the image subgroups in~$\Aut(X)$; a choice of
+basis in the Lie algebra of an image subgroup gives no further invariant.
+
+Arzhantsev and Romaskevich~\cite{AR} proved that a complete toric variety
+admits an additive action if and only if it admits one normalized by the
+acting torus, and that all torus-normalized additive actions are equivalent.
+These results solve the existence problem, but leave the classification
+of actions which are not normalized by the torus. In
+\cite[Section~6, Problem~2]{AR}, they ask to classify additive actions
+on a fixed toric variety and to determine when infinitely many classes
+occur. The latter question is also posed for complete toric varieties
+in~\cite[Problem~5.15]{AZ}.
+
+In dimension two, Dzhunusov~\cite[Theorem~3]{DzS} proved that a complete
+toric surface admitting an additive action has either one or two
+equivalence classes. In~\cite[Section~7, Problem~2]{DzS}, he asks to
+classify actions on complete toric threefolds, characterize uniqueness,
+and decide whether the number of classes is always finite.
+The uniqueness question was subsequently answered in~\cite{DzU}.
+The first purpose of the present paper is to answer the finiteness
+question in the negative, with a smooth projective example for which
+the entire set of classes can be described.
+
+Let $X$ be obtained from~$\PP^3$ by blowing up the line
+$\{z_0=z_3=0\}$ and then the strict transform of the line
+$\{z_0=z_2=0\}$, in homogeneous coordinates $[z_0:z_1:z_2:z_3]$.
+These lines are torus-invariant and meet at $[0:1:0:0]$.
+
+\begin{theorem*}[Theorem~\ref{thm:classification} and Proposition~\ref{prop:weak-fano}]
+The smooth projective toric threefold~$X$ has infinitely many equivalence
+classes of additive actions. The set of classes is in bijection with
+\[
+ k^\times\sqcup\{1,\ldots,7\}.
+\]
+All these actions have the same open orbit, isomorphic to~$\Aaff^3$.
+The variety~$X$ is weak Fano but is not Fano.
+\end{theorem*}
+
+Consequently, the threefold finiteness question has a negative answer
+even under smoothness and projectivity. Together with the surface
+classification, this shows that three is the smallest dimension in
+which a smooth complete toric variety can have infinitely many classes.
+The example also distinguishes the classification of open subsets
+isomorphic to affine space from that of additive actions on a fixed
+compactification. Chernov~\cite[Proposition~2]{Cher} shows that an action
+can be replaced by an equivalent one whose open orbit contains the
+dense torus orbit. The actions constructed here already share one such
+open orbit, but are not all equivalent.
+
+Our second purpose is to isolate a root configuration for which the
+finiteness problem has an explicit answer. Let $p_1,\ldots,p_n$ be ray
+generators forming a basis of the lattice~$N$, and let $m_1,\ldots,m_n$
+be the dual basis. Consider the condition
+\begin{equation}\label{eq:star}
+ \R=\{-m_1,\ldots,-m_n\}\sqcup
+       \{-m_i+m_j:j\in J\},
+ \qquad i\notin J,\quad r=|J|,
+\end{equation}
+where~$\R$ is the set of \emph{all} Demazure roots of the fan.
+
+\begin{theorem*}[Theorem~\ref{thm:star}]
+Let $X$ be a smooth complete toric variety satisfying~\eqref{eq:star}.
+Up to conjugacy by~$\Aut^0(X)$, its additive actions are parametrized by
+symmetric $r\times r$ matrices modulo diagonal congruence. There are
+finitely many classes under the full equivalence relation if and only
+if $r\leq1$: one class for $r=0$ and two classes for $r=1$.
+On a dense open subset, the rational quotient has dimension $r(r-1)/2$.
+\end{theorem*}
+
+The proof uses the structure of the automorphism group of a complete
+toric variety~\cite{Dem,Cox}. For~\eqref{eq:star}, the Lie algebra of its
+unipotent radical is a Heisenberg algebra with an additional central
+abelian factor. An abelian subalgebra defining an open orbit must contain
+the center. Its image in the symplectic quotient is a Lagrangian graph,
+so the remaining data form a symmetric matrix. Torus conjugation becomes
+diagonal congruence, and a ratio of three matrix entries yields the
+parameter in the threefold example.
+
+This criterion answers the general finiteness question for the class
+defined by~\eqref{eq:star}; it does not characterize all complete toric
+varieties with finitely many classes. Dzhunusov's uniqueness criterion
+\cite[Theorem~1 and Corollary~1]{DzU} describes the case in which a
+maximal unipotent subgroup has dimension~$n$.
+Proposition~\ref{prop:excess} extends the finite range to dimension~$n+1$,
+where there are exactly two classes. The description of maximal
+unipotent subgroups in~\cite[Theorem~3.8]{APS} provides the structural
+setting for such calculations. The classification in
+\cite[Theorem~4.4 and Algorithm~4.9]{APS} concerns \emph{regular}
+subgroups, meaning those normalized by the acting torus; the varying
+subgroups in our construction lie outside this normalized class.
+
+There are related examples in different settings. Perepechko constructs
+infinite families on non-toric projective surfaces
+\cite[Remark~5.10]{Per}; the toric surface theorem prevents this
+phenomenon in dimension two in the present category.
+Levic\'an-Santib\'a\~nez and Montero~\cite{LM} classify existence and
+uniqueness for smooth toric Fano varieties through dimension six.
+Our threefold is weak Fano and not Fano, so it lies outside that
+classification. We make no assertion about finiteness for smooth
+Fano toric varieties.
+
+In Section~\ref{sec:prelim}, we recall the facts about toric automorphism
+groups used in the proofs. Section~\ref{sec:matrices} proves the
+symmetric-matrix criterion. In Section~\ref{sec:threefold}, we construct
+the threefold, compute its automorphism group, and classify its additive
+actions. Section~\ref{sec:consequences} gives examples in higher
+dimensions and the additional finiteness result.
+
+\section{Toric automorphisms and additive actions}\label{sec:prelim}
+
+In this section we fix the notation and recall the standard facts needed
+to pass from additive actions to Lie subalgebras.
+
+Let $\Sigma$ be a smooth complete fan in $N\simeq\Z^n$, let
+$M=\operatorname{Hom}(N,\Z)$, and let $X=X_\Sigma$. We write $T$ for
+the acting torus and $v_\rho$ for the primitive generator of a ray
+$\rho\in\Sigma(1)$.
+
+\begin{definition}
+A \emph{Demazure root} with distinguished ray~$\rho$ is an element
+$e\in M$ satisfying
+\begin{equation}\label{eq:root}
+ \langle e,v_\rho\rangle=-1,\qquad
+ \langle e,v_{\rho'}\rangle\geq0
+ \quad\text{for all }\rho'\ne\rho.
+\end{equation}
+A root~$e$ is \emph{semisimple} if $-e$ is also a root, and
+\emph{unipotent} otherwise.
+\end{definition}
+
+For a complete fan, no additional condition on cones is required.
+The corresponding root vector field is given on~$T$ by
+\begin{equation}\label{eq:field}
+ \partial_e(\chi^m)=\langle m,v_\rho\rangle\chi^{m+e}.
+\end{equation}
+It extends to~$X$ and generates a one-parameter unipotent subgroup
+normalized by~$T$.
+
+The following facts are due to Demazure and Cox; see~\cite{Dem,Cox,APS}.
+The group $G=\Aut(X)$ is a linear algebraic group with finitely many
+connected components, and
+\begin{equation}\label{eq:lie-aut}
+ \Lie G=\Lie T\oplus\bigoplus_{e\in\R}k\partial_e.
+\end{equation}
+Its identity component is generated by~$T$ and the root subgroups.
+If there are no semisimple roots, then
+\begin{equation}\label{eq:solvable}
+ G^0=T\ltimes U,
+\end{equation}
+where $U$ is the unipotent radical, generated by all root subgroups.
+These facts apply to smooth complete varieties without a projectivity
+assumption.
+
+Every component of~$G$ has a representative normalizing~$T$: one
+conjugates its image of~$T$ back to~$T$ by an element of~$G^0$.
+Such a representative induces a lattice automorphism preserving
+$\Sigma$. The kernel of this action is~$T$. Indeed, an automorphism
+commuting with~$T$ preserves its unique dense orbit and acts there by a
+translation; equality with this translation extends to~$X$.
+
+\begin{lemma}\label{lem:subalgebras}
+Assume that~$X$ has no semisimple Demazure roots, and write
+$G^0=T\ltimes U$. Additive actions on~$X$ are identified with abelian
+$n$-dimensional subalgebras $W\subseteq\Lie U$ whose evaluation at a
+general point of~$X$ has rank~$n$, modulo conjugation by~$G$.
+\end{lemma}
+\begin{proof}
+The image $H\simeq\Ga^n$ of an additive action is connected and hence
+contained in~$G^0$. Its image in the torus $G^0/U$ is trivial, so
+$H\subseteq U$. Conversely, in characteristic zero the exponential map
+identifies Lie subalgebras of a unipotent group with connected closed
+subgroups. An abelian $n$-dimensional subalgebra therefore gives a subgroup
+isomorphic to~$\Ga^n$. The rank condition is exactly the condition for
+an open orbit, and the inclusion of this subgroup in~$\Aut(X)$ makes
+the action effective. Finally,~\eqref{eq:equivalence} identifies actions
+precisely when their image subgroups are conjugate.
+\end{proof}
+
+\section{A symmetric-matrix criterion}\label{sec:matrices}
+
+We now classify additive actions for the root configuration introduced
+in~\eqref{eq:star}.
+
+\begin{theorem}\label{thm:star}
+Let $X$ be a smooth complete toric $n$-dimensional variety. Suppose that
+some primitive ray generators $p_1,\ldots,p_n$ form a basis of~$N$,
+and that all Demazure roots are exactly those in~\eqref{eq:star}.
+Then the following statements hold.
+\begin{enumerate}
+\item The $\Aut^0(X)$-conjugacy classes of additive actions are in
+  bijection with symmetric $r\times r$ matrices modulo
+  $A\mapsto DAD$, where $D$ is invertible and diagonal.
+\item Under the full equivalence relation, the number of classes is
+  finite if and only if $r\leq1$. It is one for $r=0$ and two for $r=1$.
+\item On a dense open subset, the rational quotient has dimension
+  $r(r-1)/2$. Passing to the full automorphism group does not change
+  this dimension.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $z_l=\chi^{m_l}$ on the dense torus. The root vector fields are
+\begin{equation}\label{eq:PQ}
+ P_l=\frac{\partial}{\partial z_l}\quad(1\leq l\leq n),
+ \qquad Q_j=z_j\frac{\partial}{\partial z_i}\quad(j\in J).
+\end{equation}
+These expressions are used on~$T$; their extension to~$X$ follows
+from~\eqref{eq:field}. There are no semisimple roots, so $G^0=T\ltimes U$
+and
+\[
+ \mathfrak u=\Lie U=\Span(P_1,\ldots,P_n,Q_j:j\in J),
+ \qquad [P_j,Q_k]=\delta_{jk}P_i.
+\]
+All other brackets vanish. Its center is
+\begin{equation}\label{eq:center}
+ Z=\Span(P_i,P_l:l\notin J\cup\{i\}),\qquad \dim Z=n-r.
+\end{equation}
+If $r=0$, the algebra is abelian of dimension~$n$, and there is only
+one possible image subgroup. Hence assume that $r>0$.
+
+\emph{The subalgebras.}
+The coefficient of~$P_i$ in the bracket defines a nondegenerate
+alternating form on the $2r$-dimensional space~$\mathfrak u/Z$.
+For an abelian $n$-plane~$W$, its image in this quotient is isotropic
+and has dimension at most~$r$. Thus
+$\dim(W\cap Z)\geq n-r=\dim Z$.
+It follows that $Z\subseteq W$ and $W/Z$ is Lagrangian.
+
+Let $E=\Span(P_j:j\in J)$ and $F=\Span(Q_j:j\in J)$.
+The fields in~$F$ move only~$z_i$, while~$Z$ already contains~$P_i$
+and the translations in all coordinates outside~$J$.
+The evaluation of~$W$ has rank~$n$ if and only if the projection
+$W/Z\longrightarrow E$ is an isomorphism.
+Therefore~$W/Z$ is the graph of a map $E\to F$. Commutativity is
+equivalent to symmetry of its matrix, so all subalgebras are
+\begin{equation}\label{eq:graph}
+ W_A=Z\oplus\Span\left(P_j+\sum_{k\in J}A_{kj}Q_k:j\in J\right),
+ \qquad A=A^{\mathsf t}.
+\end{equation}
+Conversely, every~$W_A$ is abelian and has rank~$n$ on~$T$, and
+Lemma~\ref{lem:subalgebras} gives an additive action.
+
+\emph{Conjugation.}
+Since $[\mathfrak u,W_A]\subseteq Z\subseteq W_A$, conjugation
+by~$U$ fixes each~$W_A$. If $t\in T$ acts by $z_l\mapsto t_lz_l$,
+its action on matrices is
+\begin{equation}\label{eq:weights}
+ A_{jk}\longmapsto\frac{t_i}{t_jt_k}A_{jk}.
+\end{equation}
+Over an algebraically closed field these transformations are exactly
+diagonal congruences: the scalar~$t_i$ is absorbed by a square root.
+This proves the first statement.
+
+For $r=1$, diagonal congruence has two orbits, zero and nonzero.
+They remain distinct under~$G$. A fan automorphism fixes~$p_i$, the
+unique ray with two distinguished roots, and fixes~$p_j$, which is
+determined by the other root distinguished by~$p_i$. Its action on
+the root vectors therefore preserves the zero-matrix condition.
+
+For $r\geq2$, choose two indices $j,k\in J$ and matrices with the block
+\[
+ \begin{pmatrix}1&1\\1&\lambda\end{pmatrix},
+ \qquad\lambda\in k^\times,
+\]
+and zeros elsewhere. The function
+\begin{equation}\label{eq:lambda}
+ \lambda(A)=\frac{A_{jj}A_{kk}}{A_{jk}^2}
+\end{equation}
+is invariant under~\eqref{eq:weights} and equals~$\lambda$ on this family.
+Hence there are infinitely many $G^0$-classes. Since $G/G^0$ is finite,
+a $G$-class contains only finitely many $G^0$-classes, and infinitude
+persists.
+
+Finally, on the open set where all entries are nonzero, the diagonal
+congruence weights have rank~$r$: the diagonal weights are independent,
+and each off-diagonal weight is half the sum of two diagonal weights.
+The rational quotient has dimension $r(r+1)/2-r=r(r-1)/2$.
+A finite quotient preserves this dimension.
+\end{proof}
+
+\begin{remark}
+The hypothesis specifies the entire root set. Additional roots can
+enlarge the group of conjugations and remove matrix parameters, so the
+theorem cannot be applied merely from the presence of the listed roots.
+The quotient dimension refers to a rational quotient on a dense open
+subset, without asserting a global moduli space for all degenerations.
+\end{remark}
+
+\section{A smooth projective toric threefold}\label{sec:threefold}
+
+In this section we give the fan of the threefold from the introduction
+and obtain the full classification of its additive actions.
+
+\subsection{The fan and its roots}
+Let $N=\Z^3$ and set
+\begin{align*}
+ v_1&=(1,0,0),&v_2&=(0,1,0),&v_3&=(0,0,1),\\
+ v_4&=(-1,-1,-1),&v_5&=(-1,-1,0),&v_6&=(-1,0,-1).
+\end{align*}
+The maximal cones of~$\Sigma$ are
+\begin{equation}\label{eq:cones}
+ 123,\quad145,\quad135,\quad235,\quad
+ 146,\quad126,\quad456,\quad256,
+\end{equation}
+where $abc$ denotes $\cone(v_a,v_b,v_c)$.
+Starting with the fan of~$\PP^3$, subdivide~$\cone(v_4,v_3)$ by
+$v_5=v_4+v_3$, and then~$\cone(v_4,v_2)$ by $v_6=v_4+v_2$.
+These star subdivisions correspond to the two blow-ups described in
+the introduction. Their centers are smooth, so~$X=X_\Sigma$ is smooth
+and projective. The cone~$123$ is unchanged and gives a chart
+$X_{123}\simeq\Aaff^3$.
+
+\begin{lemma}\label{lem:roots}
+The Demazure roots of~$\Sigma$ are
+\[
+ \R=\{-m_1,-m_2,-m_3,-m_1+m_2,-m_1+m_3\},
+\]
+where $m_1,m_2,m_3$ is the basis dual to $v_1,v_2,v_3$.
+\end{lemma}
+\begin{proof}
+A root distinguished by~$v_1$ is $(-1,b,c)$ with $b,c\geq0$.
+The inequality for~$v_4$ gives $b+c\leq1$; those for~$v_5,v_6$
+give no further restrictions. This yields
+$(-1,0,0)$, $(-1,1,0)$, and $(-1,0,1)$.
+
+A root distinguished by~$v_2$ is $(a,-1,c)$ with $a,c\geq0$.
+The inequality for~$v_6$ gives $-a-c\geq0$, hence $a=c=0$.
+Similarly, the only root distinguished by~$v_3$ is $(0,0,-1)$.
+
+If~$v_5$ or~$v_6$ is distinguished, the inequalities for
+$v_1,v_2,v_3,v_4$ force all coordinates to be zero, which is impossible.
+If~$v_4$ is distinguished, the coordinates $(a,b,c)$ are nonnegative,
+and the inequalities for~$v_5,v_6$ give $a+b=a+c=0$.
+Again the vector is zero and is not a root.
+\end{proof}
+
+\subsection{The Cox ring and the automorphism group}
+The Cox ring is $S=k[x_1,\ldots,x_6]$. In the basis
+$\deg x_4,\deg x_5,\deg x_6$ of $\Cl(X)\simeq\Z^3$, the degrees are
+\[
+\begin{gathered}
+ \deg x_1=(1,1,1),\quad\deg x_2=(1,1,0),\quad\deg x_3=(1,0,1),\\
+ \deg x_4=(1,0,0),\quad\deg x_5=(0,1,0),\quad\deg x_6=(0,0,1).
+\end{gathered}
+\]
+The homogeneous components containing variables have bases
+\begin{align*}
+ S_{111}&=\Span(x_1,x_2x_6,x_3x_5,x_4x_5x_6),\\
+ S_{110}&=\Span(x_2,x_4x_5),\qquad
+ S_{101}=\Span(x_3,x_4x_6),\\
+ S_{100}&=kx_4,\qquad S_{010}=kx_5,\qquad S_{001}=kx_6.
+\end{align*}
+The degree-zero root derivations are
+\begin{align*}
+ P_1&=x_4x_5x_6\partial_{x_1},&
+ P_2&=x_4x_5\partial_{x_2},&
+ P_3&=x_4x_6\partial_{x_3},\\
+ Q_2&=x_2x_6\partial_{x_1},&
+ Q_3&=x_3x_5\partial_{x_1}.
+\end{align*}
+Only $[P_2,Q_2]=[P_3,Q_3]=P_1$ are nonzero. Thus
+\[
+ G^0=T\ltimes U,\qquad \dim G^0=8,\qquad
+ \Lie U\simeq\mathfrak h_5,
+\]
+where $\mathfrak h_5$ is the five-dimensional Heisenberg Lie algebra.
+On the chart~$X_{123}$, the coordinates
+\[
+ y_1=\frac{x_1}{x_4x_5x_6},\qquad
+ y_2=\frac{x_2}{x_4x_5},\qquad y_3=\frac{x_3}{x_4x_6}
+\]
+turn these fields into $\partial_{y_1},\partial_{y_2},\partial_{y_3},
+y_2\partial_{y_1},y_3\partial_{y_1}$, respectively.
+
+\begin{lemma}\label{lem:connected}
+The group $\Aut(X)$ is connected.
+\end{lemma}
+\begin{proof}
+A lattice automorphism preserving~$\Sigma$ preserves the number of
+roots distinguished by each ray. By Lemma~\ref{lem:roots}, these numbers
+are $3,1,1,0,0,0$. It therefore fixes~$v_1$ and either fixes or
+interchanges~$v_2,v_3$. In the first case it is the identity on a basis.
+In the second it fixes~$v_4$ and interchanges~$v_5,v_6$, but sends
+the maximal cone~$235$ to~$236$, absent from~\eqref{eq:cones}.
+Thus the fan has no nontrivial lattice automorphisms. By the normalizer
+description in Section~\ref{sec:prelim}, every component of~$G$ has a
+representative in~$T$. Hence $G=G^0$.
+\end{proof}
+
+\subsection{The actions and their equivalence classes}
+For $a,b,c\in k$, put
+\begin{equation}\label{eq:Wabc}
+ W_{a,b,c}=\Span(P_1,\ P_2+aQ_2+bQ_3,\ P_3+bQ_2+cQ_3).
+\end{equation}
+This is an abelian Lie subalgebra. Its exponential acts on~$X_{123}$ by
+\begin{align}
+ y_2'&=y_2+s_2,\qquad y_3'=y_3+s_3,\nonumber\\
+ y_1'&=y_1+s_1+s_2(ay_2+by_3)+s_3(by_2+cy_3)\nonumber\\
+     &\hspace{22mm}+\tfrac12(as_2^2+2bs_2s_3+cs_3^2).
+ \label{eq:action}
+\end{align}
+The action is global because~$W_{a,b,c}\subseteq\Lie U$.
+The Cox derivations are also triangular, locally nilpotent, and of
+degree zero. Formula~\eqref{eq:action} shows that~$X_{123}$ is a simply
+transitive orbit for every~$(a,b,c)$.
+
+By Theorem~\ref{thm:star}, every additive action arises in this way.
+By Lemma~\ref{lem:connected}, equivalence is exactly the torus action
+on the symmetric matrix
+$\left(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\right)$:
+\begin{equation}\label{eq:abc}
+ (a,b,c)\longmapsto
+ \left(\frac{t_1}{t_2^2}a,\frac{t_1}{t_2t_3}b,
+                         \frac{t_1}{t_3^2}c\right).
+\end{equation}
+Conjugation by~$U$ fixes every~$W_{a,b,c}$.
+
+\begin{theorem}\label{thm:classification}
+A complete set of representatives for the equivalence classes of
+additive actions on~$X$ is given by~\eqref{eq:action} with parameters
+\[
+\begin{array}{c|l}
+ b=0 &(0,0,0),\ (1,0,0),\ (0,0,1),\ (1,0,1)\\[2pt]
+ b\ne0,\ ac=0 &(0,1,0),\ (1,1,0),\ (0,1,1)\\[2pt]
+ abc\ne0 &(1,1,\lambda),\quad\lambda\in k^\times.
+\end{array}
+\]
+Distinct values of~$\lambda$ give inequivalent actions. All actions have
+the same open orbit~$X_{123}\simeq\Aaff^3$.
+\end{theorem}
+\begin{proof}
+The zero entries of~$(a,b,c)$ are preserved by~\eqref{eq:abc}.
+When $b=0$, each diagonal entry can independently be normalized to
+$0$ or~$1$. When $b\ne0$ and $ac=0$, all nonzero entries can be
+normalized to~$1$. When $abc\ne0$, normalize $a=b=1$; the remaining
+entry is~$ac/b^2$. This ratio is invariant under~\eqref{eq:abc}, so
+the list is complete and its members are pairwise inequivalent.
+The assertion about the open orbit follows from~\eqref{eq:action}.
+\end{proof}
+
+\begin{remark}
+The description $k^\times\sqcup\{1,\ldots,7\}$ concerns the \emph{set}
+of classes. The seven further classes are not asserted to be isolated
+points of a moduli space. Allowing automorphisms of the acting group
+does not remove~$ac/b^2$, since the invariant depends on the image
+subgroup rather than on its chosen basis.
+\end{remark}
+
+\subsection{The anticanonical divisor}
+We verify the weak Fano assertion from the introduction.
+
+\begin{proposition}\label{prop:weak-fano}
+The anticanonical divisor of~$X$ is nef and big, but not ample.
+\end{proposition}
+\begin{proof}
+Write $-K_X=\sum_{i=1}^6D_i$. Its local characters~$m_\sigma$,
+defined by $\langle m_\sigma,v_i\rangle=-1$ for $i\in\sigma$, are
+\[
+\begin{array}{c|c@{\qquad}c|c}
+ \sigma&m_\sigma&\sigma&m_\sigma\\\hline
+ 123&(-1,-1,-1)&145&(-1,2,0)\\
+ 135&(-1,2,-1)&235&(2,-1,-1)\\
+ 146&(-1,0,2)&126&(-1,-1,2)\\
+ 456&(1,0,0)&256&(2,-1,-1).
+\end{array}
+\]
+For each of them, $\langle m_\sigma,v_l\rangle+1\geq0$ for every~$l$.
+The toric nefness criterion therefore applies. The polytope
+\[
+ P_{-K_X}=\{m\in M_{\mathbb R}:\langle m,v_l\rangle\geq-1
+                  \text{ for }1\leq l\leq6\}
+\]
+contains a neighborhood of zero, so~$-K_X$ is big.
+For $\sigma=235$ and the ray~$v_6$ outside this cone, however,
+$\langle(2,-1,-1),v_6\rangle+1=0$. The strict inequalities required
+for ampleness fail.
+\end{proof}
+
+\section{Higher dimensions and a finite case}\label{sec:consequences}
+
+We finish with consequences for the finiteness questions discussed in
+the introduction.
+
+\subsection{Examples in every dimension at least three}
+\begin{proposition}\label{prop:alln}
+For every $n\geq3$, there is a smooth projective toric variety~$X_n$
+of dimension~$n$ with infinitely many classes of additive actions.
+On a dense open subset, the rational quotient of the parameter space
+has dimension~$(n-1)(n-2)/2$.
+\end{proposition}
+\begin{proof}
+Start with the fan of~$\PP^n$, whose rays are generated by
+$p_1,\ldots,p_n$ and $q=-\sum_{l=1}^np_l$. Successively subdivide
+the two-dimensional cones~$\cone(q,p_j)$, for $2\leq j\leq n$,
+by adding the rays~$q+p_j$. Each subsequent two-dimensional cone
+remains a cone after the preceding subdivisions. All centers are
+smooth and invariant, so the resulting variety is smooth and
+projective. The cone~$\cone(p_1,\ldots,p_n)$ is unchanged.
+
+For a root distinguished by~$p_1$, the inequality for~$q$ bounds
+the sum of its nonnegative coefficients by~$1$. These roots are
+$-m_1$ and $-m_1+m_j$, $2\leq j\leq n$.
+For a root distinguished by~$p_j$, $j\geq2$, the inequality
+for~$q+p_j$ forces all other coefficients to vanish, leaving~$-m_j$.
+No root is distinguished by~$q+p_j$, since the inequalities for
+$p_1,\ldots,p_n,q$ would force it to be zero.
+If~$q$ were distinguished, a nonnegative coefficient vector would
+have to be supported in each singleton~$\{j\}$, $2\leq j\leq n$.
+This is impossible for~$n\geq3$.
+Thus the entire root set is~\eqref{eq:star} with $i=1$ and $r=n-1$.
+Theorem~\ref{thm:star} proves both assertions.
+\end{proof}
+
+\begin{corollary}\label{cor:minimal}
+The smallest dimension of a smooth complete toric variety with
+infinitely many equivalence classes of additive actions is three.
+\end{corollary}
+\begin{proof}
+A smooth complete toric curve is~$\PP^1$ and has one class.
+For complete toric surfaces, there are at most two classes
+by~\cite[Theorem~3]{DzS}. Theorem~\ref{thm:classification} supplies
+a smooth projective example in dimension three.
+\end{proof}
+
+\subsection{Maximal unipotent subgroups of small dimension}
+The uniqueness theorem of~\cite{DzU} identifies the smallest possible
+dimension of a maximal unipotent subgroup with uniqueness of an
+additive action. One further root still gives finitely many classes.
+
+\begin{proposition}\label{prop:excess}
+Let $X$ be a smooth complete toric variety of dimension~$n$ admitting
+an additive action, and let $U_{\max}\subseteq\Aut(X)$ be a maximal
+unipotent subgroup. If $\dim U_{\max}\leq n+1$, the number of
+equivalence classes is finite. It is one when $\dim U_{\max}=n$
+and two when $\dim U_{\max}=n+1$.
+\end{proposition}
+\begin{proof}
+By~\cite{AR,DzU}, the rays can be ordered so that $p_1,\ldots,p_n$
+form a basis and the remaining rays lie in the negative octant.
+Write
+\[
+ p_s=-\sum_{l=1}^n\alpha_{sl}p_l\quad(s>n),\qquad \alpha_{sl}\geq0,
+\]
+and denote the columns $(\alpha_{sl})_{s>n}$ by~$C_l$.
+Every column is nonzero, by completeness.
+
+Let $\R_i$ be the roots distinguished by~$p_i$.
+By~\cite[Proposition~2(2)--(3)]{DzS}, the positive root system
+$\R^+=\R_{\mathrm{unip}}\cup\mathcal S^+$ of~$U_{\max}$ can be
+chosen inside $\bigcup_{i=1}^n\R_i$.
+It contains every~$-m_i$: if this root is semisimple, its opposite~$m_i$
+has distinguished ray outside the chosen basis, and thus cannot
+belong to~$\mathcal S^+$.
+Every additive subgroup is conjugate into~$U_{\max}$.
+When $\dim U_{\max}=n$, the only possible image is~$U_{\max}$
+itself; this is also~\cite[Corollary~1]{DzU}.
+
+Suppose that $\dim U_{\max}=n+1$. The unique further positive root
+must be~$-m_i+m_j$. Indeed, a root
+$-m_i+\sum_{j\ne i}b_jm_j$ with $\sum b_j\geq2$ would yield
+at least two further positive roots.
+If $b_j\geq2$, both $-m_i+m_j$ and $-m_i+2m_j$ satisfy the root
+inequalities. If $b_j,b_k>0$ for $j\ne k$, the same holds for
+$-m_i+m_j$ and $-m_i+m_k$.
+In the first case $C_i\geq2C_j$, and in the second
+$C_i\geq C_j+C_k$, componentwise.
+An elementary root $-m_i+m_j$ is semisimple exactly when $C_i=C_j$.
+The nonzero columns therefore show that the indicated elementary
+roots are unipotent. A root with coefficient~$2$ is also unipotent,
+since its opposite is negative on~$p_j$ by~$-2$.
+These distinct roots belong to every positive root system,
+contradicting the existence of only one further positive root.
+
+Consequently,
+\[
+ \Lie U_{\max}\simeq\mathfrak h_3\oplus k^{n-2}.
+\]
+As in the proof of Theorem~\ref{thm:star}, every abelian $n$-plane
+with an open orbit is $Z\oplus k(P_j+cQ_j)$, where~$Z$ is the
+$(n-1)$-dimensional center. Torus conjugation sends
+$c$ to $(t_i/t_j^2)c$, reducing~$c$ to~$0$ or~$1$.
+Thus there are at most two classes under the full automorphism group.
+The uniqueness criterion~\cite[Theorem~1]{DzU} excludes a single
+class when $\dim U_{\max}>n$. Hence there are exactly two.
+\end{proof}
+
+\begin{remark}
+Here~$U_{\max}$ need not be the unipotent radical: the additional
+positive root can be semisimple. The proof only uses conjugacy of
+unipotent subgroups into~$U_{\max}$.
+Our threefold has $\dim U_{\max}=5=n+2$, so the finite range in
+Proposition~\ref{prop:excess} cannot be extended to~$n+2$ without
+additional assumptions.
+The general characterization requested in~\cite{AR,AZ} remains open.
+The criterion here treats a specified root configuration, while the
+threefold construction rules out universal finiteness in dimension
+three and higher.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{APS}
+I.~Arzhantsev, A.~Perepechko, and K.~Shakhmatov,
+\textit{Radiant toric varieties and unipotent group actions},
+Bull. Sci. Math. \textbf{192} (2024), 103419.
+\arxiv{2209.04021}.
+
+\bibitem{AR}
+I.~Arzhantsev and E.~Romaskevich,
+\textit{Additive actions on toric varieties},
+Proc. Amer. Math. Soc. \textbf{145} (2017), 1865--1879.
+\arxiv{1510.07154}.
+
+\bibitem{AZ}
+I.~V.~Arzhantsev and Yu.~I.~Zaitseva,
+\textit{Equivariant completions of affine spaces},
+Russian Math. Surveys \textbf{77} (2022), 571--650.
+\href{https://www.mathnet.ru/eng/rm10046}{doi:10.4213/rm10046e}.
+
+\bibitem{Cher}
+A.~Chernov,
+\textit{Monomial algebras and $\Ga^n$-equivariant embeddings into
+toric varieties}, preprint, \arxiv{2510.22820}.
+
+\bibitem{Cox}
+D.~A.~Cox,
+\textit{The homogeneous coordinate ring of a toric variety},
+J. Algebraic Geom. \textbf{4} (1995), 17--50;
+with the correction to Proposition~4.3 in the arXiv version.
+\arxiv{alg-geom/9210008}.
+
+\bibitem{Dem}
+M.~Demazure,
+\textit{Sous-groupes alg\'ebriques de rang maximum du groupe de Cremona},
+Ann. Sci. \protect\'Ecole Norm. Sup. (4) \textbf{3} (1970), 507--588.
+\href{https://www.numdam.org/item/ASENS_1970_4_3_4_507_0/}{Numdam}.
+
+\bibitem{DzS}
+S.~Dzhunusov,
+\textit{Additive actions on complete toric surfaces},
+Internat. J. Algebra Comput. \textbf{31} (2021), 19--35.
+\arxiv{1908.03563}.
+
+\bibitem{DzU}
+S.~Dzhunusov,
+\textit{On uniqueness of additive actions on complete toric varieties},
+J. Algebra \textbf{609} (2022), 642--656.
+\arxiv{2007.10113}.
+
+\bibitem{LM}
+F.~Levic\'an-Santib\'a\~nez and P.~Montero,
+\textit{Classifying additive smooth Fano toric varieties},
+preprint, \arxiv{2511.03024}.
+
+\bibitem{Per}
+A.~Perepechko,
+\textit{Additive actions on projective surfaces with a finite number of
+orbits}, preprint, \arxiv{2508.07924}.
+
+\end{thebibliography}
+\end{document}

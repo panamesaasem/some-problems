@@ -1,0 +1,13 @@
+# Extending a commuting family of additive actions
+
+Let $B$ be an affine domain over an algebraically closed field $k$ of characteristic zero. Let $V\ne0$ be a vector space of commuting locally nilpotent derivations of $B$. Set $A=\bigcap_{D\in V}\ker D$ and assume $AV=V$. Write $U=\exp V$ with its finite-dimensional additive stages. Call an action triangular on $\mathbb A^N$ if the pullback of its $j$th coordinate is a nonzero scalar multiple of that coordinate plus a polynomial in the preceding ones in one fixed ordering.
+
+**Claim with proof.** A closed equivariant embedding of $\operatorname{Spec}B$ into a finite-dimensional affine space with a triangular $U$-action exists if and only if $A$ is a finitely generated $k$-algebra.
+
+For necessity take the restricted coordinates $f_1,\dots,f_N\in B$ in triangular order and choose the first $j$ with $f_j\notin A$. Write $C=k[f_1,\ldots,f_{j-1}]$. Choose $D\in V$ with $a=D(f_j)\ne0$. Given $q\in A$, $qD$ lies in $V$. Modulo the vector space $C$, the action $\exp(tqD)$ scales the class of $f_j$ by a polynomial multiplicative character of $(k,+)$, necessarily one. Differentiating gives $qa\in C$ for every $q$. Thus $aA$ is an ideal in the Noetherian ring $C\subset A$; multiplication by $a$ identifies $A$ with that finite $C$-module. Hence $A$ is finitely generated.
+
+Conversely let $A$ be finitely generated. The [finite-module lemma](README.md) provides generators $D_1,\dots,D_r$ of $V$ over $A$. Take a surjection $C=k[y_1,\ldots,y_s]\to A$. Choose a *linear* right inverse $\sigma:V\to C^r$ for $(c_i)\mapsto\sum_i\bar c_iD_i$. For finite algebra generators $b_h$ of $B$, choose $n_{ih}$ with $D_i^{n_{ih}+1}b_h=0$. Adjoin to $C$ one variable $z_{h,\alpha}$ for each $0\le\alpha_i\le n_{ih}$. The resulting polynomial ring surjects onto $B$ by $z_{h,\alpha}\mapsto D_1^{\alpha_1}\cdots D_r^{\alpha_r}b_h$.
+
+Define commuting linear fields $\delta_i$ that kill $C$ and send $z_{h,\alpha}$ to $z_{h,\alpha+e_i}$ or to zero at the boundary. They lift $D_i$. The field $\tau(E)=\sum_i\sigma_i(E)\delta_i$ lifts each $E\in V$. These lifts commute because their coefficients belong to $C$, which they kill. Place the $y_i$ first, then the $z_{h,\alpha}$ in decreasing order of $|\alpha|$. All $\tau(E)$ are strictly triangular, and the same finite bound on the number of shifts works for every $E$ on each variable. Their exponentials give the required triangular action. On any finite-dimensional parameter stage, the linear lifts have bounded coefficient degree and the exponential is polynomial in the parameters.
+
+The proof gives a simultaneous extension of the *given action*, with a fixed embedding for the entire commuting family. It uses replica closure $AV=V$ in the necessity and module steps.

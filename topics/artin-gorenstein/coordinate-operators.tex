@@ -1,0 +1,384 @@
+\documentclass[a4paper,reqno,12pt]{amsart}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1,T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}[SmallCapsFont={Times New Roman}]}
+    {\setmainfont{CMU Serif}[
+      Extension=.otf,
+      UprightFont=cmunrm,
+      BoldFont=cmunbx,
+      ItalicFont=cmunti,
+      BoldItalicFont=cmunbi]}
+\fi
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools,amscd}
+\usepackage[margin=23mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Координатные операции на Tor и цоколь}}
+\setlength{\emergencystretch}{3em}
+\tolerance=3500
+\hyphenation{диф-фе-рен-ци-аль-ных диф-фе-рен-ци-аль-ны-ми
+  диф-фе-рен-ци-ро-ва-ний диф-фе-рен-ци-ро-ва-ния диф-фе-рен-ци-ро-ва-ние
+  од-но-па-ра-мет-ри-че-ская од-но-па-ра-мет-ри-че-ских
+  горен-штей-но-вом горен-штей-но-вой горен-штей-но-вых
+  не-вы-рож-ден-ность не-вы-рож-ден-ной не-вы-рож-ден-на
+  гипер-пло-ско-стей гипер-по-верх-но-стей гипер-по-верх-но-сти
+  эк-ви-ва-ри-ант-ная эк-ви-ва-ри-ант-ной гра-ду-и-ро-ван-ных
+  до-пол-ни-тель-ных до-пол-ни-тель-ные ста-би-ли-за-то-ра
+  непо-сред-ствен-но ком-пен-си-ро-вать ав-то-мор-физ-мов}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Теорема}[section]
+\newtheorem{lemma}[theorem]{Лемма}
+\newtheorem{proposition}[theorem]{Предложение}
+\newtheorem{corollary}[theorem]{Следствие}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Определение}
+\newtheorem{example}[theorem]{Пример}
+\newtheorem{question}[theorem]{Вопрос}
+\newtheorem{conjecture}[theorem]{Гипотеза}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Замечание}
+\providecommand{\C}{}
+\renewcommand{\C}{\mathbb C}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Pn}{\mathbb P^n}
+\DeclareMathOperator{\len}{length}
+\DeclareMathOperator{\Soc}{Soc}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\edim}{edim}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Derdiag}{\Der_{\mathrm{diag}}}
+\newcommand{\soc}{\Soc}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\codim}{\operatorname{codim}}
+
+\title{Координатные операции на Tor и цоколь}
+\date{}
+\begin{document}
+\maketitle
+
+Работаем над $k=\C$. Пусть $P=k[[x_1,\ldots,x_e]]$, $\p=(x_1,\ldots,x_e)$, $A=P/I$ --- локальная алгебра конечной длины $\ell$ с $I\subset\p^2$. Образы $x_i$ в $A$ обозначаются $a_i$, а $F=A\otimes_P\widehat\Omega_{P/k}=A^e$. В первой теореме дифференцируются матрицы резольвенты по координатам $x_i$. Второй пример вычисляет операции, полученные дифференцированием по параметрам деформации.
+
+\section{Координатные операции на настоящих модулях Tor}\label{kos:tor-section}
+
+
+
+\begin{proposition}\label{kos:coordinate-operations}
+Пусть $(F_\bullet,D)$ --- свободная $P$-резольвента $A$
+с фиксированными свободными базисами.
+Производные матриц $\partial_iD$ задают $A$-линейные операции
+\[
+ \delta_i:\Tor_j^P(A,A)\longrightarrow\Tor_{j-1}^P(A,A).
+\]
+Они не зависят от выбора резольвенты и базисов при естественных
+сравнениях, и
+$\delta_i\delta_j+\delta_j\delta_i=0$.
+На $\Tor_1^P(A,A)=I/I^2$ нижняя совместная карта равна
+конормальному дифференциалу
+\[
+ d_P:I/I^2\longrightarrow A\otimes_P\widehat\Omega_{P/k}=F.
+\]
+\end{proposition}
+
+\begin{proof}
+Дифференцирование $D^2=0$ даёт
+$D\partial_iD+(\partial_iD)D=0$.
+Поэтому $\partial_iD$ переводит циклы в циклы и границы в границы
+с противоположным знаком.
+Для цепного сравнения $U:F_\bullet\to G_\bullet$ равенство
+$D_GU=UD_F$ после дифференцирования даёт
+\[
+ (\partial_iD_G)U-U(\partial_iD_F)
+       =(\partial_iU)D_F-D_G(\partial_iU).
+\]
+На циклах правая часть является границей, что доказывает
+совместимость операций со сравнением.
+Вторая производная $D^2=0$ даёт
+\[
+ (\partial_iD)(\partial_jD)+(\partial_jD)(\partial_iD)
+ =-D(\partial_i\partial_jD)-(\partial_i\partial_jD)D.
+\]
+Следовательно, операции антикоммутируют на гомологиях.
+В характеристике нуль также $\delta_i^2=0$.
+Наконец, для минимального набора соотношений $g_a$
+первый дифференциал резольвенты имеет строку $(g_a)$.
+Его производная отправляет класс $g_a$ в $\partial_i g_a$;
+это и есть $i$-я компонента конормальной карты.
+\end{proof}
+
+Эти операции сохраняют произведение в смысле градуированных
+дифференцирований. Это можно проверить на свободной DG-резольвенте
+\[
+ G_\bullet=P\otimes_k A\otimes_k\Lambda^\bullet k^e,
+ \qquad D_G=\sum_i(x_i-a_i)\iota_i,
+\]
+где $a_i$ --- образы $x_i$ в $A$.
+Её координатные производные --- сокращения $\iota_i$, для которых
+правило Лейбница непосредственно выполняется.
+Произведение на $\Tor^P(A,A)$ и операции переносятся цепным
+сравнением. Никакая DG-структура на произвольно выбранной
+минимальной резольвенте здесь не предполагается.
+
+\begin{theorem}\label{kos:coordinate-socle}
+Пусть $A$ горенштейнова и $(F_\bullet,D)$ --- её минимальная
+свободная $P$-резольвента. Тогда $F_e=P$, а выбранный верхний
+образующий задаёт $1\in\Tor_e^P(A,A)=A$.
+Полная композиция
+\[
+ t_F=\delta_1\cdots\delta_e(1)\in\Tor_0^P(A,A)=A
+\]
+есть ненулевой образующий $\Soc A$.
+При согласованном выборе функционала Фробениуса $\lambda_F$
+\begin{equation}\label{kos:socle-trace}
+ \lambda_F(a t_F)=\operatorname{Tr}_k(M_a)=\ell\,a(0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Верхний свободный модуль минимальной резольвенты имеет ранг
+$\dim_k\Tor_e^P(A,k)=\dim_k\Soc A=1$.
+Рассмотрим указанную выше резольвенту $G_\bullet$.
+Последовательность $x_i-a_i$ регулярна в $A[[x_1,\ldots,x_e]]$:
+подстановка $x_i\mapsto x_i+a_i$ является автоморфизмом,
+поскольку идеал $(a_i)$ нильпотентен.
+Поэтому $G_\bullet$ есть настоящая свободная $P$-резольвента $A$.
+
+После тензорирования с $A$ она становится комплексом Кошуля
+над $B=A\otimes_k A$ на элементах
+$a_i\otimes1-1\otimes a_i$.
+Обозначим через $I_\Delta$ идеал диагонали и через
+$\eta=e_e\wedge\cdots\wedge e_1$ верхний внешний образующий.
+Тогда
+\[
+ H_e(G_\bullet\otimes_P A)=\Ann_B(I_\Delta)\eta,
+ \qquad H_0(G_\bullet\otimes_P A)=A.
+\]
+Пусть $\lambda$ --- функционал Фробениуса, а $u_j,v_j$ ---
+двойственные базисы $A$. Для $c_\lambda=\sum_j u_j\otimes v_j$
+изоморфизм
+\[
+ B\longrightarrow\End_k(A),\qquad
+ b\otimes c\longmapsto(v\mapsto b\lambda(cv))
+\]
+переводит действие $a_i\otimes1-1\otimes a_i$ в коммутатор
+с умножением на $a_i$.
+Таким образом, $\Ann_B(I_\Delta)=A c_\lambda$, свободно ранга один
+над левой копией $A$.
+Отсюда $\Tor_e^P(A,A)$ имеет длину $\ell$.
+Он является подмодулем $F_e\otimes_P A=A$, а потому равен всему $A$.
+Это обосновывает верхний класс $1$; одной минимальности резольвенты
+для зануления её последнего дифференциала после тензорирования
+было бы недостаточно.
+
+Цепное сравнение $F_\bullet\to G_\bullet$ отправляет $1$ в
+$u c_\lambda\eta$ с $u\in A^\times$.
+По предложению~\ref{kos:coordinate-operations} оно переплетает
+все координатные операции.
+Полная композиция сокращений отправляет $c_\lambda\eta$
+в $E_\lambda=\sum_j u_jv_j$ после перехода к нулевой гомологии.
+Для любого $a\in A$
+\[
+ \lambda(aE_\lambda)=\operatorname{Tr}_k(M_a)=\ell\,a(0),
+\]
+поскольку умножение на $a-a(0)$ нильпотентно.
+Невырожденность спаривания даёт $\m E_\lambda=0$, а
+$\lambda(E_\lambda)=\ell\ne0$ даёт ненулевость.
+Следовательно, $t_F=uE_\lambda$ порождает цоколь.
+Положив $\lambda_F(a)=\lambda(u^{-1}a)$, получаем
+\eqref{kos:socle-trace}.
+\end{proof}
+
+Связь полной композиции с фундаментальным классом имеет также
+вычетную формулировку \cite{LW}. Здесь доказательство дано
+непосредственно над формальными рядами.
+В пфаффианной резольвенте размерности три,
+$D_1=f^t$, $D_2=\Phi$, $D_3=f$, получаем
+\[
+ t_F=f_x^t\Phi_y f_z\pmod I.
+\]
+Цокольность --- необходимое условие координатного происхождения,
+но она сама по себе не является оценкой длины общего ядра.
+
+\subsection{Параметрические операции не заменяют координатные}
+
+\begin{proposition}\label{kos:tor-countermodel}
+Антикоммутирование, совместимость с произведением и двойственностью
+на настоящих модулях $\Tor^P(A,A)$, а также происхождение операций
+из одной плоской пфаффианной семьи не дают усиленной компенсации
+для их нижней совместной карты.
+Более точно, для каждого $s\ge4$ существует настоящая горенштейнова
+алгебра $A_s$ длины $\ell=s+3$, вложенной размерности три, и три
+параметрические операции $\varepsilon_i$ на её Tor, такие, что
+\[
+ \len\ker\bigl(I/I^2\xrightarrow{(\varepsilon_i)}A_s^3\bigr)=7,
+ \qquad \mu_{A_s}(\im(\varepsilon_i))=5,
+ \qquad \dim_k\Der A_s=\ell+2.
+\]
+Требуемая для S граница $\ell+1$ нарушается при каждом $s\ge4$.
+\end{proposition}
+
+\begin{proof}
+Положим
+\[
+ A_s=k[[x,y,z]]/(yz,xy,xz,y^2-x^s,z^2-x^s).
+\]
+Базис равен $1,x,\ldots,x^s,y,z$, а цоколь порождён $x^s$.
+Идеал имеет пять минимальных образующих.
+Матрица с индексами $0,\ldots,4$
+\[
+ \Phi=\begin{pmatrix}
+ 0&-y&z&x&-x\\
+ y&0&-x^{s-1}&-z&0\\
+ -z&x^{s-1}&0&0&y\\
+ -x&z&0&0&0\\
+ x&0&-y&0&0
+ \end{pmatrix}
+\]
+имеет подписанные пфаффианы
+$f=(yz,xy,xz,y^2-x^s,z^2-x^s)^t$.
+Для $\Psi_1=E_{12}-E_{21}$,
+$\Psi_2=E_{13}-E_{31}$, $\Psi_3=E_{23}-E_{32}$
+рассмотрим $\Phi(t)=\Phi+\sum_i t_i\Psi_i$.
+Её пфаффианы равны
+\[
+ f(t)=\begin{pmatrix}
+ yz-t_2y\\xy+t_3x\\xz-t_2x\\
+ y^2-x^s+t_1x\\z^2-x^s+t_1x-t_2z-t_3y
+ \end{pmatrix}.
+\]
+Эта семья плоская над $k[[t_1,t_2,t_3]]$.
+Действительно, в шестимерном регулярном кольце её пфаффианный
+идеал имеет высоту три: после добавления $(t)$ высота равна шести,
+а пфаффианная верхняя граница высоты равна трём.
+Критерий Бухсбаума--Айзенбуда даёт точную свободную резольвенту
+и свойство Коэна--Маколея \cite{BE}.
+Конечность центрального слоя даёт конечность над кольцом параметров;
+параметры составляют регулярную последовательность, откуда
+конечная плоскость.
+
+Производные по параметрам равны
+\[
+ J_1=(0,0,0,x,x)^t,
+ \quad J_2=(-y,0,-x,0,-z)^t,
+ \quad J_3=(0,x,0,0,-y)^t.
+\]
+Дифференцирование точных тождеств резольвенты даёт операции
+на её центральных Tor-модулях; доказательство корректности и
+антикоммутирования то же, что в
+предложении~\ref{kos:coordinate-operations}.
+Пфаффианная резольвента имеет стандартное DG-произведение;
+его формулы полиномиальны по элементам $\Phi$ \cite[Example 3.12]{BCLP}.
+Дифференцируем тождество Лейбница $D_t\mu_t$
+для этого произведения. На центральных циклах слагаемые,
+содержащие $D_0$ аргумента, исчезают, а $D_0(\partial_i\mu_t)$
+является границей. Получаем правило Лейбница для $\varepsilon_i$
+на гомологиях, то есть эти операции являются градуированными
+дифференцированиями произведения на Tor. Верхняя и нижняя карты сопряжены,
+а средняя карта кососимметрична.
+
+Для полноты вычислим здесь длину конормального модуля, не выводя её
+только из рангов резольвенты.
+После перехода к $A_s$ образ $\Phi:A_s^5\to A_s^5$ содержит
+весь пятимерный цоколь. Modulo цоколь образ $\Phi(\m A_s^5)$
+имеет размерность $2(s-2)$: на $x$-цепочке нижняя линейная
+матрица имеет ранг два, а $y,z$-произведения дают лишь цоколь.
+Пять постоянных столбцов добавляют пять независимых классов,
+поскольку общая линейная часть $\Phi$ на $k^5$ инъективна.
+Поэтому $\len\im\Phi=2(s-2)+5+5=2\ell$ и
+$\len(I/I^2)=5\ell-2\ell=3\ell$.
+
+Образ нижней совместной карты порождён пятью строками
+\[
+ (0,-y,0),\quad(0,0,x),\quad(0,-x,0),\quad
+ (x,0,0),\quad(x,-z,-y).
+\]
+Следовательно,
+\[
+ L_\varepsilon=(A_sx)^3+k\,y e_2+k\,(z e_2+y e_3),
+ \quad\len L_\varepsilon=3s+2,
+ \quad\m L_\varepsilon=(A_sx^2)^3.
+\]
+Отсюда $\mu(L_\varepsilon)=5$ и
+$\len\ker d_\varepsilon=3(s+3)-(3s+2)=7$.
+
+Настоящие дифференцирования имеют вид
+\[
+ \begin{aligned}
+ D(x)&=\sum_{j=1}^s a_jx^j+b y+c z,\\
+ D(y)&=-b x^{s-1}+p x^s+(s a_1/2)y+v z,\\
+ D(z)&=-c x^{s-1}+q' x^s-v y+(s a_1/2)z.
+ \end{aligned}
+\]
+Прямая подстановка даёт все решения, то есть ровно $s+5=\ell+2$
+независимых параметров.
+\end{proof}
+
+У этих параметрических операций
+$\varepsilon_1\varepsilon_2\varepsilon_3(1)=-x^2$,
+который не лежит в цоколе при $s\ge4$.
+Они нарушают необходимое условие
+теоремы~\ref{kos:coordinate-socle}.
+Есть и более непосредственное различие:
+параметрическая операция принимает на соотношении $y^2-x^s$
+значение $x$, тогда как любое окружающее векторное поле даёт
+элемент идеала $(y,x^{s-1})A_s$, не содержащего $x$.
+Тем самым эти операции не являются ограничениями окружающих
+координатных векторных полей.
+
+После замены $\Psi_i$ на $x^h\Psi_i$, $h\ge1$, $s\ge3h+6$, получаем
+ещё один точный вариант той же семьи:
+\[
+ L_{\varepsilon,h}=(A_sx^{h+1})^3,
+ \qquad \mu(L_{\varepsilon,h})=3,
+ \qquad \len\ker d_{\varepsilon,h}=3h+9.
+\]
+При $s\ge3h+6$ нарушается даже граница $\ell+1$;
+при этом вся семейная матрица лежит в $(x,y,z)$, а её пфаффианы
+в $(x,y,z)^2$. Поэтому добавление любого фиксированного порядка
+исчезновения параметрических направлений не устраняет проблему.
+Полная композиция равна $-x^{3h+2}$ и опять не цокольна в этом диапазоне.
+
+\begin{thebibliography}{9}
+\bibitem{BCLP} B.~Briggs, J.~C.~Cameron, J.~C.~Letz, J.~Pollitz.
+\emph{Koszul homomorphisms and universal resolutions in local algebra}.
+Forum Math.~Sigma~13 (2025), e63.
+\href{https://arxiv.org/abs/2310.08400}{arXiv:2310.08400}.
+\bibitem{BE} D.~A.~Buchsbaum, D.~Eisenbud.
+\emph{Algebra structures for finite free resolutions, and some structure theorems for ideals of codimension~3}.
+Amer.~J.~Math.~99 (1977), 447--485.
+\href{https://doi.org/10.2307/2373926}{doi:10.2307/2373926}.
+\bibitem{LW} R.~L\"ark\"ang, E.~Wulcan.
+\emph{Residue currents and fundamental cycles}.
+\href{https://arxiv.org/abs/1505.07289}{arXiv:1505.07289}.
+\end{thebibliography}
+
+\end{document}
