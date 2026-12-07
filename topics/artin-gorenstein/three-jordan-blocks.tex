@@ -1,0 +1,747 @@
+% !TeX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{cmunrm.otf}{%
+  \setmainfont{cmunrm.otf}[BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,BoldItalicFont=cmunbi.otf]
+}{%
+  \setmainfont{Times New Roman}
+}
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=23mm]{geometry}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Три жордановых блока и пространство дифференцирований},pdfauthor={}}
+\pagestyle{plain}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Soc}{\operatorname{Soc}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}_z}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ob}{\operatorname{ob}}
+\newcommand{\eps}{\varepsilon}
+\theoremstyle{plain}
+\newtheorem{theorem}{Теорема}
+\newtheorem{lemma}[theorem]{Лемма}
+\newtheorem{proposition}[theorem]{Предложение}
+\newtheorem{corollary}[theorem]{Следствие}
+\theoremstyle{remark}
+\newtheorem*{remark}{Замечание}
+\renewcommand{\proofname}{Доказательство}
+
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\hyphenation{диф-фе-рен-ци-ро-ва-ние диф-фе-рен-ци-ро-ва-ния
+диф-фе-рен-ци-ро-ва-ний го-рен-штей-но-вой го-рен-штей-но-вость
+со-от-вет-ству-юще-го не-вы-рож-ден-ность не-вы-рож-де-на
+би-ли-ней-но-сти ко-ор-ди-на-та-ми пунк-ту-аль-ной
+ас-со-циа-тив-ность ас-со-циа-тив-но-сти па-ра-мет-ри-зу-ющее}
+\begin{center}
+{\Large\bfseries Три жордановых блока и размерность\par
+пространства дифференцирований}\par
+\end{center}
+
+\noindent
+Доказывается нижняя оценка числа дифференцирований конечной
+горенштейновой алгебры при условии, что один оператор умножения
+имеет не более трёх жордановых блоков. Основная часть доказательства
+явно строит операторы, измеряющие препятствие к заданному значению
+дифференцирования на одной образующей, и оценивает размерность
+их образа. Разные длины блоков и граничные усечения учитываются отдельно.
+Вложенная размерность три рассматривается непосредственно;
+вложенная размерность два сводится к точно сформулированной
+классической теореме о пунктуальной схеме Гильберта плоскости.
+
+\section{Формулировка и обозначения}
+
+Пусть $A$ --- конечномерная коммутативная локальная $\C$-алгебра
+с единицей и максимальным идеалом $\m$. Положим
+\[
+ \ell=\dim_\C A,\qquad e=\dim_\C\m/\m^2,
+ \qquad \Soc A=\{a\in A:\m a=0\}.
+\]
+Алгебра называется горенштейновой, если $\dim_\C\Soc A=1$.
+Через $\Der A$ обозначается пространство $\C$-линейных
+отображений $\delta:A\to A$, удовлетворяющих правилу Лейбница.
+Для $a\in A$ оператор $L_a$ есть умножение на $a$.
+
+\begin{theorem}\label{thm:main}
+Пусть $A$ горенштейнова, $e\ge1$. Если существует $z\in\m$,
+для которого
+\begin{equation}\label{eq:hypothesis}
+ \dim_\C A/zA\le3,
+\end{equation}
+то $e\le3$ и
+\begin{equation}\label{eq:main}
+ \dim_\C\Der A\ge\ell+e-2.
+\end{equation}
+В частности, при $e=3$ имеем $\dim_\C\Der A\ge\ell+1$.
+\end{theorem}
+
+Для нильпотентного $L_z$ число жордановых блоков равно
+$\dim\ker L_z=\dim A/zA$. Поэтому условие
+\eqref{eq:hypothesis} в точности означает, что блоков не больше трёх.
+Оно не ограничивает их длины и не предполагает градуировки $A$.
+
+Всякое дифференцирование сохраняет $\m$. Действительно, если
+$a^r=0$, $a^{r-1}\ne0$ и $\delta(a)$ --- единица, то
+$0=\delta(a^r)=r a^{r-1}\delta(a)$ даёт противоречие.
+Этот факт будет использован при подсчёте значений $\delta(z)$.
+
+\section{Выбор образующей и длины цепочек}
+
+Сначала предположим $e=3$. Пусть
+$\m^{s+1}=0$, $\m^s\ne0$. Тогда $\m^s=\Soc A$.
+Можно выбрать $z$ из \eqref{eq:hypothesis} так, чтобы одновременно
+\begin{equation}\label{eq:choice}
+ z\notin\m^2,\qquad z^s\ne0,\qquad \dim A/zA=3.
+\end{equation}
+В самом деле, условие $\dim A/zA\le3$ открыто по рангу $L_z$.
+Условие $z^s\ne0$ также открыто и непусто: иначе поляризация
+тождественного равенства $a^s=0$ на $\m$ дала бы $\m^s=0$.
+Оба непустых открытых множества пересекаются в аффинном пространстве $\m$.
+Если $z\in\m^2$, то $A/zA$ имеет вложенную размерность три
+и длину не меньше четырёх, что невозможно. Для примитивного $z$
+вложенная размерность $A/zA$ равна двум, поэтому его длина не меньше трёх.
+
+Фактор $A/zA$ имеет длину три и квадрат максимального идеала нуль.
+Следовательно $\m^2\subset zA$. Примитивность $z$ даёт
+$zA\cap\m^2=z\m$, откуда
+\begin{equation}\label{eq:reduction}
+ \m^2=z\m,\qquad \m^{j+1}=z^j\m\quad(j\ge1).
+\end{equation}
+
+Выберем линейный функционал $\lambda:A\to\C$ с
+\[
+ \lambda(z^s)=1,\qquad \lambda(z^j)=0\quad(0\le j<s).
+\]
+Форма $\langle a,b\rangle=\lambda(ab)$ невырождена:
+радикал был бы идеалом, а каждый ненулевой идеал артиновой локальной
+алгебры пересекает цоколь. Форма симметрична, и все $L_a$
+самосопряжены относительно неё.
+
+Положим $D=\C[z]/(z^{s+1})\subset A$. Ограничение формы на $D$
+невырождено, поэтому
+\[
+ A=D\mathbin{\perp} V,\qquad V=D^\perp.
+\]
+Подпространство $V$ инвариантно относительно $z$ и содержится в $\m$:
+для $v\in V$ равенство $\lambda(z^s v)=0$ зануляет его постоянную часть.
+Из \eqref{eq:reduction} следует
+$z^{s-1}V\subset\Soc A\cap V=0$.
+
+\begin{lemma}\label{lem:normal}
+Существуют $x,y\in V$ и целые $1\le u\le t\le s-1$, для которых
+\begin{equation}\label{eq:decomposition}
+ A=D\mathbin{\perp} D_t x\mathbin{\perp} D_u y,
+ \qquad D_j=\C[z]/(z^j).
+\end{equation}
+При $d=t-u$, $k=s-t+1$ и
+$\alpha=z^k$, $\beta=z^{k+d}$ проекция $\pi_D:A\to D$ удовлетворяет
+\begin{equation}\label{eq:metric}
+ \pi_D(x^2)=\alpha,\qquad \pi_D(xy)=0,\qquad \pi_D(y^2)=\beta.
+\end{equation}
+В частности, $k\ge2$ и $\ell=s+1+t+u$.
+\end{lemma}
+
+\begin{proof}
+После выделения цепочки $D$ у $L_z|_V$ остаются два блока.
+Пусть максимальная длина равна $t$. Невырожденность формы
+и $z^{t-1}V\ne0$ показывают, что симметрическая форма
+$(v,w)\mapsto\langle z^{t-1}v,w\rangle$ ненулевая.
+Поляризация даёт $x$ с $\langle z^{t-1}x,x\rangle\ne0$.
+Его циклический модуль $D_t x$ невырожден: матрица формы
+на цепочке $x,zx,\ldots,z^{t-1}x$ имеет ненулевую обратную диагональ.
+Его ортогональное дополнение снова инвариантно относительно $z$
+и состоит из одного блока; аналогично выбирается $y$ длины $u$.
+
+Из $z^t x=0$ следует
+$\pi_D(x^2)=z^{s-t+1}a(z)$, где $a(z)$ --- единица в $D_t$.
+Конечный ряд $a(z)$ имеет обратный квадратный корень над $\C$.
+Заменив $x$ на $a(z)^{-1/2}x$, получаем первую нормировку
+\eqref{eq:metric}; для $y$ поступаем так же.
+Ортогональность цепочек даёт $\pi_D(xy)=0$.
+Неравенство $t\le s-1$ уже следует из $z^{s-1}V=0$.
+\end{proof}
+
+\section{Таблица умножения и ассоциативность}
+
+Инвариантность формы и равенства $z^t x=z^u y=0$ дают
+\begin{equation}\label{eq:products}
+ \begin{aligned}
+ x^2&=\alpha+px+qy,\\
+ xy&=z^d qx+vy,\\
+ y^2&=\beta+z^d vx+hy,
+ \end{aligned}
+ \qquad
+ p\in zD_t,\quad q,v,h\in zD_u.
+\end{equation}
+Например, если коэффициент при $x$ в $xy$ равен $c$, то
+\[
+ \pi_D(x^2y)=q\beta=\pi_D(x(xy))=c\alpha,
+\]
+то есть $c=z^d q$ в $D_t$. Аналогично получается коэффициент
+$z^d v$ при $x$ в $y^2$. Постоянные члены параметров нулевые,
+поскольку $x,y$ образуют базис максимального идеала $A/zA$
+и квадрат этого идеала равен нулю.
+
+Вычисление двух существенных ассоциаторов даёт
+\begin{equation}\label{eq:associators}
+ (x^2)y-x(xy)=Ey,\qquad x(y^2)-(xy)y=z^d Ex,
+\end{equation}
+где
+\begin{equation}\label{eq:E}
+ E=\alpha+(p-v)v+qh-z^d q^2=0\quad\text{в }D_u.
+\end{equation}
+Остальные ассоциаторы следуют из этих двух, коммутативности
+и $D$-билинейности. Вторая конгруэнция равносильна первой,
+поскольку $t=u+d$.
+
+Все параметры далее представляются единственными многочленами
+степени меньше длины соответствующего модуля.
+Штрих обозначает производную такого многочлена \emph{до}
+перехода к фактору. В частности, производная нулевого класса
+не определяется выбором произвольного представителя.
+Запись $p/z$, $q/z$ и аналогичные записи допустимы,
+поскольку их постоянные члены нулевые.
+
+\section{Конечный комплекс относительных операторов}
+
+Через $T^*$ обозначим сопряжённый оператор относительно
+$\langle\ ,\ \rangle$. Рассмотрим $D$-линейные операторы
+$T:A\to A$, удовлетворяющие
+\begin{equation}\label{eq:T-compatible}
+ T(1)=0,\qquad T+T^*=L_c\quad\text{для некоторого }c\in A.
+\end{equation}
+Они имеют ровно три параметра $a\in D_t$, $b,\varphi\in D_u$:
+\begin{equation}\label{eq:T-formula}
+ \begin{aligned}
+ T(x)&=a\alpha+\frac{ap+bz^dq}{2}x
+              +\left(\frac{aq+bv}{2}+\varphi\right)y,\\
+ T(y)&=b\beta+z^d\left(\frac{aq+bv}{2}-\varphi\right)x
+              +\frac{av+bh}{2}y.
+ \end{aligned}
+\end{equation}
+Действительно, $c\in V$, так как $T(D)=0$, поэтому $c=ax+by$.
+Оператор $K=T-L_c/2$ кососопряжён и $K(1)=-c/2$.
+Его части между $D$ и $V$ определяются этим равенством и формой.
+Оставшийся кососопряжённый оператор на двух цепочках имеет вид
+$K_V(x)=\varphi y$, $K_V(y)=-z^d\varphi x$.
+Это и даёт \eqref{eq:T-formula}.
+
+Обозначим дефект правила Лейбница через
+\[
+ \nu_T(a_1,a_2)=T(a_1a_2)-T(a_1)a_2-a_1T(a_2).
+\]
+Он $D$-билинеарен, равен нулю при аргументе из $D$,
+принимает значения в $V$, а форма
+$\lambda(\nu_T(a_1,a_2)a_3)$ симметрична по трём аргументам.
+Эти отображения определяются четырьмя координатами
+$P\in D_t$, $Q,W,H\in D_u$:
+\begin{equation}\label{eq:defect-coordinates}
+ \begin{aligned}
+ \nu(x,x)&=Px+Qy,\\
+ \nu(x,y)&=z^d Qx+Wy,\\
+ \nu(y,y)&=z^d Wx+Hy.
+ \end{aligned}
+\end{equation}
+Обозначим это пространство через $C^1=D_t\oplus D_u^3$,
+а пространство параметров \eqref{eq:T-formula} через
+$C^0=D_t\oplus D_u^2$.
+
+Подстановка \eqref{eq:T-formula} в \eqref{eq:defect-coordinates}
+даёт столбец $-\frac12 M(a,b,\varphi)^{\mathsf T}$, где
+\begingroup\small\setlength{\arraycolsep}{3.5pt}
+\begin{equation}\label{eq:M}
+ M=\begin{pmatrix}
+ 4\alpha+p^2+z^dq^2 & z^dq(p+v) & 6z^dq\\
+ q(p+v) & 2\alpha+pv+qh & 2(2v-p)\\
+ 2\alpha+pv+qh & v(z^dq+h) & 2(h-2z^dq)\\
+ v(z^dq+h) & 4\beta+z^dv^2+h^2 & -6z^dv
+ \end{pmatrix}.
+\end{equation}
+\endgroup
+Первая строка берётся в $D_t$, остальные --- в $D_u$.
+Множитель $-1/2$ не меняет образа и ядра.
+Для примера, первая координата дефекта на $(x,x)$ равна
+\[
+ -\tfrac12\bigl((4\alpha+p^2+z^dq^2)a
+                 +z^dq(p+v)b+6z^dq\varphi\bigr).
+\]
+
+Линеаризация \eqref{eq:E} задаёт строку
+\begin{equation}\label{eq:g}
+ g=(v,\ h-2z^dq,\ p-2v,\ q):C^1\longrightarrow D_u.
+\end{equation}
+Прямое умножение даёт $gM=(2pE,2hE,0)=0$.
+Поэтому определён комплекс
+\begin{equation}\label{eq:complex}
+ C^0\xrightarrow{M}C^1\xrightarrow{g}C^2=D_u.
+\end{equation}
+Положим $H^0=\ker M$, $H^1=\ker g/\im M$,
+$H^2=\operatorname{coker}g$.
+
+Имеем $H^0=\Der_D A$, где $\Der_D A$ состоит из дифференцирований,
+зануляющихся на $D$. Действительно, нулевой дефект равносилен
+правилу Лейбница. Обратно, для любого дифференцирования $\delta$
+существует $c$ с $\lambda\delta(a)=\lambda(ca)$,
+и правило Лейбница даёт $\delta+\delta^*=L_c$.
+Так что все относительные дифференцирования представлены в $C^0$.
+
+Положим
+\begin{equation}\label{eq:r}
+ r=\min\{\ord(p\bmod z^u),\ord q,\ord v,\ord h,u\},
+\end{equation}
+принимая порядок нуля равным $+\infty$.
+Здесь $1\le r\le u$; все четыре параметра делятся на $z^r$
+в своих модулях. Коэффициенты $g$ порождают идеал
+$(p,q,v,h)=(z^r)$ в $D_u$. Следовательно
+\begin{equation}\label{eq:homology-dims}
+ \dim H^2=r,\qquad \dim H^1=\dim\Der_D A+r.
+\end{equation}
+Второе равенство следует из
+$\dim C^0-\dim C^1+\dim C^2=(t+2u)-(t+3u)+u=0$.
+
+\section{Операторы с заданным значением на \texorpdfstring{$z$}{z}}
+
+Для $f\in\m$ будем строить линейный оператор $Q_f$ с
+\begin{equation}\label{eq:Q-compatible}
+ Q_f(1)=0,\qquad [Q_f,L_z]=L_f,
+ \qquad Q_f+Q_f^*=L_{\rho_f}\quad(\rho_f\in A).
+\end{equation}
+Первое и второе равенства дают $Q_f(z)=f$.
+Оператор $Q_f$ не обязан удовлетворять правилу Лейбница.
+
+Для $f=z$ подходит весовой оператор
+\begin{equation}\label{eq:Qz}
+ \begin{aligned}
+ Q_z(z^j)&=jz^j,\\
+ Q_z(z^j x)&=(j+k/2)z^j x,\\
+ Q_z(z^j y)&=(j+(k+d)/2)z^j y.
+ \end{aligned}
+\end{equation}
+Суммы весов на ненулевых парных компонентах формы равны $s$,
+так что $Q_z+Q_z^*=s\operatorname{id}$.
+
+Для двух остальных значений получаем
+\begin{equation}\label{eq:Qx}
+ \begin{aligned}
+ Q_x(w(z))&=w'(z)x,\\
+ Q_x(x)&=-t z^{k-1}+\tfrac12(p'-tp/z)x
+                         +\tfrac12(q'-uq/z)y,\\
+ Q_x(y)&=\tfrac12 z^d(q'-uq/z)x
+                         +\tfrac12(v'-uv/z)y,
+ \end{aligned}
+\end{equation}
+и
+\begin{equation}\label{eq:Qy}
+ \begin{aligned}
+ Q_y(w(z))&=w'(z)y,\\
+ Q_y(x)&=\tfrac12 z^d(q'-uq/z)x
+                         +\tfrac12(v'-uv/z)y,\\
+ Q_y(y)&=-u z^{k+d-1}+\tfrac12 z^d(v'-uv/z)x
+                         +\tfrac12(h'-uh/z)y.
+ \end{aligned}
+\end{equation}
+На остальных элементах цепочек используется правило
+\begin{equation}\label{eq:extension}
+ Q_f(z^j a)=jz^{j-1}fa+z^jQ_f(a),\qquad a\in\{1,x,y\}.
+\end{equation}
+
+\begin{lemma}\label{lem:operators}
+Формулы \eqref{eq:Qx}--\eqref{eq:extension} задают корректные
+операторы на конечной алгебре $A$. Они удовлетворяют
+\eqref{eq:Q-compatible} и кососопряжены:
+$Q_x+Q_x^*=Q_y+Q_y^*=0$.
+Оператор с \eqref{eq:Q-compatible} существует для любого $f\in\m$.
+\end{lemma}
+
+\begin{proof}
+Сначала зададим операторы $R_x,R_y$ правилом
+\eqref{eq:extension} и значениями
+\[
+ \begin{array}{c|ccc}
+ &w(z)&x&y\\\hline
+ R_x&w'(z)x&-t z^{k-1}&0\\
+ R_y&w'(z)y&0&-u z^{k+d-1}.
+ \end{array}
+\]
+Проверим концы цепочек. Например,
+\[
+ R_x(z^t x)=t z^{t-1}x^2-tz^{t+k-1}
+          =t z^{t-1}(px+qy)=0,
+\]
+а $R_x(z^u y)=u z^{u-1}xy=0$. Последние равенства используют
+$p,q,v,h\in zD_j$ и $u+d=t$.
+Аналогично $R_y(z^t x)=0$, $R_y(z^u y)=0$.
+На конце единичной цепочки оба оператора дают
+$(s+1)z^s x$ или $(s+1)z^s y$, то есть нуль.
+Следовательно $R_x,R_y$ корректны и
+$[R_x,L_z]=L_x$, $[R_y,L_z]=L_y$.
+
+Кроме того, $\lambda R_x=\lambda R_y=0$.
+Для $R_x(z^j x)$ его $D$-компонента равна
+$(j-t)z^{j+k-1}$, где $j\le t-1$, поэтому степень меньше $s$.
+Другие компоненты также не дают коэффициента при $z^s$;
+для $R_y$ рассуждение такое же. Значит
+$R_x^*(1)=R_y^*(1)=0$.
+
+Определим $Q_x=(R_x-R_x^*)/2$, $Q_y=(R_y-R_y^*)/2$.
+Так как $L_z,L_x,L_y$ самосопряжены, эти операторы имеют
+нужные коммутаторы, зануляют единицу и кососопряжены.
+Для явной проверки сопряжения достаточно сравнивать коэффициент
+при $z^s$ в произведениях базисных элементов трёх цепочек.
+Получаем $R_x^*(w(z))=-w'(z)x$, $R_y^*(w(z))=-w'(z)y$ и
+\begin{align*}
+ R_x^*(x)&=t z^{k-1}-(p'-tp/z)x-(q'-uq/z)y,\\
+ R_x^*(y)&=-z^d(q'-uq/z)x-(v'-uv/z)y,\\
+ R_y^*(x)&=-z^d(q'-uq/z)x-(v'-uv/z)y,\\
+ R_y^*(y)&=u z^{k+d-1}-z^d(v'-uv/z)x-(h'-uh/z)y.
+\end{align*}
+Их продолжение на цепочки задаётся коммутаторами
+$[R_x^*,L_z]=-L_x$, $[R_y^*,L_z]=-L_y$.
+Эти формулы дают ровно \eqref{eq:Qx} и \eqref{eq:Qy}.
+
+Если $Q_f$ совместим и $w\in D$, то $L_wQ_f$ совместим
+со значением $wf$, поскольку
+\begin{equation}\label{eq:wQ}
+ [Q_f,L_w]=L_{w'f},\qquad
+ L_wQ_f+(L_wQ_f)^*=L_{w\rho_f-w'f}.
+\end{equation}
+Каждый $f\in\m$ лежит в $Dz+Dx+Dy$. Линейная комбинация
+соответствующих операторов завершает построение.
+\end{proof}
+
+Пусть $\nu_f(a,b)=Q_f(ab)-Q_f(a)b-aQ_f(b)$.
+Коммутатор в \eqref{eq:Q-compatible} показывает, что $\nu_f$
+$D$-билинеарен и равен нулю при аргументе из $D$.
+Метрическая совместимость даёт
+\begin{equation}\label{eq:cyclic}
+ \begin{aligned}
+ \lambda(\nu_f(a,b)c)={}&\lambda(\rho_fabc)
+ -\lambda(Q_f(a)bc)\\
+ &-\lambda(aQ_f(b)c)-\lambda(abQ_f(c)).
+ \end{aligned}
+\end{equation}
+Правая часть симметрична по $a,b,c$.
+При $c=1$ она равна нулю; $D$-билинейность затем даёт
+$\lambda(z^j\nu_f(a,b))=0$ для всех $j$.
+Таким образом $\nu_f$ принимает значения в $V$ и имеет
+четыре координаты \eqref{eq:defect-coordinates}.
+Линеаризованная ассоциативность даёт $g\nu_f=0$.
+Последнее также следует из того, что дефект линейного оператора
+есть кограница Хохшильда, а квадрат дифференциала равен нулю.
+
+Два выбора $Q_f$ отличаются оператором
+\eqref{eq:T-compatible}, поэтому их дефекты отличаются элементом
+$\im M$. Определена линейная карта
+\begin{equation}\label{eq:ob}
+ \Ob:\m\longrightarrow H^1,\qquad f\longmapsto[\nu_f].
+\end{equation}
+Она $D$-линейна по \eqref{eq:wQ}; её образ порождён тремя
+классами $\Ob(z),\Ob(x),\Ob(y)$.
+
+\begin{proposition}\label{prop:exact}
+Последовательность
+\begin{equation}\label{eq:exact}
+ 0\longrightarrow\Der_D A\longrightarrow\Der A
+ \xrightarrow{\delta\mapsto\delta(z)}\m
+ \xrightarrow{\Ob}H^1
+\end{equation}
+точна. В частности,
+\begin{equation}\label{eq:budget}
+ \dim\Der A-(\ell-1)=\dim\Der_D A-\rank\Ob.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Ядро вычисления на $z$ равно $\Der_D A$.
+Если $\Ob(f)=0$, существует относительный совместимый оператор
+$T$ с $\nu_f=\nu_T$. Тогда $Q_f-T$ --- дифференцирование
+со значением $f$ на $z$. Обратно, если $\delta(z)=f$,
+то $Q_f-\delta$ --- относительный совместимый оператор,
+и $[\nu_f]=0$. Размерность $\m$ равна $\ell-1$,
+что даёт \eqref{eq:budget}.
+\end{proof}
+
+\section{Оценка образа при \texorpdfstring{$r<u$}{r<u}}
+
+Из \eqref{eq:E} следует: если $k<u$, то $k\ge2r$,
+так как все квадратичные слагаемые имеют порядок не меньше $2r$.
+Если $k\ge u$, то $k-1\ge u-1\ge r$. В обоих случаях
+\begin{equation}\label{eq:k-depth}
+ k-1\ge r.
+\end{equation}
+По \eqref{eq:M} все столбцы $M$ лежат в $z^rC^1$.
+
+Покажем, что представители трёх классов препятствия
+также принадлежат $z^rC^1$. Для $Q_z$ координаты равны
+\begin{equation}\label{eq:nu-z}
+ \left(
+ zp'-\tfrac{k}{2}p,\quad
+ zq'-\tfrac{k-d}{2}q,\quad
+ zv'-\tfrac{k}{2}v,\quad
+ zh'-\tfrac{k+d}{2}h
+ \right).
+\end{equation}
+Они сохраняют порядок параметров.
+
+Для $Q_x,Q_y$ их $D$-компоненты на $x,y$ имеют порядок
+не меньше $r$ по \eqref{eq:k-depth}, а коэффициенты
+при $x,y$ имеют порядок не меньше $r-1$.
+Вычисляя дефект на $x^2,xy,y^2$, получаем следующие типы
+$V$-компонент: производная параметра, умноженная на
+$V$-часть одного из произведений \eqref{eq:products};
+параметр, умноженный на $V$-часть $Q_x(x),Q_x(y)$ или
+$Q_y(x),Q_y(y)$; скалярная часть оператора, умноженная на $x$ или $y$;
+производная $\alpha$ или $\beta$, умноженная на $x$ или $y$.
+Их порядки соответственно не меньше
+$2r-1$, $2r-1$, $r$, $r$. Поскольку $r\ge1$, все они не меньше $r$.
+Координаты $P,Q,H$ считываются из дефектов на $(x,x)$ и $(y,y)$,
+а $W$ --- из коэффициента при $y$ на $(x,y)$;
+при этом деление на $z^d$ не используется.
+Следовательно
+\begin{equation}\label{eq:image-deep}
+ \im\Ob\subset
+ \im\bigl(\ker g\cap z^rC^1\longrightarrow H^1\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:protected}
+Образ $\ker g$ в $C^1/z^rC^1$ имеет размерность
+\begin{equation}\label{eq:protected}
+ 3r+\max(0,2r-u).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Редуцируем длинную координату $D_t$ до $D_u$.
+Ядро этой редукции $z^uD_t$ исчезает в факторе по $z^r$,
+так что задача сводится к $D_u^4$.
+Напишем $g=z^r g_0$, где хотя бы один коэффициент $g_0$
+обратим в $D_u$. Заменой координат над $D_u$ приводим
+$g_0$ к строке $(1,0,0,0)$. Поэтому
+\[
+ \ker g\simeq z^{u-r}D_u\oplus D_u^3.
+\]
+Три свободные координаты дают $3r$ после редукции по $z^r$.
+Образ первой координаты имеет размерность
+$\max(0,r-(u-r))$. Это и есть \eqref{eq:protected}.
+\end{proof}
+
+Поскольку $\im M\subset z^rC^1$, факторизация по $\im M$
+не меняет размерности из леммы. По \eqref{eq:image-deep}
+образ $\Ob$ также исчезает в этом факторе. Из
+\eqref{eq:homology-dims} получаем
+\[
+ \dim H^1-\rank\Ob\ge3r+\max(0,2r-u),
+\]
+и затем
+\begin{equation}\label{eq:reserve}
+ \dim\Der_D A-\rank\Ob
+ \ge2r+\max(0,2r-u)\ge2.
+\end{equation}
+Равенство \eqref{eq:budget} доказывает
+$\dim\Der A\ge\ell+1$ в этом случае.
+
+\section{Граничный случай \texorpdfstring{$r=u$}{r=u}}
+
+Теперь $q=v=h=0$, $p\in z^uD_t$, а \eqref{eq:E} даёт $k\ge u$.
+Матрица $M$ имеет единственный возможно ненулевой элемент:
+первый элемент первого столбца равен классу
+\[
+ F=4z^k+p^2\quad\text{в }D_t.
+\]
+Пусть $\Phi(z)=4z^k+p(z)^2$ --- указанный многочлен
+\emph{до} усечения, и положим
+$b_0=\min(t,\ord\Phi)$. Тогда $b_0\ge u$ и
+\begin{equation}\label{eq:boundary-H}
+ \dim\Der_D A=b_0+2u,\qquad
+ H^1=D_t/(F)\oplus D_u^3.
+\end{equation}
+Класс $\Ob(z)$ имеет только первую координату
+$zp'-kp/2$, поэтому порождённый им модуль имеет размерность
+не больше $b_0-u$.
+
+Подстановка \eqref{eq:Qx} и \eqref{eq:Qy} даёт представителей
+\begin{equation}\label{eq:boundary-nu}
+ \begin{aligned}
+ \nu_x&=\left(
+     \frac{\Phi'}4+\frac{t\Phi}{2z},\ 0,\ t z^{k-1},\ 0
+              \right),\\
+ \nu_y&=\left(
+     0,\ k z^{k-1},\ 0,\ (k+d+2u)z^{k+d-1}
+              \right).
+ \end{aligned}
+\end{equation}
+Первая координата берётся в $D_t/(F)$, остальные --- в $D_u$.
+Здесь особенно существенно сначала дифференцировать $\Phi$,
+а затем усекать: из $F=0$ в $D_t$ не следует $\Phi'=0$ в $D_t$.
+
+Первая координата $\nu_x$ имеет порядок не меньше $b_0-1$
+и потому аннулируется $z$ в $D_t/(F)$.
+Короткие координаты \eqref{eq:boundary-nu} либо нулевые,
+либо кратны $z^{u-1}$, поскольку $k\ge u$.
+Следовательно каждый из классов $\Ob(x),\Ob(y)$ порождает
+модуль размерности не больше одного. Получаем
+\[
+ \rank\Ob\le b_0-u+2,
+ \qquad \dim\Der_D A-\rank\Ob\ge3u-2.
+\]
+При $u\ge2$ этого достаточно.
+
+Остаётся $u=1$. Из леммы~\ref{lem:normal} имеем $k\ge2$.
+Все короткие координаты \eqref{eq:boundary-nu} тогда нулевые,
+а $\nu_y=0$. Обе возможные первые координаты,
+\[
+ zp'-\tfrac{k}{2}p,\qquad \tfrac14\Phi'+\tfrac{t}{2z}\Phi,
+\]
+делятся на $z$: $p\in zD_t$, $k\ge2$, $\ord\Phi\ge2$.
+Значит весь образ $\Ob$ лежит в
+$z(D_t/(F))\oplus0$, размерность которого равна $b_0-1$.
+При $t=1$ обе координаты просто нулевые, и та же оценка верна.
+По \eqref{eq:boundary-H}
+\begin{equation}\label{eq:one-short}
+ \dim\Der_D A-\rank\Ob\ge(b_0+2)-(b_0-1)=3.
+\end{equation}
+Это даже даёт $\dim\Der A\ge\ell+2$.
+Таким образом случай $e=3$ теоремы~\ref{thm:main} доказан полностью.
+
+\section{Меньшие вложенные размерности}
+
+Сначала проверим, что других размерностей нет.
+Для любого $z\in\m$ вложенная размерность $A/zA$
+не меньше $e-1$, а его длина не меньше $e$.
+Условие \eqref{eq:hypothesis} поэтому влечёт $e\le3$.
+
+При $e=1$ имеем $A\simeq\C[w]/(w^\ell)$.
+Дифференцирование определяется произвольным значением
+$\delta(w)\in(w)$, так что $\dim\Der A=\ell-1$.
+
+Для $e=2$ используется следующий классический результат.
+\begin{theorem}[Бриансон]\label{thm:briancon}
+Пунктуальная схема Гильберта идеалов коразмерности $\ell$
+в $\C[[X,Y]]$ имеет неприводимое приведённое пространство
+размерности $\ell-1$.
+\end{theorem}
+Исторический источник --- \cite{Briancon}; доступное другое
+доказательство и точная формулировка приведены в
+\cite[Corollary 4.1]{Premet}. Ниже полностью выводится нужное
+следствие; горенштейновость в этом выводе не требуется.
+
+Запишем $A=P/I$, где $P=\C[[X,Y]]$, $\p=(X,Y)$.
+Поскольку $\p^\ell\subset I$, для $N=\ell+1$ достаточно
+действия конечномерной группы
+\[
+ \mathcal G_N=\Aut_\C(P/\p^N)
+\]
+на $I/\p^N$. Её алгебра Ли состоит из полей
+$a\partial_X+b\partial_Y$, $a,b\in\p/\p^N$.
+Редукция коэффициентов на $A$ имеет образ $\m\oplus\m$
+и ядро $(I/\p^N)\oplus(I/\p^N)$. Прообраз $\Der A$ --- алгебра Ли
+стабилизатора $I/\p^N$. В характеристике нуль алгебраические
+группы и их замкнутые подгруппы гладкие. Следовательно
+\begin{equation}\label{eq:orbit}
+ \dim(\mathcal G_N\cdot I)=2(\ell-1)-\dim\Der A.
+\end{equation}
+
+Криволинейные алгебры, имеющие вложенную размерность один,
+образуют непустое открытое подмножество пунктуальной схемы Гильберта.
+Его дополнение имеет размерность не больше $\ell-2$
+по теореме~\ref{thm:briancon}. Вся орбита $I$ при $e=2$
+лежит в этом дополнении. Из \eqref{eq:orbit} следует
+\[
+ 2(\ell-1)-\dim\Der A\le\ell-2,
+ \qquad\dim\Der A\ge\ell.
+\]
+Это \eqref{eq:main} при $e=2$ и завершает доказательство
+теоремы~\ref{thm:main}.
+
+\section{Следствие для аддитивных действий}
+
+Положим $n=\ell-1$. Группа $G=\exp(L_\m)\simeq\Ga^n$
+действует на $\mathbb P(A)$ посредством регулярного представления.
+Орбита $[1]$ есть открытое множество $\{[1+a]:a\in\m\}$:
+конечные ряды экспоненты и логарифма взаимно обратны на нильпотентном
+идеале. Общий неподвижный локус равен $\mathbb P(\Soc A)$,
+то есть для горенштейновой $A$ состоит из одной точки.
+
+Для $0\ne z\in\m$ одномерная подгруппа
+$U=\exp(\C L_z)$ имеет неподвижный локус
+\begin{equation}\label{eq:fixed}
+ \mathbb P(A)^U=\mathbb P(\ker L_z),\qquad
+ \dim\mathbb P(A)^U=\dim A/zA-1.
+\end{equation}
+Действительно, неподвижная прямая является собственной прямой
+нильпотентного $L_z$, поэтому его собственное значение на ней равно нулю.
+
+\begin{corollary}\label{cor:geometry}
+Пусть $A$ --- локальная артинова горенштейнова алгебра, $e\ge1$.
+Если у её регулярного действия $G$ существует одномерная подгруппа с
+неподвижным локусом размерности не больше двух, то
+\[
+ \dim N_{\PGL(A)}(G)\ge2n+e-1.
+\]
+При $e=3$ правая часть равна $2n+2$.
+\end{corollary}
+
+\begin{proof}
+По \eqref{eq:fixed} применима теорема~\ref{thm:main}.
+Остаётся проверить формулу
+\begin{equation}\label{eq:normalizer}
+ \dim N_{\PGL(A)}(G)=n+\dim\Der A.
+\end{equation}
+Элемент нормализатора сохраняет единственную открытую орбиту.
+После умножения на элемент $G$ он фиксирует $[1]$;
+выберем его линейного представителя $T$ с $T(1)=1$.
+Нормализация алгебры Ли $L_\m$ в проективной алгебре Ли
+означает $TL_aT^{-1}=L_{b(a)}+c(a)\operatorname{id}$.
+Левая часть нильпотентна, поэтому $c(a)=0$.
+Применение к единице даёт $b(a)=T(a)$.
+Теперь $T(ab)=T(a)T(b)$ для $a\in\m$, $b\in A$,
+то есть $T\in\Aut A$. Обратно, всякий автоморфизм $A$
+фиксирует $[1]$ и нормализует $G$.
+Итак, $N_{\PGL(A)}(G)=G\rtimes\Aut A$.
+Группа $\Aut A$ гладкая в характеристике нуль, а её алгебра Ли
+равна $\Der A$. Это доказывает \eqref{eq:normalizer}.
+\end{proof}
+
+\begin{remark}
+Существенное место доказательства --- ограничение образа
+$\Ob$, а не всего пространства $H^1$.
+В случае $r<u$ этот образ не затрагивает фактор размерности
+$3r+\max(0,2r-u)$; именно он обеспечивает оценку
+\eqref{eq:reserve}. Поэтому наличие ненулевого препятствия
+к подъёму отдельного оператора не мешает нижней оценке
+размерности всех дифференцирований.
+\end{remark}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Briancon}
+J.~Brian\c con.
+\emph{Description de $\operatorname{Hilb}^n\C\{x,y\}$.}
+Inventiones Mathematicae \textbf{41} (1977), 45--89.
+\href{https://doi.org/10.1007/BF01390164}{doi:10.1007/BF01390164}.
+
+\bibitem{Premet}
+A.~Premet.
+\emph{Nilpotent commuting varieties of reductive Lie algebras.}
+Inventiones Mathematicae \textbf{154} (2003), 653--683.
+\href{https://arxiv.org/abs/math/0302204}{arXiv:math/0302204},
+Corollary~4.1.
+\end{thebibliography}
+\end{document}

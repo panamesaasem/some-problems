@@ -22,11 +22,22 @@ Let $A$ be a nonzero finite-dimensional commutative local algebra with unit over
 | $\mathfrak m^7=0\ne\mathfrak m^6$, Gorenstein | Two estimates in $(e,h_2)$ prove the stronger bound for every $e\ge9$ in socle degree six. Includes a map of unresolved smaller embedding dimensions. [Working proof and boundary](socle-degree-six.md) |
 | Trivial extension $B\ltimes B^*$ | In the known decomposition of its derivations, balanced alternating forms can contribute unboundedly more than the socle-type estimate. [Block decomposition and exact example](trivial-extensions.md) |
 
-Here “working proof” identifies an argument included for inspection. Its status is unrefereed. The general conjecture remains open in these notes. Priority of the working arguments has not been determined. The Russian TeX sources compile with XeLaTeX. The short-algebra notes use DejaVu Serif/Sans or Times New Roman/Arial. The homological notes use Times New Roman or the Cyrillic CM Unicode fonts. Run XeLaTeX twice to resolve cross-references. The Python computations use only the standard library. Run the exact rational apolar checks for the one-axis example, five members of the Pfaffian family, and the length-12 collision with the following command. [Source](apolar_examples.py).
+Here “working proof” identifies an argument included for inspection. Its status is unrefereed. The general conjecture remains open in these notes. Priority of the working arguments has not been determined. The Russian TeX sources compile with XeLaTeX. The short-algebra notes use DejaVu Serif/Sans or Times New Roman/Arial. The homological notes use Times New Roman or the Cyrillic CM Unicode fonts. Rerun XeLaTeX until cross-references stabilize. The Python computations use only the standard library. Run the exact rational apolar checks for the one-axis example, five members of the Pfaffian family, and the length-12 collision with the following command. [Source](apolar_examples.py).
 
 ~~~sh
 python3 apolar_examples.py
 ~~~
+
+## Additional proofs and computations
+
+| Question | What the proof supplies |
+| --- | --- |
+| [Up to three Jordan blocks](three-jordan-blocks.tex) | The stronger derivation bound at arbitrary length. A [companion proof](three-block-normal-form.tex) gives a multiplication table and distinguishes the possible length-eight examples. Both texts are in Russian. |
+| [Conormal lengths](conormal-lengths.md) | Explicit principal ideals and annihilators with unbounded conormal length ratio. |
+| [Differential constants and filtrations](filtered-differentials.md) | A [rational calculation](check_differentials.py) at length 64 and a [family in two variables](filtered-plane-family.md) with an unbounded gap. |
+| [First Koszul homology](koszul-lengths.md) | A graded count on minimal generators contradicts a length bound for Gorenstein ideals. |
+| [Weighted socle identifications](weighted-socle-identifications.md) | A formula for the dimension of all derivations, including those that change the base. |
+| [Fixed tails of Fermat inverse systems](fermat-tails.md) | A dimension formula reduces infinitely many leading degrees to finitely many exact rank calculations. |
 
 ## Geometric input for small embedding dimension
 
