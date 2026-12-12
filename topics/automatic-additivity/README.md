@@ -4,6 +4,8 @@
 
 **General criterion.** The [intrinsic test for unique addition](criterion.md) treats arbitrary Lie rings, including the exceptional case of a center of order two. It gives a finite subgroup test for finite Lie rings.
 
+**Missing brackets.** [The central coset test](missing-brackets.md) avoids the subgroup search in several finite-dimensional cases. A [twenty-dimensional example](missing-example.md) over the complex numbers has unique addition for bijections, fails it for injections and has bracket width two.
+
 **Bijections.** [The centerless theorem](centerless.md) treats Arzhantsev Problems 2 and 4 for Lie rings without field or dimension restrictions. Combined with the theorem on central maps it gives unique addition for every finite-dimensional Lie algebra of bracket width one over an algebraically closed field of any characteristic.
 
 **Central maps beyond the semisimple case.** For Sosnov's Question 4.12 see the [finite-dimensional positive result and linear criterion](central-maps.md) and the [infinite-dimensional counterexample](central-counterexample.md). The counterexample gives a nonadditive central involution on a perfect Lie algebra of bracket width one.
