@@ -144,3 +144,87 @@ $$
 $$
 
 Thus $C=s^2H_P-sY_P$ is regular and vanishes on $E$, while $C=w=\pm1$ at $x=u=0,z=1$. The extra monomial $s^2H$ has index $j=2$ at degree one for $W=b=0$, precisely where the counting argument for $n\ge3$ excludes it.
+
+## Nonlinear separators in every exponent
+
+The restriction on the dependence on $Z$ is substantive. There is a separator of degree $n-1$ in $Z$ for every $n\ge2$. Here a separator is simply a regular function vanishing on $E$ and nonzero at every point with $x=u=0,z=1$. Invariance under an action moving $x$ is a further requirement.
+
+Let $F$ be the monic polynomial specified by
+
+$$
+ F'(Z)=(2n-1)(Z^2-1)^{n-1},\qquad F(0)=0 .
+$$
+
+Then $F=F(1)B_n$. Indeed $F(1)\ne0$, since otherwise the odd polynomial $F$ of degree $2n-1$ would have zeros of multiplicity $n$ at both $1$ and $-1$. The two polynomials $F/F(1)$ and $B_n$ agree modulo $(Z-1)^n$ and $(Z+1)^n$ and both have degree at most $2n-1$. In particular
+
+$$
+ J=\frac{F(Z)-F(1)w}{u^n}=-\frac{F(1)}2H .
+$$
+
+Define
+
+$$
+ C_n=s^n J+
+ \sum_{j=1}^n
+ \frac{\binom{n}{j}}{\binom{2n-1}{j}}\,
+ s^{n-j}Y^{n-j}
+ \frac{F^{(j)}(Z)}{j!\,(Z^2-1)^{n-j}} .
+$$
+
+Each quotient involving $F^{(j)}$ is a polynomial of degree $j-1$ by the formula for $F'$. To check the opposite chart, let $\mathcal F$ be the symmetric polynomial affine in each of $2n-1$ arguments whose diagonal value is $F$. Concretely, replace each monomial $Z^a$ by the elementary symmetric polynomial of degree $a$ divided by $\binom{2n-1}{a}$. Put
+
+$$
+ Q(T,Z)=\mathcal F(\underbrace{T,\ldots,T}_{n},
+                          \underbrace{Z,\ldots,Z}_{n-1}).
+$$
+
+In the expansion of $Q(T,Z)$ in powers of $T-Z$, the coefficient of $(T-Z)^j$ is $\binom{n}{j}F^{(j)}(Z)/(j!\binom{2n-1}{j})$. Indeed, varying all $2n-1$ arguments gives the ordinary Taylor coefficients, and varying just $n$ arguments keeps the indicated fraction of identical contributions by symmetry. Thus, for $u\ne0$,
+
+$$
+ C_n=\left(\frac{s}{u}\right)^n\bigl(Q(T,Z)-F(1)w\bigr).
+$$
+
+Since $\deg_Z Q\le n-1$ and $Z=T-u/s$, this vanishes to order at least one in $s$ at the generic point of $E$. The first chart already covers the complement of $E$, so normality of the smooth variety $X$ gives global regularity. At $x=u=0,z=1$ the term with $j=n$ gives
+
+$$
+ C_n=\frac{(2n-1)(2w)^{n-1}}{n\binom{2n-1}{n}}\ne0 .
+$$
+
+For example,
+
+$$
+ C_2=Z+2sY+s^2H,\qquad
+ C_3=Z^2-\tfrac13+3sZY+3s^2Y^2-\tfrac43s^3H .
+$$
+
+These separators alone do not supply a locally nilpotent derivation preserving $C_n$ for $n\ge3$.
+
+## Why a derivation fixing both $Y$ and $C_n$ cannot work
+
+In fact for $n\ge3$, every locally nilpotent derivation of the chart ring $R$ fixing $Y$ and $C_n$ kills $x$. This applies also to a global additive action on $X$ fixing these two rational functions. Indeed the only polar divisor of $Y$ on $X$ is $E$, with order $2m$ as seen from $Z=T-u/s$. Such an action preserves $E$ and hence acts on the affine chart $X\setminus E$.
+
+To prove this claim, write $C_n=-\frac12 F(1)x^{mn}H+P_n(x,Y,Z)$, with $P_n$ the displayed sum. The two functions $Y,C_n$ are algebraically independent, by the nonzero coefficient of $H$ after inverting $xY$. Localize at all nonzero polynomials in them and write $K=k(Y,C_n)$. The localized ring has presentation
+
+$$
+ K[x,Z,V]/(x^{mn}V-C_n+P_n(x,Y,Z)),\qquad V=-\tfrac12 F(1)H,
+$$
+
+since $u=(Z^2-1)/Y$. The polynomial $C_n-P_n(0,Y,Z)$ has degree $n-1\ge2$ in $Z$, from the $j=n$ term. In particular it has distinct roots over an algebraic closure, since $C_n$ is transcendental over $k(Y)$. Now [Poloni, Theorem 3.1](https://arxiv.org/pdf/0912.3241#page=3) gives that every locally nilpotent derivation over $K$ kills $x$, since $mn\ge2$. The cited result is stated over $\mathbb C$. For a counterexample over any characteristic-zero field one could take the finitely generated subfield over $\mathbb Q$ containing the equation and the coefficients of the images of the three generators. Embedding this field into $\mathbb C$ preserves the defining relation, local nilpotence on the generators and nonvanishing of the image of $x$ by faithful field extension.
+
+A derivation fixing $Y,C_n$ stays locally nilpotent under this localization. The ring $R$ injects into it, proving the claim. In contrast, the degree at $x=0$ drops to one when $n=2$. This identifies a precise limitation of this pair of invariants, leaving actions that move $Y$ or change the invariant available.
+
+## A divisibility constraint even when $Y$ moves
+
+Suppose $\delta$ is any locally nilpotent derivation of the chart fixing $C_n$ with $\delta x\ne0$. Let $d$ be the degree of $x$ along a general additive orbit, equivalently the largest $d$ with $\delta^d x\ne0$. Then
+
+$$
+ n-1\ \mid\ d.
+$$
+
+In fact let $L=\operatorname{Frac} R=k(x,Y,Z,C_n)$, a purely transcendental presentation since one can solve for $H$ and $u$. Put $P(Z)=P_n(0,Y,Z)$, which is independent of $Y$. The polynomial $P(U)-C_n$ in a new variable $U$ is irreducible of degree $n-1$ over $L$. This follows by viewing $C_n$ as an indeterminate, using the prime graph equation $C_n=P(U)$ and Gauss's lemma.
+
+Start the flow at the generic point. For any irreducible factor of $x(t)=\exp(t\delta)x$ over $L$, let $\tau$ be a root. Evaluation at $\tau$ gives a point of the chart with $x=0$, so $P(Z(\tau))=C_n$. The extension $L(\tau)$ therefore contains a subextension of degree $n-1$. Each factor has degree divisible by $n-1$, proving the claim. In particular for $n\ge3$ we cannot have $\delta^2 x=0$.
+
+For $m\ge2$ this also excludes actions moving $x$ and normalized by $\mu_m$ acting by $x\mapsto\zeta x$ with $Y,H,Z,u$ fixed. Indeed, $\delta x$ cannot vanish identically on the prime divisor $x=0$, since divisibility of $\delta x$ by $x$ contradicts the strict drop of orbit degree under nonzero differentiation. Choose any point of that divisor where the flow is transverse. Its orbit is an affine line, and a primitive $m$-th root acts on the orbit parameter by multiplication by $\zeta$, as follows by differentiating $x(t)$ at zero. Every intersection with the divisor is fixed by this root of unity, so the polynomial $x(t)$ has the single simple root zero and has degree one. Such orbits sweep out a dense subset by transversality, forcing $\delta^2 x=0$.
+
+These restrictions apply to global additive actions preserving $C_n$ as well. The deleted divisor $E$ is an irreducible component of its zero set and is preserved by connectedness.

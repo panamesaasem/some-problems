@@ -6,6 +6,8 @@ $$D_j=\{(x,y,z)\in\mathbb A^3:x^jy=z^2-1\}.$$
 
 [Gaifullin, Pal and Perepechko, §3.1](https://arxiv.org/pdf/2612.15476#page=5) ask whether a product of at least two such surfaces is flexible when every exponent exceeds one. Their Proposition 3.1 gives flexibility away from the simultaneous zero of the distinguished base coordinates. We prove that **every such product having an exponent two is flexible**. Every other exponent is arbitrary. The case where all exponents are at least three remains open here. A [Vandermonde argument](chart-obstruction.md) shows that the separating invariant used below cannot be extended to those exponents in the same cylinder coordinates with arbitrary polynomial corrections independent of $Z$ and a coefficient of $Z$ in $k[Y,H]$. In particular $D_2\times D_2$ is flexible although neither factor is generically flexible.
 
+The same note [constructs nonlinear separating functions in every exponent](chart-obstruction.md#nonlinear-separators-in-every-exponent) and shows why fixing the resulting function together with $Y$ forces $x$ to stay fixed when $n\ge3$.
+
 ## A chart and a function that vanishes on the missing component
 
 Consider $X=D_m\times D_2$ with equations
