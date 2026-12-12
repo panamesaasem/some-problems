@@ -2,6 +2,8 @@
 
 **Scope.** This working proof answers [Arzhantsev, Conjecture 1](https://hrcak.srce.hr/file/485508#page=11) positively for split semisimple Lie algebras in characteristic zero, including all semisimple Lie algebras over algebraically closed fields of characteristic zero. The statement with no restriction on the ground field fails already for the real algebra $\mathfrak{su}(2,1)$, as shown in Section 7. A [shorter proof for split algebras](split-proof.md) uses only rank-one additivity and the root decomposition.
 
+**Central maps beyond the semisimple case.** For Sosnov's Question 4.12 see the [finite-dimensional positive result and linear criterion](central-maps.md) and the [infinite-dimensional counterexample](central-counterexample.md). The counterexample gives a nonadditive central involution on a perfect Lie algebra of bracket width one.
+
 **Theorem.** Let $\mathfrak g$ be a finite-dimensional semisimple Lie algebra over **any field $k$ of characteristic zero**, and $S$ any Lie ring. If a map $b:\mathfrak g\to S$ satisfies
 
 $$b([x,y])=[b(x),b(y)]\qquad (x,y\in\mathfrak g),$$
