@@ -8,6 +8,8 @@ Work over an algebraically closed field $k$ of characteristic zero. Let $M$ be a
 
 Sections 5 and 6 give two further consequences. The possible unit groups are exactly the connected affine groups whose Levi subgroup is a product of general linear groups. For each monoid the projection to the Levi closure is a trivial affine-space bundle, equivariantly for the left and right Levi actions.
 
+The [classification by representations and weight inequalities](classification.md) uses this splitting to parametrize all monoids on affine space. It includes a test for isomorphism, degree bounds at fixed representations and an explicit list in corank two.
+
 The essential structural step is to pass from $M$ to the closure of a Levi subgroup. For reductive monoids on affine spaces the matrix-product classification is already [AAZ, Theorem 3 and its proof, pp. 18–20](https://arxiv.org/pdf/2412.09559v3#page=18). For a general $M$ the closure of its Levi subgroup is initially only a retract of affine space. We give an argument that works for this retract without assuming it is affine space or invoking a general linearization theorem.
 
 ## 1. The Levi closure
