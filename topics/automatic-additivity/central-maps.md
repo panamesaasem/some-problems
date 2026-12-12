@@ -1,18 +1,33 @@
 # Central maps from Lie algebras of bracket width one
 
-[Sosnov, *Uniqueness of addition in Schrödinger algebras*, Question 4.12](https://arxiv.org/pdf/2611.16812#page=9) asks whether every central map from a perfect Lie algebra of bracket width one is additive. We prove this for all finite-dimensional Lie algebras over algebraically closed fields of characteristic zero. The result also holds in positive characteristic provided the bracket morphism is generically separable. Neither semisimplicity nor a preferred basis is required. In contrast, the [infinite-dimensional counterexample](central-counterexample.md) gives a negative answer to the unrestricted question even over the complex numbers.
+[Sosnov, *Uniqueness of addition in Schrödinger algebras*, Question 4.12](https://arxiv.org/pdf/2611.16812#page=9) asks whether every central map from a perfect Lie algebra of bracket width one is additive. We prove this for all finite-dimensional Lie algebras over algebraically closed fields in every characteristic. The proof uses a bound on the critical values of any bilinear map. The [infinite-dimensional counterexample](central-counterexample.md) gives a negative answer to the unrestricted question even over the complex numbers.
 
 A **central map** $\varphi:\mathfrak g\to S$ to a Lie ring means a map preserving the bracket whose additive defect
 $\varphi(x+y)-\varphi(x)-\varphi(y)$ belongs to $\varphi(Z(\mathfrak g))$ for every $x,y$. See [Sosnov, Definition 4.7 and Lemma 4.8](https://arxiv.org/pdf/2611.16812#page=8). The argument below works even when all defects are only assumed to commute with the image.
 
-**Theorem.** Let $k$ be algebraically closed and $\mathfrak g$ a finite-dimensional Lie algebra over $k$ in which every element is a single bracket. Suppose either $\operatorname{char} k=0$ or the morphism $(x,y)\mapsto[x,y]$ is generically separable. Every central map $\mathfrak g\to S$ to an arbitrary Lie ring is additive.
+**Theorem.** Let $k$ be algebraically closed and $\mathfrak g$ a finite-dimensional Lie algebra over $k$ in which every element is a single bracket. Every central map $\mathfrak g\to S$ to an arbitrary Lie ring is additive.
 
-In positive characteristic the separability condition holds, for example, if
-$[x,\mathfrak g]+[y,\mathfrak g]=\mathfrak g$ for some pair $x,y$, by taking the differential there.
+## Critical values of bilinear maps
+
+**Lemma.** Let $\beta:U\times V\to W$ be any bilinear map of finite-dimensional vector spaces over an algebraically closed field, of arbitrary characteristic. The closure of its critical values is a proper subset of $W$. In particular any dominant bilinear map is generically separable.
+
+Here critical means that the differential at the pair is not surjective. Assume $m=\dim W>0$, since otherwise there are no critical points. For a nonzero $\lambda\in W^*$ put
+$$
+ \eta_\lambda(u,v)=\lambda(\beta(u,v)).
+$$
+Partition $\mathbb P(W^*)$ into finitely many smooth irreducible locally closed strata of constant rank for $\eta_\lambda$. Such a partition follows by starting with the determinantal rank strata with reduced structure, then taking smooth open subsets and proceeding by dimension on their complements. For each of these strata let $Y\subset W^*\setminus\{0\}$ be its inverse image. This is a smooth cone with the vertex removed.
+
+At a critical pair $(x,y)$ there is a nonzero $\lambda$ annihilating the image $\beta(U,y)+\beta(x,V)$ of the differential. Thus $x,y$ belong respectively to the left and right kernels of $\eta_\lambda$. On the stratum $Y$ through $\lambda$ these kernels are subbundles by constant rank. Take local sections with prescribed values $x,y$ at $\lambda$. Differentiate the identically zero pairing of these sections by the varying form in a direction $\mu\in T_\lambda Y$. The two terms differentiating the sections vanish by the two kernel conditions. The remaining term gives
+$$
+ \mu(\beta(x,y))=0,\qquad
+ \beta(x,y)\in (T_\lambda Y)^\perp\subset W.
+$$
+
+Put $s=\dim Y$. The annihilators form a vector bundle of rank $m-s$ over $Y$. Moreover $T_{a\lambda}Y=T_\lambda Y$ for $a\ne0$, since scalar multiplication preserves $Y$ and its differential is scalar. Thus these annihilators vary over only $s-1$ parameters. Explicitly one may normalize a nonzero coordinate of $\lambda$ to one on each projective chart. The closure of their union has dimension at most $(s-1)+(m-s)=m-1$. There are finitely many strata, proving the bound. For a dominant map, some pair therefore has surjective differential, and the differential criterion for separability applies.
 
 ## 1. A linear consequence of surjectivity on points
 
-The following argument is about alternating maps of vector spaces. Let $V,W$ be finite-dimensional $k$-spaces and let $L:\bigwedge^2_k V\to W$ be linear. Assume the alternating map $p(x,y)=L(x\wedge y)$ is surjective on points and generically separable. Then
+The following argument is about alternating maps of vector spaces. Let $V,W$ be finite-dimensional $k$-spaces and let $L:\bigwedge^2_k V\to W$ be linear. Assume the alternating map $p(x,y)=L(x\wedge y)$ is surjective on points. It is generically separable by the lemma. Then
 
 $$
  \ker L=
