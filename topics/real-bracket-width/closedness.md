@@ -4,7 +4,7 @@
 
 For direct sums the image is the Cartesian product of the images, each containing zero. Width-one factors give the entire algebra. By the [classification](README.md) only three non-tube families remain. We use $e_j,f_j$ for the standard positive and negative basis vectors in signature $(p,q)$, $h$ for the defining Hermitian form, and $d(u,v)=h(u,Dv)$ for $X=iD$ in the algebra. Write $d(v)=d(v,v)$.
 
-**A consequence for norm bounds.** In any case with nonclosed image, no single constant $c$ in [the Solovay–Kitaev bound](README.md#3-quantitative-single-brackets) works even if we only ask for the estimate on elements already known to be brackets. Otherwise, along a convergent sequence of brackets we could choose bounded pairs of factors and pass to a convergent subsequence of pairs. Its limit would represent the limiting element. This argument makes no assertion about such a restricted estimate for $\mathfrak{su}(2,1)$.
+**A consequence for norm bounds.** In any case with nonclosed image, no single constant $c$ in [the Solovay–Kitaev bound](README.md#3-quantitative-single-brackets) works even if we only ask for the estimate on elements already known to be brackets. Otherwise, along a convergent sequence of brackets we could choose bounded pairs of factors and pass to a convergent subsequence of pairs. Its limit would represent the limiting element. The [restricted estimate](bounds-on-image.md) does hold for $\mathfrak{su}(2,1)$, completing the equivalence.
 
 ## Unitary algebras
 
