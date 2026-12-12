@@ -1,6 +1,8 @@
 # Invariants of torus-normalized root subgroups
 
-For a connected reductive group $G$ over an algebraically closed field of characteristic zero, consider the finite generation of $k[X]^H$ for affine $G$-varieties $X$ and closed $H$ normalized by a maximal torus. This collection contains a proposed proof for semisimple type $D_4$ and two finite enumerations. The geometric steps of the manuscript require independent review. [Working proof in Russian](type-d4.tex) · [Published context](https://arxiv.org/abs/1304.7719).
+For a connected reductive group $G$ over an algebraically closed field of characteristic zero, consider the finite generation of $k[X]^H$ for affine $G$-varieties $X$ and closed $H$ normalized by a maximal torus. See [type A flag constructions and exact certificates](type-a/README.md) for all subgroups through $\mathrm{SL}_7$ and the reduction in $\mathrm{SL}_8$.
+
+This collection also contains a proposed proof for semisimple type $D_4$ and two finite enumerations. The geometric steps of the manuscript require independent review. [Working proof in Russian](type-d4.tex) · [Published context](https://arxiv.org/abs/1304.7719).
 
 | Type | Addition-closed sets of positive roots | Equivalence | Cases left by the filters |
 | --- | ---: | --- | ---: |
