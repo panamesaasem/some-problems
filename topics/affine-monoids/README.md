@@ -4,6 +4,8 @@ Work over an algebraically closed field $k$ of characteristic zero. Let $M$ be a
 
 [Arzhantsev, Avdeev and Zaitseva (AAZ), *Algebraic monoid structures on the affine 3-space*, Questions 1–3, pp. 16–17](https://arxiv.org/pdf/2412.09559v3#page=16) ask about the number of components of $E(M)$, their intersections with the torus closure, and the structure of that closure. Their [Question 4, p. 18](https://arxiv.org/pdf/2412.09559v3#page=18) asks whether an external component of the center forces an indecomposable monoid to admit a zero.
 
+For the classification in higher corank see [corank three and the full list on affine four-space](corank-three.md).
+
 **Answers.** Questions 1 and 2 have affirmative answers for a given $M$ exactly when $G$ is solvable. Both parts of Question 3 hold for every $M$. Question 4 has a negative answer even for a solvable unit group in dimension four.
 
 Sections 5 and 6 give two further consequences. The possible unit groups are exactly the connected affine groups whose Levi subgroup is a product of general linear groups. For each monoid the projection to the Levi closure is a trivial affine-space bundle, equivariantly for the left and right Levi actions.
