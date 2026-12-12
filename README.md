@@ -33,6 +33,7 @@ Research manuscripts, worked examples and exact computations on algebraic group 
 
 | Question | Problem /10 | Result /10 | What the note contributes |
 | --- | ---: | ---: | --- |
+| [Local-slice flexibility beyond affine-space constructions](topics/local-slice-flexibility/README.md) | 8 | 7 | A working answer to Isaev’s Problem 4.1 realizes every finite abelian unramified Brauer group on a smooth noncylinder. A determinant family also gives a formula for the Cox space of a fiber product. |
 | [Moduli of socle complements in local Gorenstein algebras](topics/additive-hypersurfaces/README.md) | 8 | 8 | A formula in terms of $\ker(d:A\to\Omega_{A/k})$ gives the dimension of the rational quotient. An explicit family has unbounded moduli dimension even when all its additive hypersurfaces are normal. |
 | [Can the Hilbert function detect log canonicity of an additive hypersurface?](topics/additive-hypersurfaces/equal-hilbert-functions.md) | 7 | 7 | Pairs of additive hypersurfaces give a negative answer in every socle degree $d\ge5$. At degree five the thresholds are $1$ and $19/20$ for the same Hilbert function. |
 | [Hypersurface envelopes of additive orbit closures](topics/additive-orbit-closures/README.md) | 6 | 6 | A regular-sequence test identifies when the envelope equals the orbit closure. In that case the note gives a modality bound and examples attaining it. |
