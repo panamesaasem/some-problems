@@ -118,9 +118,9 @@ For the converse in the corollary, if $y$ is not a single bracket, the injection
 
 **Description of the possible errors.** Write $d(x)=b(x)-L(x)$. It vanishes on single brackets. In fact $d(x)$ commutes with every $b(y)$. To see this write $x=\sum u_i$ as a sum of single brackets. Then
 
-$
+$$
  [L(x),b(y)]=\sum_i [b(u_i),b(y)]=\sum_i L([u_i,y])=L([x,y])=[b(x),b(y)].
-$
+$$
 
 As every $L(y)$ is a sum of image elements of $b$, the values of $d$ commute with $L(\mathfrak g)$ and with one another. Conversely any such function $d$, vanishing on single brackets, gives a bracket-preserving map $L+d$. Also $b$ is injective exactly when $L$ is. If $b$ is injective and $L(x)=0$, then $b([x,y])=0$ for all $y$, so $x$ is central and zero. If $L$ is injective and $b(x)=b(x')$, then $L([x-x',y])=0$ for all $y$, giving $x=x'$.
 
