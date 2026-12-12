@@ -288,6 +288,45 @@ def matrices():
     print(f"Two-row matrices with activity flags: {total}, minimum orbit count: {minimal}")
 
 
+def fourfolds():
+    # The rank-two three-ray case. An evaluation tuple z of a character
+    # satisfies (ah+bc)*z1 + h*z2 + b*z3 = 0 and b divides z2 + a*z1.
+    checked = accepted = 0
+    representatives = {}
+
+    def normalize(a, b, c, h):
+        return a % b, b, c + (a // b)*h, h
+
+    for a, c in product(range(7), repeat=2):
+        if a + c == 0:
+            continue
+        for b, h in product(range(1, 7), repeat=2):
+            checked += 1
+            rel = (a*h + b*c, h, b)
+            negative = set()
+            comparison = False
+            for i in range(3):
+                j, l = (i+1) % 3, (i+2) % 3
+                for m in range(1 + rel[i] // rel[j]):
+                    n, rem = divmod(rel[i] - m*rel[j], rel[l])
+                    if rem:
+                        continue
+                    z = [0]*3
+                    z[i], z[j], z[l] = -1, m, n
+                    if (z[1] + a*z[0]) % b == 0:
+                        negative.add(i)
+                        comparison |= (m + n == 1)
+            valid = negative == {0} and not comparison
+            assert valid == (min(b, h) >= 2 and a+c >= 2)
+            if valid:
+                accepted += 1
+                rep = min(normalize(a, b, c, h), normalize(c, h, a, b))
+                key = rel[0], min((b, h, a % b, c % h), (h, b, c % h, a % b))
+                assert representatives.setdefault(key, rep) == rep
+    assert len(set(representatives.values())) == len(representatives)
+    print(f"Fourfold triples: {checked}, admitted: {accepted}, distinct: {len(representatives)}")
+
+
 def prism():
     e = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
     neg = [(-1, -1, 0), (0, -1, -1), (-1, 0, -1)]
@@ -325,4 +364,5 @@ if __name__ == "__main__":
     examples()
     weighted()
     matrices()
+    fourfolds()
     prism()
