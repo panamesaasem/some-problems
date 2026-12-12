@@ -1,4 +1,4 @@
-"""Finite checks for Sections 2, 5 and 6. Run with Python 3.10+ without -O.
+"""Finite checks for Sections 2, 5 and 6 and the Engel note, Section 7. Run with Python 3.10+ without -O.
 
 These check specified identities, residue-field cyclicity and root lists.
 They do not prove the existence of global sections or the theorems.
@@ -192,7 +192,35 @@ def weighted():
     return count
 
 
+def engel_three():
+    """Check all entries of the rank-three construction over five fields."""
+    count = 0
+    for p in (5, 7, 11, 13, 17):
+        def mul(left, right):
+            return [[sum(x*y for x, y in zip(row, col)) % p
+                     for col in zip(*right)] for row in left]
+
+        for b, c, r in product(range(p), repeat=3):
+            if (27*b**2 - 4*c**3*r - 1) % p:
+                continue
+            x = [[0, 0, b], [1, 0, c], [0, r, 0]]
+            y = [[18*b*c, 27*b*b - 8*c**3*r, 6*b*c*c],
+                 [6*c*c, -9*b*c, 2*c**3], [-27*b, 6*r*c*c, -9*b*c]]
+            xy, yx = mul(x, y), mul(y, x)
+            target = [[-2, 0, -2*c], [0, 1, 0], [0, 0, 1]]
+            for i, j in product(range(3), repeat=2):
+                assert (xy[i][j] - yx[i][j] - target[i][j]) % p == 0
+            for z in (y, xy, mul(x, xy)):
+                assert sum(z[i][i] for i in range(3)) % p == 0
+            count += 1
+    assert count == 648
+    return count
+
+
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run without -O so assertions are enabled.")
+    print("Rank-three Engel triples passed:", engel_three())
     roots()
     print("Root lists and deletion ranks passed.")
     totals = {"shared": 0, "extra": 0, "J": 0}

@@ -1,6 +1,6 @@
 # Maximal tori of ranks two and three with no maximal torus of rank one
 
-Work over an algebraically closed field $k$ of characteristic zero. All tori are algebraic, act regularly and are maximal by inclusion when called maximal. The automorphism group is the full group of regular automorphisms.
+Work over an algebraically closed field $k$ of characteristic zero. We consider algebraic tori acting regularly. Maximality means maximality by inclusion. The automorphism group is the full group of regular automorphisms.
 
 Two independent examples answer [Gaifullin and Petrov, Question 11.5](https://arxiv.org/pdf/2607.13593v1#page=46). Sections 1–6 classify the maximal tori on a cylinder over a cancellative base, with infinitely many conjugacy classes in each rank. Section 7 gives a higher-dimensional rank formula. Section 8 gives an example in the least possible dimension, three, with a single conjugacy class in each rank. Both constructions use nonnormal affine varieties.
 
@@ -45,7 +45,7 @@ Indeed $p=\prod_i(t-a_i)(t-b_i)$ satisfies $p k[t]\subset R$. The polynomial alg
 
 Every automorphism lifts to the normalization. An algebraic torus or additive group action lifts as an action by the universal property of normalization applied to the product with the group, with the identities checked on a dense open set. The lift permutes the divisors above the nodes, preserving their pairing. It sends $s$ to $\lambda s^{\pm1}$ by the description of units modulo constants. It sends $t$ to $\alpha t+\beta$ with $\alpha\in k^\times$ and $\beta\in k$. In fact, for two different marked values $d,e$ the pullbacks of $t-d,t-e$ are units times $t-d',t-e'$ for distinct marked values $d',e'$. Subtraction forces the two units to be equal and constant. Consequently every automorphism descends to an automorphism of $B$ of the displayed form.
 
-A connected group as above fixes $t$. An additive group fixes $s$ too, and a torus acts on $s$ by a character. A torus fixing $s$ will be called vertical. The rank of a vertical torus is at most two, by its faithful action on the generic plane. In general the rank is at most three.
+A connected group as above fixes $t$. An additive group fixes $s$ too, and a torus acts on $s$ by a character. A torus fixing $s$ will be called vertical. The rank of a vertical torus is at most two, by its faithful action on the generic plane. Indeed, finitely many nonzero weight functions with characters generating the character lattice remain nonzero after localization in the base, and on their common nonvanishing locus the stabilizer is trivial. In general the rank is at most three.
 
 ## 2. Diagonalizing the plane over a factorial base
 
@@ -200,8 +200,6 @@ Finally Section 6 applies unchanged, since the torus obtained from a line factor
 
 For example, with just one node and any $q$, rank $q$ cannot be maximal, while $q+1$ and $q+2$ occur. A rank below $q$ on this particular variety would give an internal gap and would require the finite cyclic obstruction above. We do not assert that it exists. With $r\ge q$, all ranks from $2$ through $q+2$ already occur over a cancellative base.
 
-These results concern nonnormal affine varieties. The exact set $\{2,3\}$ gives an example for Question 11.5. It does not have an internal gap. The construction does not settle the analogous existence problem for normal varieties or the ranks $N-2,N-3$ for complex affine space.
-
 ## 8. A minimal-dimensional example with just two conjugacy classes
 
 The following construction is independent of the nodal example. Work over $k=\mathbb C$ in this section. Put $S=k[t,x,y]$, $A=k[x,y^3]$, and take the $A$-module
@@ -232,7 +230,7 @@ For a torus acting on $Z$, consider its lift to $S$. We need polynomial coordina
 
 For precision, here is the extension argument of [Kraft and Russell, Lemma 3, pp. 6–7](https://arxiv.org/pdf/1204.3196#page=6) specialized to tori. We only need existence of a weight pair, which may change when dividing by $t$. Take eigenvectors $u,v\in S$ generating after inverting $t$, by clearing denominators. Their relative Jacobian is $c t^e$ for $c\in k^\times$, $e\ge0$. If their reductions are algebraically independent, then $S=k[t,u,v]$. Indeed, if $t^n x\in k[t,u,v]$ with $n>0$ minimal, reduction gives a nonzero relation, and the same argument applies to $y$.
 
-If either reduction is constant, subtract it and divide that coordinate by $t$. This preserves homogeneity since a nonzero constant reduction has trivial weight. If both are nonconstant but dependent, their irreducible relation $F(U,V)$ is a plane coordinate. To see this, choose $n>0$ minimal with $t^n x=B(t,u,v)$ for $B\in k[t,U,V]$, interchanging $x,y$ if necessary. Such a choice exists since otherwise the reductions would generate the plane. The polynomial $B$ is a coordinate over $k(t)$ in $U,V$, and $B(0,U,V)$ is a nonzero multiple of $F$. By [Kuroda, Lemma 4.1 and the argument following it](https://arxiv.org/pdf/1410.3181v1#page=10), a consequence of [Sathaye, Theorem 3](https://doi.org/10.1007/BF01388536), the reduction of $B$ is a polynomial in a plane coordinate. Over the algebraically closed residue field every irreducible factor is then a coordinate. This proves the assertion.
+If either reduction is constant, subtract it and divide that coordinate by $t$. This preserves homogeneity since a nonzero constant reduction has trivial weight. If both are nonconstant but dependent, their irreducible relation $F(U,V)$ is a plane coordinate. To see this, choose $n>0$ minimal with $t^n x=B(t,u,v)$ for $B\in k[t,U,V]$, interchanging $x,y$ if necessary. Such a choice exists since otherwise the reductions would generate the plane. Here we have chosen $x\notin k[t,u,v]$ after the possible interchange. The polynomial $B$ is a coordinate over $k(t)$ in $U,V$, and $B(0,U,V)$ is a nonzero multiple of $F$. By [Kuroda, Lemma 4.1 and the argument following it](https://arxiv.org/pdf/1410.3181v1#page=10), a consequence of [Sathaye, Theorem 3](https://doi.org/10.1007/BF01388536), the reduction of $B$ is a polynomial in a plane coordinate. Over the algebraically closed residue field every irreducible factor is then a coordinate. This proves the assertion.
 
 The relation ideal is homogeneous for the weights of $u,v$, so $F$ is an eigenvector. There is a homogeneous companion. Indeed, for any companion $G$, every translate of $G$ is $aG+P(F)$ with $a\in k^\times$, since the action preserves $k[F]$. The coefficient $a$ defines a character on the line spanned by $G$ modulo $k[F]$. Taking that weight component of $G$ gives another companion. Replace the pair by $F(u,v),G_{\rm hom}(u,v)$ and divide the first by $t$. Each division lowers $e$ by one, so the procedure terminates and gives the required coordinates.
 
@@ -240,14 +238,14 @@ We can take the conjugating ring automorphism $C$ of $S$ over $k[t]$ taking the 
 
 ### 8.3. Two coefficients determine the extension of a torus
 
-To compute $C(R_0)$ we may first precompose $C$ with the inverse of its reduction, extended constantly, since that inverse preserves $R_0$. The resulting substitution is the identity modulo $t$. Modulo $t^2$ it adds a derivation multiplied by $t$ on $k[x,y]$. The correction to $y^3$ lies in $tM$ since it is divisible by $t y^2$. The correction to $x$ is determined modulo $tM$ by the two missing monomials. Consequently the image ring is
+Write $\widetilde C_0$ for the constant extension of the reduction of the adjusted $C$. We have $C(R_0)=(C\widetilde C_0^{-1})(R_0)$, since $\widetilde C_0$ preserves $R_0$. We use $C\widetilde C_0^{-1}$ only to compute the image ring. The torus is still conjugated by $C$. The substitution $C\widetilde C_0^{-1}$ is the identity modulo $t$. Modulo $t^2$ it adds a derivation multiplied by $t$ on $k[x,y]$. The correction to $y^3$ lies in $tM$ since it is divisible by $t y^2$. The correction to $x$ is determined modulo $tM$ by the two missing monomials. Consequently the image ring is
 
 $$
-R_{a,b}=\{f+t((ay+bxy) f_x+m)+t^2 h:
+R_{a,b}=\{f+t((ay+bxy) f_x+m)+t^2 h\mid
              f\in A,\ m\in M,\ h\in S\}
 $$
 
-for some $a,b\in k$. Here $f_x$ is the partial derivative, and $R_{0,0}=R_0$.
+for some $a,b\in k$. Here $f_x$ is the partial derivative, and $R_{0,0}=R_0$. This is equality of rings since the substitution preserves $t^2 S$ and is the identity on $t M$ modulo $t^2 S$.
 
 For a diagonal torus with characters $\tau,\xi,\upsilon$ on $t,x,y$, preservation of $R_{a,b}$ requires
 
@@ -261,7 +259,7 @@ This follows by applying the torus to $x+t(ay+bxy)$ and comparing the classes of
 Thus every torus is contained, in one of two models, either in the full diagonal torus of $R_0$ or in
 
 $$
-T_*:\quad (t,x,y)\longmapsto (\lambda t,\mu x,\lambda^{-1}y)
+T_*\colon\quad (t,x,y)\longmapsto (\lambda t,\mu x,\lambda^{-1}y)
 \quad\text{on }R_{0,1}.
 $$
 
@@ -310,7 +308,7 @@ These are also sufficient. With only one term, rescale it to one. The resulting 
 With at least two terms the identity component of the displayed diagonal subgroup is
 
 $$
-T_0:(t,x,y)\mapsto(\lambda t,x,\lambda^{-1}y).
+T_0\colon (t,x,y)\mapsto(\lambda t,x,\lambda^{-1}y).
 $$
 
 Any conjugacy between these subgroups on two models $R(P),R(Q)$ lifts to $S$ and fixes the parametrization, by the character on $t$. It sends $t$ to $a t$ and $y$ to $b y$, since the latter weight space is $y k[x,ty]$ and $y$ is irreducible. It therefore takes $x$ to $c x+D(ty)$ for $a,b,c\in k^\times$ and $D(0)=0$, by polynomial invertibility in the one remaining variable and preservation of the origin. Applying this substitution to $x+t y P(x)$ and comparing coefficients of $ty$ through degree $h$ in $x$ gives
@@ -322,3 +320,7 @@ $$
 Thus $D'(0)=0$ and the asserted equivalence follows. Conversely the indicated rescalings give isomorphisms conjugating the tori.
 
 For $Q=P$, the two distinct exponents force $c$ to lie in a finite group and then determine $ab$. On any connected torus containing $T_0$ it follows that $c=ab=1$. The kernel of the remaining multiplier $a$ acts by translations $x\mapsto x+D(ty)$. It is trivial on a torus, since a diagonalizable group has no nontrivial homomorphism to a vector group (apply this to each coefficient). This proves maximality and completes the list. $\square$
+
+## Scope
+
+Both answers to Question 11.5 use nonnormal varieties. The rank set $\{2,3\}$ omits rank one and has no internal gap. The examples do not decide Question 11.5 for normal varieties or the ranks $N-2,N-3$ on complex affine space.

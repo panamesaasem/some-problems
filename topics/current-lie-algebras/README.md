@@ -78,7 +78,7 @@ The stated fundamental-weight fact also follows from the usual root lists by pai
 
 ## 3. Symplectic type
 
-Take $\mathfrak g=\mathfrak{sp}(V)$ for a $2r$-dimensional symplectic space $(V,\omega)$, $r\ge2$, and the commuting roots $2\varepsilon_i$ and $\varepsilon_i+\varepsilon_j$ for $i<j$. These are the symmetric upper block in a symplectic basis. The values in (2), up to nonzero constants, are
+This includes $B_2=C_2$, with $C_1=A_1$ assigned to type A. Take $\mathfrak g=\mathfrak{sp}(V)$ for a $2r$-dimensional symplectic space $(V,\omega)$, $r\ge2$, and the commuting roots $2\varepsilon_i$ and $\varepsilon_i+\varepsilon_j$ for $i<j$. These are the symmetric upper block in a symplectic basis. The values in (2), up to nonzero constants, are
 $Q(x_i,x_i)$ and $Q(x_i,x_j)$ where $Q(x,y)=\omega(z_p x,y)$ and the $x_i$ form the first half of a moving symplectic basis. This follows by the trace pairing with the symmetric upper block.
 
 For a fixed direction with $\operatorname{rank}Q\ge2$, if spanning fails choose $i$ with $\varepsilon_i$ outside the span of the surviving roots. Then $Q(x_i,x_i)=0$. Fix any $j\ne i$. Either $Q(x_j,x_j)=0$ or $Q(x_i,x_j)=0$, since otherwise the two surviving roots $2\varepsilon_j,\varepsilon_i+\varepsilon_j$ recover $\varepsilon_i$.
@@ -94,9 +94,11 @@ In generic rank one let $L$ be the saturation of the image of $z$ in $V\otimes R
 
 ## 4. The matrix theorem and an avoidance lemma
 
-For the rest of the proof $R$ is a Dedekind domain with fraction field $K$. We use the usual Dedekind module structure theorem, in particular that a projective module of rank $m$ splits as the sum of any prescribed $m-1$ invertible modules and one further invertible module determined by the determinant. A line means an invertible module. All references to zeros and units of maps of lines are made in local frames. A nonzero such map has only finitely many zeros. At a finite set of primes we can prescribe arbitrary finite jets of sections of a projective module by the Chinese remainder theorem. We may at the same time impose any nonempty Zariski open condition on the generic section, since a congruence class of a full lattice is Zariski dense over the infinite field $K$. We take Dedekind domains to have dimension one.
+For the rest of the proof $R$ is a Dedekind domain with fraction field $K$. We use the usual Dedekind module structure theorem, in particular that a projective module of rank $m$ splits as the sum of any prescribed $m-1$ invertible modules and one further invertible module determined by the determinant. A line means an invertible module. To recall the splitting argument, a finitely generated torsion-free module splits successively onto nonzero ideals by clearing denominators of nonzero linear forms. Each such ideal is projective. For two lines $L_1,L_2$ one can choose maps to $R$ with disjoint zero sets, choosing the second map by the Chinese remainder theorem in the dual line at the finitely many zeros of the first. Their sum surjects onto $R$ and splits, with kernel isomorphic to $L_1\otimes L_2$ by determinants. Thus rank and determinant determine the module. This gives the prescribed summands by choosing the last determinant appropriately.
 
-**Cyclic test.** If $X$ is cyclic on each residue field, then
+All references to zeros and units of maps of lines are made in local frames. A nonzero such map has only finitely many zeros. At a finite set of primes we can prescribe arbitrary finite jets of sections of a projective module by the Chinese remainder theorem. We may at the same time impose any nonempty Zariski open condition on the generic section, since a congruence class of a full lattice is Zariski dense over the infinite field $K$. We take Dedekind domains to have dimension one.
+
+**Cyclic test.** We use the projective-module version of the Laffey–Reams criterion, cf. [Stasinski, Proposition 3.3](https://arxiv.org/pdf/1211.6872#page=6) for the PID version. A map over a field is cyclic if one vector and its first $n-1$ successive images form a basis. Equivalently, its minimal polynomial has degree $n$, or each eigenspace over an algebraic closure has dimension one. If $X$ is cyclic on each residue field, then
 $$
  A\in [X,\operatorname{End}(E)]
  \quad\Longleftrightarrow\quad
@@ -149,7 +151,7 @@ Here $a:W\to P$, $c_i:P\to W$ and $t,d\in R$. Its determinant is $(-1)^{\ell-1}D
 3. $B$ modulo $J$ is a nilpotent shift with $B p=0$ and $B e_\ell=a p$.
 4. At zeros of $a$, $\operatorname{tr}(C F(B))$ is divisible locally by $I(a)$, meaning the product of the content ideal $I$ and the local principal ideal of $a$.
 
-First choose $0\ne D\in J$ with the indicated orders at the zeros of $J$, and a unit at the finitely many forbidden primes outside $J$. Next choose $a$ with the specified orders at the zeros of $D$. Require that **additional** zeros of $a$ avoid the zero locus of $C_{P,M}$, the zeros of $I$, and all residue fields of size at most $m+1$. The conditions apply only to additional zeros, so these choices are possible by finite congruences in the corresponding lines.
+First choose $0\ne D\in J$ with the indicated orders at the zeros of $J$, and a unit at the finitely many forbidden primes outside $J$. Next choose $a\ne0$ with the specified orders at the zeros of $D$. Require that **additional** zeros of $a$ avoid the zero locus of $C_{P,M}$, the zeros of $I$, and all residue fields of size at most $m+1$. The conditions apply only to additional zeros, so these choices are possible by finite congruences in the corresponding lines.
 
 Choose $t=0\bmod J$, a unit at all zeros of $a$. At additional zeros require $t^m\ne D^\ell$ in the residue field, possible by the size bound. At zeros of $a$ work modulo the full local ideal of $a$. Prescribe $d=D/t$ there. In this quotient $B$ has blocks
 $$
@@ -268,11 +270,11 @@ Finally in characteristic two,
 $$
 \begin{aligned}
  \operatorname{tr}(A X)&=d(f+1)+df+tj=0,\\
- \operatorname{tr}(A X^2)&=d(f^2+1)+d(f^2+tr)+j(ft+t+t\gamma a)\\
- &=d(tr+f+\gamma a)=0 .
+ \operatorname{tr}(A X^2)&=d(f^2+1)+d(f^2+t\,r)+j(ft+t+t\gamma a)\\
+ &=d(t\,r+f+\gamma a)=0 .
 \end{aligned}
 $$
-Here $tr$ in the products denotes $t$ times $r$. This proves (3) in the final case.
+This proves (3) in the final case.
 
 ## 7. Conclusion of the matrix proof
 
