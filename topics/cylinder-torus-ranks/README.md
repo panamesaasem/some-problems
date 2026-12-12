@@ -21,3 +21,5 @@ In rank two the generic orbit is dense in that plane. Invariants on $Y_n$ would 
 Transport these scaling tori to $Y_1$. Two conjugate tori have isomorphic fixed loci, whereas all their fixed loci $X_n$ differ. They are maximal by the rank bound. This proves the claimed conjugacy and dimension statements.
 
 More generally, infinitely many nonisomorphic bases of one affine cylinder force infinitely many conjugacy classes of maximal tori in any dimension. Each scaling subgroup is contained in some maximal torus since ranks are bounded by dimension. A fixed maximal torus $T$ has only finitely many distinct fixed loci of subtori: embed the affine variety equivariantly into a finite-dimensional representation using weight-function generators. The fixed subspace of a subtorus is a sum of some of the finitely many weight spaces. Intersect with the variety. Finitely many conjugacy classes of maximal tori would then allow only finitely many isomorphism classes of the scaling fixed loci.
+
+See [the nodal construction](nodal-base.md) for a cancellative base whose cylinder has infinitely many classes in each of two ranks.
