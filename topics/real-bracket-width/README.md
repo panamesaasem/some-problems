@@ -10,7 +10,9 @@ All others have width one. The list consists of the simple Hermitian algebras of
 
 **Questions and scope.** This gives a negative answer to the universal surjectivity question in [Glutsyuk, Question 5](https://arxiv.org/pdf/math/0409556#page=41), and determines exactly when his Solovay–Kitaev inequality holds. It gives finite-dimensional real examples for [Gordeev, Kunyavskiĭ and Plotkin, Question 6.4(ii)](https://arxiv.org/pdf/1808.02303#page=32). By the separate [automatic additivity theorem](../automatic-additivity/README.md), the list also detects exactly when there exists a nonadditive bracket-preserving injection into a Lie ring. These statements concern Lie algebra brackets. No assertion about group commutators is needed.
 
-**Individual elements.** The [unitary image theorem](unitary-image.md) goes further. In $\mathfrak{su}(p,q)$ with $p\ge q$, $X$ is a single bracket precisely when $-iX$ has a trace-zero orthogonal compression to a positive $(p-q)$-plane. Every such $X$ can be obtained with the first entry in one fixed regular semisimple conjugacy class.
+**Exact image and a fixed orbit.** The [image theorem](image.md) identifies the single brackets and their Euclidean closure in all three families. It also gives a uniform result for every real semisimple Lie algebra. Fix any regular $H$ in a maximally split Cartan subalgebra. Whenever $X$ is one bracket, it can be written as $[\operatorname{Ad}(g)H,D]$ for some inner automorphism $\operatorname{Ad}(g)$ and some $D$.
+
+**Individual elements.** The [unitary image theorem](unitary-image.md) goes further. In $\mathfrak{su}(p,q)$ with $p\ge q$, $X$ is a single bracket precisely when $-iX$ has a trace-zero orthogonal compression to a positive $(p-q)$-plane. Every such $X$ can be obtained with the first entry in one fixed regular semisimple conjugacy class. The [quaternionic orthogonal image theorem](quaternionic-image.md) gives a vector test for $\mathfrak{so}^{*}(4m+2)$.
 
 ## 1. Reduction to the exceptional case
 
