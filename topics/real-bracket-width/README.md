@@ -14,6 +14,8 @@ All others have width one. The list consists of the simple Hermitian algebras of
 
 **Individual elements.** The [unitary image theorem](unitary-image.md) goes further. In $\mathfrak{su}(p,q)$ with $p\ge q$, $X$ is a single bracket precisely when $-iX$ has a trace-zero orthogonal compression to a positive $(p-q)$-plane. Every such $X$ can be obtained with the first entry in one fixed regular semisimple conjugacy class. The [quaternionic orthogonal image theorem](quaternionic-image.md) gives a vector test for $\mathfrak{so}^{*}(4m+2)$.
 
+**Limits of brackets.** The [closedness theorem](closedness.md) shows that the image is Euclidean closed if and only if every simple factor either has width one or is isomorphic to $\mathfrak{su}(2,1)$. In that eight-dimensional example the two missing cones are exactly the sets where $-iHX$ is positive or negative definite.
+
 ## 1. Reduction to the exceptional case
 
 Width means the maximum, over elements, of the minimum number of brackets required in a sum. For direct sums it is the maximum of the widths of the factors, by projection and padding shorter expressions with zeros. An open cone missed in one factor pulls back to such a cone in the sum.
