@@ -4,7 +4,7 @@ Let the ground field be algebraically closed of characteristic zero. Write
 
 $$D_j=\{(x,y,z)\in\mathbb A^3:x^jy=z^2-1\}.$$
 
-[Gaifullin, Pal and Perepechko, §3.1](https://arxiv.org/pdf/2612.15476#page=5) ask whether a product of at least two such surfaces is flexible when every exponent exceeds one. Their Proposition 3.1 gives flexibility away from the simultaneous zero of the distinguished base coordinates. We prove that **every such product having an exponent two is flexible**. Every other exponent is arbitrary. The case where all exponents are at least three remains open in this note. In particular $D_2\times D_2$ is flexible although neither factor is generically flexible.
+[Gaifullin, Pal and Perepechko, §3.1](https://arxiv.org/pdf/2612.15476#page=5) ask whether a product of at least two such surfaces is flexible when every exponent exceeds one. Their Proposition 3.1 gives flexibility away from the simultaneous zero of the distinguished base coordinates. We prove that **every such product having an exponent two is flexible**. Every other exponent is arbitrary. The case where all exponents are at least three remains open here. A [Vandermonde argument](chart-obstruction.md) shows that the separating invariant used below cannot be extended to those exponents in the same cylinder coordinates with arbitrary polynomial corrections independent of $Z$ and a coefficient of $Z$ in $k[Y,H]$. In particular $D_2\times D_2$ is flexible although neither factor is generically flexible.
 
 ## A chart and a function that vanishes on the missing component
 
@@ -68,3 +68,19 @@ In fact **$N=9$ suffices for every $m\ge1$**. On the chart with coordinate $P$ s
 At a point with $x=u=0,z=1$ and $p\ne0$ this derivation has nonzero $x$-component $C^9 Y=w^9(2wp)$. Its orbit meets $x\ne0$, where flexibility holds by Proposition 3.1 of the cited paper. Hence the original point is flexible. The usual triangular action $\dot z=x^m,\ \dot y=2z$ on the first factor translates $p$ on $x=0,z=1$, and the involution $z\mapsto-z$ exchanges the two components. This covers all points over $x=u=0$ and proves the assertion for two factors.
 
 Every remaining Danielewski surface with squarefree defining polynomial has a flexible cylinder, by the cylinder isomorphism with a surface of exponent one times the affine line. Therefore [Gaifullin, Pal and Perepechko, Corollary 2.6](https://arxiv.org/pdf/2612.15476#page=4) lets us append such factors one at a time. In particular the conclusion holds for any number of quadratic factors as long as one exponent is two.
+
+## Stable flexibility index
+
+The stable flexibility index of $V$ is the least $a\ge0$ for which $V\times\mathbb A^a$ is flexible, with value infinity if no such $a$ exists. For every $m\ge2$,
+
+$$
+ \operatorname{sflex}(D_m)=\operatorname{sflex}(D_2)=1,
+ \qquad
+ \operatorname{sflex}(D_m\times D_2)=0.
+$$
+
+Indeed the individual surfaces fail generic flexibility because their Makar-Limanov invariant contains the base coordinate, and their cylinders are flexible, as recalled in [Gaifullin, Pal and Perepechko, §3.1](https://arxiv.org/pdf/2612.15476#page=4). The result above supplies the product equality.
+
+This gives counterexamples among products of surfaces to the final equality in [Isaev, Proposition 4.6, version 1](https://arxiv.org/pdf/2612.02361v1#page=28). The upper bound in that proposition permits index zero. For any number of factors at least two, each of index one, the same drop occurs in the quadratic family as soon as one exponent is two.
+
+There is an independent example already implicit in [Gaifullin, Pal and Perepechko, Proposition 3.4 and Theorem 3.5](https://arxiv.org/pdf/2612.15476#page=6). Their rigid surface $S$ has $S\times\mathbb A^1$ semirigid and $S\times\mathbb A^2$ flexible, so $S$ has index two. In particular their results also answer negatively the stabilization question just before [Isaev’s Definition 4.3](https://arxiv.org/pdf/2612.02361v1#page=28). They prove that $W=S\times\mathbb A^1$ has a flexible square although $W$ has index one.
