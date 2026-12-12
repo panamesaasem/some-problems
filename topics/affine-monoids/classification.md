@@ -196,3 +196,11 @@ The first coordinate of the exponential map is additive and tangent to the first
 ### Distinguishing the entries
 
 The reductive case is distinguished by its unit group. Among the others the two weight pairs are intrinsic by Section 3. For a law of type 3 an isomorphism to type 2 on the unipotent fiber must be $D E^{-1}$ for an invertible linear $D$. Some component with $D_{i2}\ne0$ must then contain both $x_2$ and $x_1^d$ with nonzero coefficients. The latter is forbidden since $\beta'_i\le\beta_2$ after matching the two pairs, whereas $d\beta_1\not\le\beta_2$. Conversely permuting the indicated coordinates gives isomorphisms within each type. This finishes the list.
+
+## Checking the formulas
+
+Run `python3 check_laws.py` in this directory with assertions enabled. [The script](check_laws.py) expands associativity and the two identity laws as polynomial identities over the integers. For type 3 it uses
+$$
+ \alpha_2=d\alpha_1+\delta,\qquad \beta_2=d\beta_1+\delta.
+$$
+At rank one the first weights range from zero to four and $2\le d\le6$. At rank two the first weight entries range from zero to two and $2\le d\le4$. Each entry of $\delta$ ranges from the negative minimum of the two corresponding first weights to one, with at least one negative entry required. This gives 150 and 615 parameter choices respectively. The script also tests the 20 ordered pairs of distinct exponents from one to five in the [external-center example](README.md). These calculations check the explicit formulas. The general identities and exhaustiveness are proved above.

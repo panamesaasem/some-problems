@@ -138,15 +138,15 @@ with the empty minimum interpreted as infinity. Here $V(\tau_i)$ denotes the cor
 
 For each $\rho\ge2$ the least dimension of a nonhomogeneous example of Picard number $\rho$ satisfying the codimension condition is $\rho+k$. Indeed a nonhomogeneous example has $d>0$ and $\rho(X_\Delta)\ge1$. By (3) and (4),
 
-$
+$$
  n\ge \rho+d+(k-1)\rho(X_\Delta)\ge \rho+k .
-$
+$$
 
 Equality forces $d=1$, so $\Delta$ is the fan of $\mathbb P^1$. The $\rho-1$ additional vectors must include a nonzero vector by (1). Both signs cannot occur, since that would make both rays belong to $A$ and cost at least another $k$ dimensions. Up to changing signs, the additional vectors are therefore arbitrary integers
 
-$
+$$
  0\le c_1\le\cdots\le c_{\rho-1},\qquad c_{\rho-1}>0 .
-$
+$$
 
 The positive ray has multiplicity $k+1$, the negative ray has multiplicity one, and all additional indices have multiplicity two. Conversely every such choice satisfies (1) and (2) and gives equality. At Picard number one a smooth complete fan is the simplex fan, which yields a homogeneous projective space.
 
