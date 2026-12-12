@@ -6,6 +6,8 @@ Work over an algebraically closed field of characteristic zero. A variety is hom
 
 For $k=1$ the root criterion itself appears in [Arzhantsev and Shakhmatov, Proposition 6](https://arxiv.org/pdf/2609.09051#page=14). The construction without additional vectors is the familiar iterated canonical extension, also called a simplicial multiwedge. See [Choi and Park, *Wedge operations and torus symmetries*, p. 19, (4.3)](https://arxiv.org/pdf/1305.0136#page=19) and the earlier work cited there. We use the open-orbit criterion of [Arzhantsev and Shakhmatov, Theorem 5](https://arxiv.org/pdf/2609.09051#page=13). The steps below give an intrinsic reduction by equal divisor classes, a unique inverse construction including the additional vectors, and the precise multiplicities required for homogeneity.
 
+For singular fans see [the general parametrization and orbit chains](orbit-chains.md). For actions of unipotent subgroups see [the modality formula and parameter tori](unipotent-modality.md).
+
 ## 1. The parameters
 
 Choose a smooth complete fan $\Delta$ in a lattice $L$ of rank $d$. Allow the fan of a point. Write $I$ for the indices of its rays and $v_i$ for their primitive generators. Choose a disjoint finite set $J$ and vectors $v_j\in L$ for $j\in J$. These additional vectors may repeat and may be zero. Their indices are never treated as rays of $\Delta$. Put $B=I\sqcup J$ and $M=L^\vee$.
