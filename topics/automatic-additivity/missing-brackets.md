@@ -144,4 +144,6 @@ These full cosets have dense constructible image in $H$ because $\bar b$ is onto
 
 For the classes above, (1) alone is a first-order field condition on structure constants. A failure is an $x\in R$ and $0\ne c\in Z$ such that neither $x$ nor $x+c$ is a bracket. Thus quantifier elimination over algebraically closed fields applies in fixed dimension. The [twenty-dimensional example](missing-example.md) shows that the condition can hold even when some elements are missing.
 
+[Differentiating bracket symbols](differentiating-symbols.md) gives further sufficient tests in characteristic zero for radicals of arbitrary nilpotency class, including a secant criterion organized by dual pairs of simple modules.
+
 The remaining case in characteristic zero requires particular care. A counterexample to sufficiency of (1) would have a one-dimensional center, a divisorial closure of the missing set, $\dim P\ge4$, nondense $\mathcal D$, and an admissible subgroup which is not a $k$-subspace. The arguments here do not decide whether such a counterexample exists.

@@ -1,7 +1,7 @@
 """Finite exact checks for the Avdeev--Zaitseva series. Python 3.10+."""
 from collections import defaultdict
 from fractions import Fraction
-from math import comb
+from math import comb, gcd
 
 
 def basis(n):
@@ -72,14 +72,14 @@ def predicted_rank(n, p):
     return 6*n+1
 
 
-if __name__ == "__main__":
+def check_ranks():
     count = 0
     for n in range(2, 31):
         assert len(basis(n)) == n*n+6*n+2
         cols = list(jacobian(n))
         for p in (0, 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31):
             value = rank(cols, p)
-            assert value == predicted_rank(n, p), (n, p, value, predicted_rank(n,p))
+            assert value == predicted_rank(n, p), (n, p, value, predicted_rank(n, p))
             count += 1
     print(f"Verified {count} exact Jacobian ranks.")
 
@@ -128,92 +128,147 @@ def verify_substitution(n, char_two):
     verify(1, n+1, T, Q)
 
 
-if __name__ == "__main__":
+def check_expansions():
     for n in range(2, 101):
         for char_two in (False, True):
             verify_substitution(n, char_two)
     print("Verified 792 expansions over the integers and in characteristic 2.")
 
 
-def binary_automorphisms(n):
-    """Count F_2 points from the original equations in arbitrary X,Y in m.
+def count_points(n, p):
+    """Count F_p automorphisms by imposing the three original relations.
 
-    Use Boolean polynomials (each variable squares to itself). Monomials in
-    the coefficients are bit masks. Symmetric difference adds polynomials.
+    The coefficients of X,Y in m are variables. A monomial in them is
+    a sorted tuple of variable indices. For F_p-valued functions Frobenius
+    fixes every variable, making large powers cheap.
     """
     mons = [m for m in basis(n) if m != (0, 0)]
     size = len(mons)
 
-    def toggle(terms, key):
-        if key in terms:
-            terms.remove(key)
+    def add(poly, key, val):
+        new = (poly.get(key, 0)+val) % p
+        if new:
+            poly[key] = new
         else:
-            terms.add(key)
+            poly.pop(key, None)
 
     def times(f, g):
-        out = set()
-        for (i, j), a in f:
-            for (r, s), b in g:
+        out = {}
+        for ((i, j), a), u in f.items():
+            for ((r, s), b), v in g.items():
                 prod = reduce_monomial(n, i+r, j+s)
                 if prod is not None:
-                    toggle(out, (prod, a | b))
+                    add(out, (prod, tuple(sorted(a+b))), u*v)
         return out
 
     def power(f, a):
         if a == 1:
             return f
-        if a % 2:
+        if a % p:
             return times(f, power(f, a-1))
-        out = set()
-        for (i, j), mask in power(f, a//2):
-            prod = reduce_monomial(n, 2*i, 2*j)
+        out = {}
+        for ((i, j), indices), val in power(f, a//p).items():
+            prod = reduce_monomial(n, p*i, p*j)
             if prod is not None:
-                toggle(out, (prod, mask))
+                add(out, (prod, indices), val)
         return out
 
-    def variable(m, offset):
-        return 1 << (mons.index(m)+offset)
+    X = {(m, (i,)): 1 for i, m in enumerate(mons)}
+    Y = {(m, (i+size,)): 1 for i, m in enumerate(mons)}
+    a, b = mons.index((1, 0)), mons.index((0, 1))
+    # det^(p-1) = 1 exactly when the linear part is invertible.
+    det = {((0, 0), (a, b+size)): 1, ((0, 0), (b, a+size)): p-1}
+    equations = []
+    for f, g in [(power(det, p-1), {((0, 0), ()): 1}),
+                 (power(Y, 2*n+3), {}),
+                 (times(power(X, n), power(Y, 2)), power(Y, n+2)),
+                 (power(X, 2*n+1), times(X, power(Y, n+1)))]:
+        grouped = defaultdict(dict)
+        for (mon, indices), value in f.items():
+            add(grouped[mon], indices, value)
+        for (mon, indices), value in g.items():
+            add(grouped[mon], indices, -value)
+        equations.extend(eq for eq in grouped.values() if eq)
 
-    X = {(m, variable(m, 0)) for m in mons}
-    Y = {(m, variable(m, size)) for m in mons}
-    equations = [{0, variable((1, 0), 0) | variable((0, 1), size),
-                     variable((0, 1), 0) | variable((1, 0), size)}]
-    for f in (power(Y, 2*n+3),
-              times(power(X, n), power(Y, 2)) ^ power(Y, n+2),
-              power(X, 2*n+1) ^ times(X, power(Y, n+1))):
-        grouped = defaultdict(set)
-        for mon, mask in f:
-            grouped[mon].add(mask)
-        equations.extend(grouped.values())
-
-    def solve(system, remaining):
+    def solve(system, remaining, linear=(a, b, a+size, b+size)):
         if not system:
-            return 1 << remaining
-        if {0} in system:
+            return p**remaining
+        if any(len(eq) == 1 and () in eq for eq in system):
             return 0
+        # A coefficient that occurs only linearly can be solved for
+        # without branching, even if the remaining terms are nonlinear.
+        nonlinear = {i for eq in system for m in eq if len(m) > 1 for i in m}
+        for pivot in system:
+            v = next((m for m in pivot if len(m) == 1 and m[0] not in nonlinear), None)
+            if v is None:
+                continue
+            reduced = []
+            inv = pow(pivot[v], -1, p)
+            for eq in system:
+                if v not in eq:
+                    reduced.append(eq)
+                    continue
+                new = eq.copy()
+                for key, coeff in pivot.items():
+                    add(new, key, -eq[v]*inv*coeff)
+                if new:
+                    reduced.append(new)
+            return solve(reduced, remaining-1, tuple(i for i in linear if i != v[0]))
         # Branch on a variable of a short equation.
-        shortest = min(system, key=lambda eq: len(eq-{0}))
-        m = min(shortest-{0}, key=int.bit_count)
-        bit = m & -m
-        zero, one = [], []
+        shortest = min(system, key=lambda eq: len(eq)-int(() in eq))
+        var = linear[0] if linear else min((m for m in shortest if m), key=len)[0]
+        systems = [[] for _ in range(p)]
         for eq in system:
-            restricted = {a for a in eq if not a & bit}
-            if restricted:
-                zero.append(restricted)
-            restricted = restricted ^ {a ^ bit for a in eq if a & bit}
-            if restricted:
-                one.append(restricted)
-        return solve(zero, remaining-1) + solve(one, remaining-1)
+            if all(var not in m for m in eq):
+                for sub in systems:
+                    sub.append(eq)
+                continue
+            restricted = [{} for _ in range(p)]
+            for m, val in eq.items():
+                deg = m.count(var)
+                tail = tuple(i for i in m if i != var)
+                for c in range(p):
+                    add(restricted[c], tail, val*c**deg)
+            for c, poly in enumerate(restricted):
+                if poly:
+                    systems[c].append(poly)
+        return sum(solve(sub, remaining-1, linear[1:]) for sub in systems)
 
     return solve(equations, 2*size)
 
 
+def predicted_codimension(n, p):
+    def prime_to_p(a):
+        while a % p == 0:
+            a //= p
+        return a
+
+    if p == 2:
+        if n % 2:
+            return 4*n+2+prime_to_p(n-1)
+        return 4*n+1+2*prime_to_p(n)
+    if n % p == 0:
+        return 5*n+1+prime_to_p(n)
+    if (n-1) % p == 0:
+        return 6*n
+    return 6*n+1
+
+
+def check_orders():
+    count = 0
+    for p, largest in ((2, 11), (3, 10), (5, 6)):
+        for n in range(2, largest+1):
+            value = count_points(n, p)
+            dim = 2*len(basis(n))-predicted_codimension(n, p)
+            expected = gcd(p-1, n*(n-1))*p**dim
+            assert value == expected, (p, n, value, expected)
+            count += 1
+    print(f"Verified {count} group orders by direct finite-field counting.")
+
+
 if __name__ == "__main__":
-    for n in range(2, 8):
-        value = binary_automorphisms(n)
-        odd_part = n if n % 2 == 0 else n-1
-        while odd_part % 2 == 0:
-            odd_part //= 2
-        codim = 4*n + (2+odd_part if n % 2 else 1+2*odd_part)
-        assert value == 2**(2*len(basis(n))-codim), (n, value)
-        print(f"Verified |Aut(A_{n})(F_2)| = 2^{value.bit_length()-1}.")
+    if not __debug__:
+        raise RuntimeError("Run without -O so that assertions are checked.")
+    check_ranks()
+    check_expansions()
+    check_orders()

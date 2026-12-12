@@ -12,7 +12,7 @@ and [Remark 7](https://arxiv.org/pdf/2604.04793v2#page=13) ask for dimensions of
 
 ## Results
 
-Write $\mathcal G=\underline{\operatorname{Aut}}_{k\text{-alg}}(A)$ for the automorphism scheme and $L=\dim_k A=n^2+6n+2$. Group dimension means dimension as a variety after extension to an algebraic closure. We retain the scheme structure when discussing smoothness or tangent spaces.
+Throughout let $\mathfrak m=(x,y)$, $z=y^{2n+1}$ and $s=y^{2n+2}$. Write $\mathcal G=\underline{\operatorname{Aut}}_{k\text{-alg}}(A)$ for the automorphism scheme and $L=\dim_k A=n^2+6n+2$. Group dimension means dimension as a variety after extension to an algebraic closure. We retain the scheme structure when discussing smoothness or tangent spaces.
 
 **Theorem 1.** If $p=0$ or $p\nmid n(n-1)$, then $\mathcal G$ is smooth and
 
@@ -20,13 +20,21 @@ $$
  \boxed{\dim\mathcal G=\dim_k\operatorname{Der}_k(A)=2n^2+6n+3.}
 $$
 
-**Theorem 2.** Suppose $k$ is algebraically closed of characteristic zero. Put $\mathfrak m=(x,y)$, $z=y^{2n+1}$ and $s=y^{2n+2}$. Every hyperplane complementary to the socle $ks$ in $\mathfrak m$ has a unique expression $U=\ker\ell$ with $\ell(s)=1$. Two such hyperplanes are conjugate if and only if
+**Theorem 2.** Suppose $k$ is algebraically closed of characteristic zero. Every hyperplane complementary to the socle $ks$ in $\mathfrak m$ has a unique expression $U=\ker\ell$ with $\ell(s)=1$. Two such hyperplanes are conjugate if and only if
 
 $$
  \boxed{\ell_1(z)^{n-1}=\ell_2(z)^{n-1}.}
 $$
 
-The same test classifies the corresponding nondegenerate additive hypersurfaces up to projective equivalence. The connected group acts transitively on each fiber of $\ell\mapsto\ell(z)$, and the invariant ring of the full group on the space of complements is $k[\ell(z)^{n-1}]$.
+The same test classifies the corresponding nondegenerate additive hypersurfaces up to projective equivalence. The identity component acts transitively on each fiber of $\ell\mapsto\ell(z)$, and the invariant ring of the full group on the space of complements is $k[\ell(z)^{n-1}]$.
+
+Explicit representatives are obtained from the basis $\mathcal B$ of Section 1 by taking
+
+$$
+ U_t=\operatorname{span}_k\big((\mathcal B\setminus\{1,z,s\})\cup\{z-ts\}\big),\qquad t\in k.
+$$
+
+They give hypersurfaces of degree $3n+1$ in $\mathbb P^{L-1}$, with parameters identified exactly when $t_1^{n-1}=t_2^{n-1}$. In particular the algebra $A_2$ gives a full affine line of pairwise projectively inequivalent degree-seven hypersurfaces in $\mathbb P^{17}$.
 
 **Theorem 3.** In all characteristics put
 $R=2L-\dim_k\operatorname{Der}_k(A)$ and $S=2L-\dim\mathcal G$.
@@ -46,7 +54,7 @@ $$
  |\mathcal G(\mathbb F_q)|=\gcd(q-1,n(n-1))\,q^{2L-S}.
 $$
 
-Sections 1–3 prove the two results in the characteristics of the original questions, with the geometric assertion restricted to characteristic zero. Sections 4–6 give the calculations in the other characteristics and prove the component and counting assertions.
+Sections 1–3 prove Theorems 1 and 2. Sections 4–6 give the uniform substitution formulas, prove the component and counting assertions, and handle the exceptional characteristics.
 
 ## 1. Two principal ideals
 
@@ -56,16 +64,18 @@ We use the monomial basis and socle from [Avdeev and Zaitseva, Proposition 1, Co
 * $2\le j\le n+2$ and $0\le i<n$,
 * $n+3\le j\le 2n+2$ and $i=0$.
 
-For computations use $x^ny^2=y^{n+2}$, $x^{2n+1}=xy^{n+1}$ and
+Write $\mathcal B$ for this basis. For computations use $x^ny^2=y^{n+2}$, $x^{2n+1}=xy^{n+1}$ and
 
 $$
  xy^{n+3}=x^{2n+1}y^2=x^{3n+1}=0,\qquad
  x^{3n}=z,\qquad x^{2n}y^2=x^{3n}y=s.
 $$
 
+These identities give $\mathfrak m^{3n+1}=ks$ and $\mathfrak m^{3n+2}=0$. Indeed the only surviving monomial of degree at least $3n+1$ is $x^{3n}y$. Monomials with $y$ exponent at least two vanish in that range by $x^{2n+1}y^2=x^{n+1}y^3=xy^{n+3}=y^{2n+3}=0$.
+
 In fact $y^{2n+3}$ is redundant in the local presentation. Modulo $F,G$ we have $xy^{n+3}=xy^{2n+2}$, so $xy^{n+3}=0$ at the origin since $1-y^{n-1}$ is a unit. Multiplying by $x^{n-1}$ gives $y^{2n+3}=0$. This argument works for any nilpotent substituted $Y$ and also over the dual numbers near the identity. Thus the two relations $F,G$ suffice for the tangent calculation and for testing substitutions in $\mathfrak m$.
 
-Set $H=y^{n+2}$ and $T=xy^{n+1}$. Multiplication by these elements identifies their principal ideals with the following quotients as $A$-modules:
+Set $H=y^{n+2}$ and $T=xy^{n+1}$. Multiplication by $H$ and $T$ identifies the modules $(H)$ and $(T)$ with $P$ and $Q$, respectively, where
 
 $$
  P=A/\operatorname{ann}(H)=k[x,y]/(xy,x^n-y^n),\qquad
@@ -102,7 +112,7 @@ $$
 
 The scalar determinant is $n(n-1)$. Under the hypotheses of Theorem 1 this gives the entire space $(H)\oplus(T)$, of dimension $4n$.
 
-Modulo this space there are $2n+1$ further independent columns. In the first row the inputs $(y^j,0)$ for $0\le j<n$ have pivots $x^{n-1}y^{j+2}$ with coefficient $n$. The inputs $(0,x^i)$ for $0\le i\le n$ have pivots $x^{n+i}y$ with coefficient $2$. The latter pivots occur only in their respective columns, so one can eliminate those columns first. Both coefficients are nonzero. All remaining inputs modulo $(x)\oplus(y)$ have $u$ divisible by $y^n$ or $v$ divisible by $x^{n+1}$ in the respective coordinate, and their images belong to $(H)\oplus(T)$ by the relations in Section 1. This proves $\operatorname{rank}J=6n+1$.
+Modulo this space there are $2n+1$ further independent columns. In the first row the inputs $(y^j,0)$ for $0\le j<n$ have pivots $x^{n-1}y^{j+2}$ with coefficient $n$. The inputs $(0,x^i)$ for $0\le i\le n$ have pivots $x^{n+i}y$ with coefficient $2$. The latter pivots occur only in their respective columns, so one can eliminate those columns first. Both coefficients are nonzero. The remaining basis inputs modulo $(x)\oplus(y)$ are $(y^j,0)$ for $j=n,n+1$ and $(0,x^i)$ for $n+1\le i\le 2n$. Their images belong to $(H)\oplus(T)$ by the relations in Section 1. This proves $\operatorname{rank}J=6n+1$.
 
 To check the group dimension independently of separability, restrict the substitutions $(X,Y)$ to
 
@@ -117,9 +127,9 @@ This costs $2n+1$ linear conditions in $A^2$. Throughout this space, $F(X,Y)\in 
 
 Assume now that $k$ is algebraically closed of characteristic zero. We first determine the common kernel $C$ of all derivations on $\mathfrak m$.
 
-By [Avdeev and Zaitseva, Theorem 1 and Remark 4](https://arxiv.org/pdf/2604.04793v2#page=11), the linear part of an automorphism is $(x,y)\mapsto(\lambda x,\lambda^n y)$ with $\lambda^{n(n-1)}=1$, and the line $kz$ is invariant. The scalar on $z$ is $\lambda^{n(2n+1)}$ as follows also from their proof. Since $zx=z\mathfrak m^2=0$ and $zy=s$, the scalar on $s$ is $\lambda^n$ times the scalar on $z$. In particular both vectors are fixed by the identity component. By smoothness, $z,s\in C$.
+By [Avdeev and Zaitseva, Theorem 1 and Remark 4](https://arxiv.org/pdf/2604.04793v2#page=11), the linear part of an automorphism is $(x,y)\mapsto(\lambda x,\lambda^n y)$ with $\lambda^{n(n-1)}=1$, and the line $kz$ is invariant. Their proof gives the scalar $\lambda^{3n}=\lambda^{n(2n+1)}$ on $z$. Since $zx=z\mathfrak m^2=0$ and $zy=s$, the scalar on $s$ is $\lambda^n$ times the scalar on $z$. In particular both vectors are fixed by the identity component. Differentiating this action gives $z,s\in C$.
 
-For the converse apply (1) to the following two sets of derivations:
+To bound $C$ from above, use the two families of derivations obtained from (1) by taking
 
 $$
  (u,v)=(x\gamma,y\gamma),\quad \gamma\in\operatorname{ann}(T),
@@ -127,7 +137,7 @@ $$
  (u,v)=((n+1)x\eta,2ny\eta),\quad \eta\in\operatorname{ann}(H).
 $$
 
-On a fixed basis expansion of $f\in C$ let $E$ multiply the coefficient of $x^iy^j$ by $i+j$, and let $E'$ multiply it by $(n+1)i+2nj$. The two tests give $Ef\in(T)$ and $E'f\in(H)$ by double annihilation. Indeed, the pairing $(a,b)\mapsto \rho(ab)$ for any linear functional $\rho$ nonzero on $s$ is perfect because every nonzero ideal contains $ks$. The annihilator of an ideal is its orthogonal complement for this pairing. Both operators have nonzero weights on every nonconstant monomial, and both ideals are spanned by basis monomials. Thus $f\in(H)\cap(T)$.
+In the monomial basis of Section 1 let $E$ multiply the coefficient of $x^iy^j$ by $i+j$, and let $E'$ multiply it by $(n+1)i+2nj$. For $f\in C$ the two tests give $Ef\in(T)$ and $E'f\in(H)$ by double annihilation. Indeed, the pairing $(a,b)\mapsto \rho(ab)$ for any linear functional $\rho$ nonzero on $s$ is perfect because every nonzero ideal contains $ks$. The annihilator of an ideal is its orthogonal complement for this pairing. Both operators have nonzero weights on every nonconstant monomial, and both ideals are spanned by basis monomials. Thus $f\in(H)\cap(T)$.
 
 One more derivation separates all the $w_i$ except $s$. Take
 
@@ -137,7 +147,7 @@ $$
  D(x)=x\alpha,\qquad D(y)=y\beta+x^{n+1}.
 $$
 
-In fact $J(0,x^{n+1})=(2xH,-\mathbf 1_{n=2}3xyT)$, canceled by (1). For $1\le i<n$, using $x^{i+n+1}y^{n+1}=0$ gives
+In fact $J(0,x^{n+1})=(2xH,-3\mathbf 1_{n=2}\,xyT)$, canceled by (1). For $1\le i<n$, using $x^{i+n+1}y^{n+1}=0$ gives
 
 $$
  D(w_i)=\left(\frac{2i(n+1)}{n(n-1)}+\frac{4(n+2)}{n-1}\right) w_{i+1}.
@@ -145,26 +155,26 @@ $$
 
 These images are independent, proving $C=kz\oplus ks$.
 
-We use the tangent argument for [moduli of socle complements](README.md) with the explicit two-dimensional space of constants computed above. For $n=2$ the invariant below specializes to the value $\ell(y^5)$ itself. The exponent in the quotient matters for $n>2$.
+We use the tangent argument for [moduli of socle complements](README.md) with the explicit two-dimensional space of constants computed above.
 
-Let $\mathcal H=\{\ell\in\mathfrak m^*:\ell(s)=1\}$. The tangent space to a fiber of $\ell\mapsto\ell(z)$ consists of functionals vanishing on $C$. At any $\ell$, the image of the infinitesimal action of the identity component consists of $-\ell\circ D$, since this component fixes $s$. The annihilator of this image in $\mathfrak m$ is exactly $C$. Indeed, if $\ell(Df)=0$ for every $D$, the same argument with $aD$ for all $a\in A$ gives $\ell(aDf)=0$ for every $a$. Extend $\ell$ arbitrarily to $A$ and apply the perfect pairing to conclude $Df=0$. Hence the orbit fills the tangent space of the fiber. Its dimension equals that of the fiber, and a locally closed orbit of full dimension is open in this irreducible affine space. All orbits in the fiber are therefore open, so the fiber is one orbit.
+Let $\mathcal H=\{\ell\in\mathfrak m^*:\ell(s)=1\}$. The tangent space to a fiber of $\ell\mapsto\ell(z)$ consists of functionals vanishing on $C$. At any $\ell$, the image of the infinitesimal action of the identity component consists of $-\ell\circ D$, since this component fixes $s$. The annihilator of this image in $\mathfrak m$ is exactly $C$. Indeed, if $\ell(Df)=0$ for every $D$, taking $aD$ for all $a\in A$ gives $\ell(aDf)=0$ for every $a$. Extend $\ell$ arbitrarily to $A$ and apply the perfect pairing to conclude $Df=0$. Thus the differential of the orbit map surjects onto the tangent space of the fiber. Since the characteristic is zero, the orbit has that same dimension. A locally closed orbit of full dimension is open in this irreducible affine space. All orbits in the fiber are therefore open, so the fiber is one orbit.
 
-Under the normalized contragredient action of the full group the coordinate $\ell(z)$ is multiplied by $\lambda^n$. All these scalars occur, since the diagonal substitutions above preserve the relations. They form precisely $\mu_{n-1}(k)$. The invariant ring follows by restricting invariant polynomials to a linear section of the fiber projection and then taking these finite invariants.
+For an automorphism $\phi$ the action on functionals is $\ell\mapsto(\ell\circ\phi^{-1})/\ell(\phi^{-1}s)$. Thus the coordinate $\ell(z)$ is multiplied by $\lambda^n$. All these scalars occur, since the diagonal substitutions above preserve the relations. They form precisely $\mu_{n-1}(k)$. The invariant ring follows by restricting invariant polynomials to an affine-linear section of the fiber projection and then taking these finite invariants.
 
-Finally $U=\ker\ell$ generates $A$ since $s\in\mathfrak m^2$. The closure of $\{[\exp u]:u\in U\}$ in $\mathbb P(A)$ is a nondegenerate hypersurface with an induced additive action. By [Arzhantsev and Zaitseva, Theorems 2.6, 2.30 and 2.32](https://arxiv.org/pdf/2008.09828#page=38), isomorphism of the pairs is equivalent here to projective equivalence of the hypersurfaces. In the reverse direction, transporting an action along a projective equivalence and applying uniqueness is essential. This proves Theorem 2.
+Finally $U=\ker\ell$ generates $A$ since $s\in\mathfrak m^2$. The closure of $\{[\exp u]:u\in U\}$ in $\mathbb P(A)$ is a nondegenerate hypersurface with an induced additive action. By [Arzhantsev and Zaitseva, Theorems 2.6, 2.30 and 2.32](https://arxiv.org/pdf/2008.09828#page=38), isomorphism of the pairs is equivalent here to projective equivalence of the hypersurfaces. In the reverse direction, transporting an action along a projective equivalence and applying uniqueness is essential. The degree equals the socle degree $3n+1$ by their Theorem 2.30. For $U_t$ the normalized functional has $\ell(z)=t$, so the stated representatives exhaust the possibilities. This proves Theorem 2.
 
 ## 4. Substitutions in arbitrary characteristic
 
-We now compute the reduced group over an algebraic closure. All arguments concerning its **points** below also work over the original field. Put
+We now compute the reduced group over an algebraic closure. The substitutions for field-valued points work over the original field as well. In particular we do not impose the ensuing restrictions on infinitesimal automorphisms. Put
 
 $$
- b_*= \begin{cases}n+1 & p\ne 2,\\ n & p=2.\end{cases}
+ \nu= \begin{cases}n+1 & p\ne 2,\\ n & p=2.\end{cases}
 $$
 
 **Claim.** Every automorphism satisfies
 
 $$
- X\in (x,y^n),\qquad Y\in(y,x^{b_*}).
+ X\in (x,y^n),\qquad Y\in(y,x^{\nu}).
  \tag{3}
 $$
 
@@ -173,27 +183,27 @@ First the linear parts $X_1,Y_1$ are diagonal. The lowest homogeneous piece $X_1
 Use the basis of Section 1 to write
 
 $$
- X=xA_0+u(y),\qquad Y=yB_0+v(x)
+ X=x\alpha+u(y),\qquad Y=y\beta+v(x)
 $$
 
-with $A_0,B_0$ units and $u,v$ of order at least two, of degrees at most $n+1,2n$ respectively. Write $t=\operatorname{ord}_x v$, treating the zero polynomial as having infinite order. Reduce $F(X,Y)=0$ modulo $y^2$, where $x^{2n+1}=0$. In the constant coefficient in $y$, the factor $X^n-Y^n$ starts with a nonzero multiple of $x^n$. Thus $n+2t\ge 2n+1$. If $p\ne 2$, the coefficient of $y$ in $Y^2(X^n-Y^n)$ has leading term of order $n+t$ whenever $n+t\le 2n$. Indeed the term from differentiating the second factor has order at least $n-1+2t>n+t$. Hence $t\ge n+1$ for $p\ne 2$.
+with $\alpha,\beta$ units and $u,v$ of order at least two, of degrees at most $n+1,2n$ respectively. Write $t=\operatorname{ord}_x v$, treating the zero polynomial as having infinite order. Reduce $F(X,Y)=0$ modulo $y^2$, where $x^{2n+1}=0$. In the constant coefficient in $y$, the factor $X^n-Y^n$ starts with a nonzero multiple of $x^n$. Thus $n+2t\ge 2n+1$. If $p\ne 2$, the coefficient of $y$ in $Y^2(X^n-Y^n)$ has leading term of order $n+t$ whenever $n+t\le 2n$. Indeed the term from differentiating the second factor has order at least $n-1+2t>n+t$. Hence $t\ge n+1$ for $p\ne 2$.
 
 For $p=2$ and $n$ even, work modulo $(H)$. Here $y^{n+2}=x^ny^2=0$ and $x^{2n+1}=xy^{n+1}$. The polynomial $Y^2(X^n-Y^n)$ is a square before reduction. If $t<n$, its pure $x$ part starts in degree $n+2t$ between $2n+1$ and $3n-2$. This gives the nonzero term $x^{2t-n}y^{n+1}$. A term already containing $y$ cannot contribute to this odd $y$ degree, since it starts in even $y$ degree and a reduction by $x^{2n+1}$ would kill it. This proves $t\ge n$ in this case.
 
-We next show $u\in (y^n)$ in all cases. Modulo $(T)$ we have $x^{2n+1}=xy^{n+1}=y^{2n+1}=0$. Every monomial of degree at least $2n+1$ vanishes there except possibly $x^{2n}y$, by the basis and the reduction $x^ny^2=y^{n+2}$. The latter monomial cannot appear in $X^{2n+1}$ by diagonality. Consequently $XY^{n+1}=0$ in this quotient. Terms with two or more factors $v$ have $x$ degree at least $2t\ge n+1$. With $y$ degree at least two they vanish by $x^{n+1}y^2=0$ modulo $(T)$, and with $y$ degree at most one they have at least $n$ factors $v$ and $x$ degree at least $nt$. Here $nt\ge 2n+1$ if $n\ge 3$ and $t\ge 3$. For $t=2$ the only possibilities are $n=2,3$ and $p=2$. With exactly $n$ factors $v$, the extra factor $X$ supplies either another $x$ or at least two more $y$'s, and with $n+1$ factors $v$ the $x$ degree already suffices. Terms with one factor $v$ vanish as well, since $t\ge n$ gives $x^ny^n=y^{2n}$ annihilated by $X$ modulo $(T)$, and in the remaining case $p=2$, $n$ odd, the coefficient $n+1$ vanishes. We obtain $u(y)y^{n+1}B_0^{n+1}=0$ modulo $(T)$, as desired since the pure powers through $y^{2n}$ survive independently.
+We next show $u\in (y^n)$ in all cases. Modulo $(T)$ we have $x^{2n+1}=xy^{n+1}=y^{2n+1}=0$. Every monomial of degree at least $2n+1$ vanishes there except possibly $x^{2n}y$, by the basis and the reduction $x^ny^2=y^{n+2}$. The latter monomial cannot appear in $X^{2n+1}$ by diagonality. Consequently $XY^{n+1}=0$ in this quotient. Terms with two or more factors $v$ have $x$ degree at least $2t\ge n+1$. With $y$ degree at least two they vanish by $x^{n+1}y^2=0$ modulo $(T)$, and with $y$ degree at most one they have at least $n$ factors $v$. With exactly $n$ such factors, $X$ must contribute a factor of $x$ since the remaining $y\beta$ already contributes one $y$. This gives $x$ degree at least $nt+1\ge 2n+1$. With $n+1$ factors $v$ the bound $(n+1)t\ge 2n+2$ suffices. Terms with one factor $v$ vanish as well, since $t\ge n$ gives $x^ny^n=y^{2n}$ annihilated by $X$ modulo $(T)$, and in the remaining case $p=2$, $n$ odd, the coefficient $n+1$ vanishes. We obtain $u(y)y^{n+1}\beta^{n+1}=0$ modulo $(T)$, as desired since the pure powers through $y^{2n}$ survive independently.
 
-It remains to show $t\ge n$ for $p=2$ and $n$ odd. Assume $t<n$. Modulo $(H)$ the product $X^nY^2$ equals $x^n A_0^n v^2$. Indeed any term involving $u$ either has $y$ degree at least $n+2$ or has $y$ degree at least $n$ and $x$ degree at least $2t\ge n+1$. The first surviving term of $x^n A_0^n v^2$ after reduction is a nonzero multiple of $x^{2t-n}y^{n+1}$. In $Y^{n+2}$ the term with a single $v$ has $x$ degree at least $t>2t-n$ before reduction and already contains $y^{n+1}$. Terms with at least two $v$'s and $y$ degree at least two vanish by $x^ny^2=0$. Those of lower $y$ degree involve at least $n+1$ factors $v$ and have $x$ degree at least $(n+1)t>2n+1$. A term containing one $y$ then dies, and the term $v^{n+2}$ vanishes by $(n+2)t>3n$ for $n\ge3$, $2t\ge n+1$. No cancellation is possible. This proves (3).
+It remains to show $t\ge n$ for $p=2$ and $n$ odd. Assume $t<n$. Modulo $(H)$ the product $X^nY^2$ equals $x^n \alpha^n v^2$. Indeed any term involving $u$ either has $y$ degree at least $n+2$ or has $y$ degree at least $n$ and $x$ degree at least $2t\ge n+1$. The first surviving term of $x^n \alpha^n v^2$ after reduction is a nonzero multiple of $x^{2t-n}y^{n+1}$. In $Y^{n+2}$ the term with a single $v$ has $x$ degree at least $t>2t-n$ before reduction and already contains $y^{n+1}$. Terms with at least two $v$'s and $y$ degree at least two vanish by $x^ny^2=0$. Those of lower $y$ degree involve at least $n+1$ factors $v$ and have $x$ degree at least $(n+1)t>2n+1$. A term containing one $y$ then dies, and the term $v^{n+2}$ vanishes by $(n+2)t>3n$ for $n\ge3$, $2t\ge n+1$. No cancellation is possible. This proves (3).
 
 ### Unit parameters and exact equations
 
 Use redundant parameters $h,b\in A^\times$, $c,d\in A$ with
 
 $$
- M=x+y^n c,\qquad N=y+x^{b_*}d,\qquad
+ M=x+y^n c,\qquad N=y+x^{\nu}d,\qquad
  X=hbM,\qquad Y=bN.
 $$
 
-These parameters cover the open part of (3) where the linear coefficients are nonzero. After the invertible change $(h,b,c,d)\mapsto(hb,b,hbc,bd)$, the map to $(X,Y)$ is linear, restricted to an open set pulled back from the target. It is therefore a product projection with an affine space as fiber, by choosing a linear splitting. We may count codimensions in these parameters, adding $n+b_*$ for (3).
+These parameters cover the open part of (3) where the linear coefficients are nonzero. After the invertible change $(h,b,c,d)\mapsto(hb,b,hbc,bd)$, the map to $(X,Y)$ is linear, restricted to an open set pulled back from the target. It is therefore a product projection with an affine space as fiber, by choosing a linear splitting. We may count codimensions in these parameters, adding $n+\nu$ for (3).
 
 Put $\delta=\mathbf 1_{n=2}$. The equations in the parameters are
 
@@ -217,20 +227,20 @@ $$
 \end{aligned}
 $$
 
-Here is a verification. In $A$ the four products $M^nN^2,N^{n+2},M^{2n+1},MN^{n+1}$ equal $HP_1,HP_2,TQ_1,TQ_2$ respectively, with arbitrary lifts of the factors. To see the truncations, index a term by $(i,j)$, the numbers of occurrences of $y^nc,x^{b_*}d$ in $M^aN^e$. Its monomial factor is
+Here is a verification. In $A$ the four products $M^nN^2,N^{n+2},M^{2n+1},MN^{n+1}$ equal $HP_1,HP_2,TQ_1,TQ_2$ respectively, with arbitrary lifts of the factors. To see the truncations, index a term by $(i,j)$, the numbers of occurrences of $y^nc,x^{\nu}d$ in $M^aN^e$. Its monomial factor is
 
 $$
- x^{a-i+b_*j} y^{ni+e-j}.
+ x^{a-i+\nu j} y^{ni+e-j}.
 $$
 
-In addition to $(0,0)$ the following list contains every possible contribution with nonzero coefficient. Entries marked by a star occur only when $n=2$.
+In addition to $(0,0)$ the table lists all terms that can survive. Entries marked by a star occur only when $n=2$.
 
 | Product | $p\ne 2$ | $p=2$ |
 | --- | --- | --- |
-| $M^nN^2$ | $(1,0),(2,0)^*,(0,1)$ | $(1,0),(2,0)^*,(0,2)$ |
+| $M^nN^2$ | $(1,0),(2,0)^{\ast},(0,1)$ | $(1,0),(2,0)^{\ast},(0,2)$ |
 | $N^{n+2}$ | none | $(0,1)$ |
-| $M^{2n+1}$ | $(1,0)^*$ | $(1,0)^*$ |
-| $MN^{n+1}$ | $(1,0),(0,1)^*$ | $(1,0),(0,1)^*,(1,1)^*,(0,2)^*$ |
+| $M^{2n+1}$ | $(1,0)^{\ast}$ | $(1,0)^{\ast}$ |
+| $MN^{n+1}$ | $(1,0),(0,1)^{\ast}$ | $(1,0),(0,1)^{\ast},(1,1)^{\ast},(0,2)^{\ast}$ |
 
 Indeed the factor vanishes if its exponent pair dominates any of $(0,2n+3),(1,n+3),(n+1,3),(2n+1,2),(3n+1,0)$ coordinatewise, by Section 1. Applying these five tests gives the table after omitting terms with zero binomial coefficient in characteristic two. For instance in $N^{n+2}$ at $n=2$, $p=2$, the extra candidate terms have coefficients $\binom42$ and $\binom43$, both zero. Multiplying the surviving terms by $\binom ai\binom ej c^i d^j$ gives the four stated expressions. Canceling the units in $F(X,Y)$ and $G(X,Y)$ and using the annihilators gives (4).
 
@@ -273,10 +283,10 @@ In every case, for fixed admissible scalar parts the reduced parameter space is 
 
 ## 6. Tangent dimensions in the exceptional characteristics
 
-For odd $p$, first restrict $J$ to the linear subspace (2). Its image there lies in $(H)\oplus(T)$ by Section 4. In the parameters of (4), at $(h,b,c,d)=(1,1,0,0)$ and with tangent variables $a,b',c',d'$, the map to $P\oplus Q$ is
+For odd $p$ dividing $n(n-1)$, first restrict $J$ to the linear subspace (2). Its image there lies in $(H)\oplus(T)$ by Section 4. In the parameters of (4), at $(h,b,c,d)=(1,1,0,0)$ and with tangent variables $a,b',c',d'$, the map to $P\oplus Q$ is
 
 $$
- \big(n a+n x^{n-1} c'+2x d',\
+ \big(n a+n x^{n-1} c'+2x d',\quad
  2n a+(n-1)b'-x^{n-1}c'\big).
  \tag{5}
 $$
@@ -299,7 +309,9 @@ The difference $S-R$ is positive in every exceptional case. Since $\operatorname
 
 The geometric classification concerns the fixed algebra $A_n$ and projective equivalence in the ambient projective space. It makes no assertion about abstract isomorphism of the underlying varieties. The positive-characteristic results concern automorphisms and derivations of the algebras. The argument with exponentials and complementary hyperplanes is confined to characteristic zero.
 
-Run `python3 check_avdeev_zaitseva.py` with Python 3.10 or later. It checks the original three-relation Jacobian by sparse elimination for $2\le n\le30$ over $\mathbb Q$ and every prime field through $31$. It also verifies the four product expansions of Section 4 for $2\le n\le100$ with independent indeterminates $c,d$, both over $\mathbb Z$ for $b_*=n+1$ and over $\mathbb F_2$ for $b_*=n$. It also counts all automorphisms over $\mathbb F_2$ for $2\le n\le7$ from the original relations and the linear determinant condition. These finite tests do not certify component counts or the orbit argument.
+Run `python3 check_avdeev_zaitseva.py` with Python 3.10 or later. It checks the original three-relation Jacobian by sparse elimination for $2\le n\le30$ over $\mathbb Q$ and every prime field through $31$. It also verifies the four product expansions of Section 4 for $2\le n\le100$ with independent indeterminates $c,d$, both over $\mathbb Z$ for $\nu=n+1$ and over $\mathbb F_2$ for $\nu=n$.
+
+There is a separate check of the order formula over prime fields. Starting with arbitrary $X,Y\in\mathfrak m$, the script imposes the three defining relations and requires the linear determinant raised to $p-1$ to equal one. It counts solutions by linear elimination and branching on individual coefficients without using (3) or (4). The ranges are $2\le n\le11$ over $\mathbb F_2$, $2\le n\le10$ over $\mathbb F_3$ and $2\le n\le6$ over $\mathbb F_5$. These tests are finite and do not certify the orbit argument or the general dimension formulas.
 
 ## References
 
