@@ -114,3 +114,12 @@ For a Lie algebra over $k$ one may compute $E$ using $\bigwedge_k^2 H$ and takin
 For $k=\mathbb F_{p^r}$ and finite dimension, the group computation in (3) therefore amounts to enumerating $\mathbb F_p$-subspaces of $P$ of codimension $\dim_{\mathbb F_p}Z$ and excluding those containing a nonzero difference from a common fiber. The target of a bracket-preserving bijection is an arbitrary Lie ring, so restricting this search to $k$-linear subspaces would require an additional argument.
 
 As a useful special case, suppose $R$ has width one and $L$ is injective. Then $L$ identifies $E$ with $R$ and every $\Sigma_t$ is already the full fiber. No nonzero subgroup of $P$ can pass the injection test. This recovers the finite-dimensional result over algebraically closed fields, since [the bilinear-map lemma and the exterior-square calculation](central-maps.md) applied to $H\times H\to R$ give exactly this injectivity. In the centerless case the first tests suffice.
+
+## 8. Two finite checks against known theorems
+
+Run `python3 check_criterion.py` with assertions enabled in this directory. The [script](check_criterion.py) uses a basis with the center last, checks its dimension by the rank of the adjoint map, then visits every ordered pair of central cosets. It forms the exterior relations by comparing each wedge with the first one giving the same bracket. Jacobi relations on basis triples suffice by trilinearity and alternation.
+
+* For $\mathfrak{sch}_1(\mathbb F_3)$ there are 705 bracket values among 729 elements. Of 243 central cosets, 219 are full and 24 miss one point. Here $\dim E=6$, $\dim P=1$. Case A gives UA since the only subgroup of index three in $P$ is zero. This recovers the exceptional UA example without width one from [Sosnov, Theorem 1.1](https://arxiv.org/pdf/2611.16812#page=1).
+* For $\mathfrak{gl}_3(\mathbb F_2)$ all 256 central cosets miss one point. The derived algebra has dimension eight, $\dim E=8$ and $P=0$. Case B gives UA, in agreement with [Sosnov, Theorem A](https://arxiv.org/pdf/2606.08201#page=2).
+
+These two UA conclusions are known. They test different branches of the criterion.
