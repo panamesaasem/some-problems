@@ -1,17 +1,17 @@
-# Finite generation for torus-normalized subgroups in type $A_6$ and a reduction in type $A_7$
+# Finite generation for torus-normalized subgroups in types $A_6$ and $A_7$
 
 **Working proof.** Throughout, $k$ is algebraically closed of characteristic zero. Call a subgroup $H$ of a connected reductive group $G$ good if $k[X]^H$ is finitely generated for every affine $G$-variety $X$.
 
-**Theorem.** For $G=\mathrm{SL}_n$ and $n\le 7$, every closed subgroup normalized by a maximal torus is good. For $n=8$ it suffices to settle the single subgroup
+**Theorem.** For $G=\mathrm{SL}_n$ and $n\le 8$, every closed subgroup normalized by a maximal torus is good. The only subgroup left by the discrete tests at $n=8$ is
 $$
  H_*=\left\{\begin{pmatrix} I_4&M\\0&I_4\end{pmatrix}
                     \ \middle|\ M_{ii}=0\ \text{for all }i\right\}.
 $$
-More precisely, the only case left by this proof is when the unipotent radical of the identity component is conjugate to $H_*$, up to duality. The assertion for $n\le7$ also holds for connected reductive groups with all simple factors of these types.
+The [four-pair crown argument](crown.md) proves goodness of this subgroup. The assertion for $n\le8$ also holds for connected reductive groups whose simple factors have types $A_1$ through $A_7$.
 
-This is a finite, computer-assisted proof. The data in [towers.txt](towers.txt) consist of integers. [check.py](check.py) verifies the certificates and the coverage independently of the search. No numerical optimization is needed for verification. The case $H_*$ is left undecided.
+This is a finite, computer-assisted proof. The data in [towers.txt](towers.txt) consist of integers. [check.py](check.py) verifies the certificates and the coverage independently of the search. No numerical optimization is needed for verification. The column “Left” counts classes after the discrete tests alone. Section 6 explains why the proof for $H_*$ uses divisors that need not be invariant. A [companion note](../classical.md) treats selected classes in types $B_4$ and $C_4$.
 
-The question is the Popov–Pommerening conjecture. [Tan, Theorem on p. 611](https://doi.org/10.1090/S0002-9939-1989-0969528-5) treated $A_n$ for $n\le4$. [Gorodilova, Theorem 2, printed p. 28](https://www.mathnet.ru/ConfLogos/2661/2661-Abstracts.pdf#page=29) announced the $A_5$ case in 2026. See also the [LATG seminar](https://www.mathnet.ru/php/seminars.phtml?option_lang=eng&presentid=50858) and [Bérczi, Theorems 1.2–1.3](https://doi.org/10.1112/S0010437X17007473) for context. We include the lower ranks in the proof. No priority claim is intended.
+The question is the Popov–Pommerening conjecture. [Tan, Proc. AMS 106 (1989), 611–616](https://doi.org/10.1090/S0002-9939-1989-0969528-5) treated $A_n$ for $n\le4$. [Gorodilova, Theorem 2, printed p. 28](https://www.mathnet.ru/ConfLogos/2661/2661-Abstracts.pdf#page=29) announced the $A_5$ case in 2026. See also the [LATG seminar](https://www.mathnet.ru/php/seminars.phtml?option_lang=eng&presentid=50858) and [Bérczi, Theorems 1.2–1.3](https://doi.org/10.1112/S0010437X17007473) for context. We include the lower ranks in the proof. No priority claim is intended.
 
 ## 1. Reductions
 
@@ -23,7 +23,7 @@ We work over $\mathbb C$ for the geometric arguments. For each of the split grou
 $$
  k[X]^H\simeq (k[X]\otimes k[G]^H)^G
 $$
-by $f\mapsto ((x,g)\mapsto f(g^{-1}x))$ with inverse evaluation at $g=1$. The group on the right acts by simultaneous left translations, so reductive invariant theory applies.
+by $f\mapsto ((x,g)\mapsto f(g^{-1}x))$ with inverse evaluation at $g=1$. The group on the right acts diagonally on the variety and by left translations on the group factor, so reductive invariant theory applies.
 
 ### The compactification criterion
 
@@ -64,7 +64,7 @@ The diagonal divisors have simple normal crossings since each new one is a secti
 
 ## 3. Extra divisors
 
-The following strengthening is used only in dimension eight. Consider two labels $U,V$ of size $r$ whose symmetric difference has size two. Suppose the common label $W$ is either their intersection or their union. Require both $U$ and $W$ to occur before the step creating $V$. We can spend a positive rational amount $a$ on the class
+The following strengthening is used only in dimension eight. Consider two labels $U,V$ of size $r$ whose symmetric difference has size two. Suppose the common label $W$ is either their intersection or their union. Require both $U$ and $W$ to occur before the step creating $V$. We may assign a positive rational coefficient $a$ to the class
 $$
  h_U+h_V-h_W. \tag{2}
 $$
@@ -80,7 +80,7 @@ where $w$ generates $\det W$. The map is independent of the choices and its comp
 
 We give the singularity argument since simultaneous coincidences can occur. Give each resulting linear system the indicated exponent $a$, and each diagonal system the exponent $1-t$. A system here is a finite list of sections and its norm is the Euclidean norm of their local values in a smooth Hermitian metric. On a projective-line fibre of the step creating $V$, every system assigned to this step restricts to sections of $\mathcal O(1)$ and is never the zero list identically. Indeed at most one point of the fibre can equal the already fixed $U$, and a diagonal is a section. All these systems are defined on that stage.
 
-The product of the norms to the powers $-2a$ (including the diagonal exponent) is locally integrable on the whole tower. To see this, integrate in reverse order of the steps. Over relatively compact local trivializations of a stage, with compact sets covering its base, use standard metrics on the fibre up to bounded positive factors. For each list some linear form has coefficient norm bounded below uniformly, by compactness and nonvanishing of the list as a system on every fibre. The integral of its norm to the power $-2b$ on $\mathbb P^1$ is uniformly bounded for $b<1$, by unitary invariance and integrability of $|z|^{-2b}$ at zero. If the total exponent at this stage is $b>0$, apply Hölder with exponents $b/a$ for the positive terms. Here $b<1$ by the spending rule. This bounds the fibre integral uniformly even when the zeros coincide. Earlier factors pull back from the base. Iteration proves the assertion.
+The product of the norms to the powers $-2a$ (including the diagonal exponent) is locally integrable on the whole tower. To see this, integrate in reverse order of the steps. Over relatively compact local trivializations of a stage, with compact sets covering its base, use standard metrics on the fibre up to bounded positive factors. For each list some linear form has coefficient norm bounded below uniformly, by compactness and nonvanishing of the list as a system on every fibre. The integral of its norm to the power $-2b$ on $\mathbb P^1$ is uniformly bounded for $b<1$, by unitary invariance and integrability of $|z|^{-2b}$ at zero. If the total exponent at this stage is $b>0$, apply Hölder with exponents $b/a$ for the positive terms. Here $b<1$ by the sum condition. This bounds the fibre integral uniformly even when the zeros coincide. Earlier factors pull back from the base. Iteration proves the assertion.
 
 On a simultaneous log resolution of the base ideals this integrability says precisely that the sum of the weighted orders is less than one plus the relative canonical coefficient at each divisor. This follows by including the squared absolute Jacobian in local coordinates. Choose a general member of each system. After the fixed parts on the resolution are removed, the moving parts are base point free and meet the resolved divisor with simple normal crossings by Bertini, successively. Every new coefficient is less than one. Thus the resulting effective rational divisor, including the diagonals, is klt. Formula (2) and the ampleness test finish the proof. $\square$
 
@@ -109,4 +109,22 @@ Run `python3 check.py` in the directory containing the integer data. Here is the
 
 **Certificate format.** A row begins with $n$ and a common positive denominator $d$. Bit $i-1$ represents vertex $i$. A triple $x,y,z$ replaces the label with mask $x$ by a new choice with mask $y$, retaining the old choice, and uses $t=z/d$. The intersection and union masks are the two bounding labels. A quadruple $u,v,w,h$ records (2) with $a=h/d$. The verifier uses integer coefficients scaled by $d$, checks every step and independently intersects the coordinate stabilizers. The data include four redundant towers on seven vertices covered by the smaller-block test. The complete proof for $n\le7$ uses only triples.
 
-The sole leftover tuple is $(0,0,0,0,7,11,13,14)$. Its four upper elements have as predecessors the four distinct three-element subsets of the lower four. Relabelling the upper four gives exactly $H_*$. This proves the theorem.
+The sole leftover tuple is $(0,0,0,0,7,11,13,14)$. Its four upper elements have as predecessors the four distinct three-element subsets of the lower four. Relabelling the upper four gives exactly $H_*$. Applying the [separate compactification argument](crown.md) completes the proof.
+
+## 6. A limitation of the direct compactification of the last case
+
+There is a simple compactification for $H_*$ on which **no effective $G$-invariant boundary** makes a log Fano pair. This observation concerns that model only.
+
+Write $V=\mathbb C^8$. Choose $J\in\mathrm{Gr}(4,V)$, four ordered hyperplanes $A_i$ in $J$, four ordered five-spaces $B_i$ containing $J$, and a four-space $C_i$ between each $A_i$ and $B_i$. The choices in each family are independent. This is a smooth projective tower of eight projective three-space bundles and four projective-line bundles over the Grassmannian. Use the same letters for the corresponding Plücker classes in formulas.
+
+The open conditions are independence of the four defining covectors of the $A_i$ in $J^*$, independence of the four lines $B_i/J$ in $V/J$, and $C_i\ne J$ for every $i$. They give the orbit $G/(TH_*)$. Indeed choose bases in $J$ and $V/J$ adapted to both ordered frames and lift the latter basis into the respective $C_i$, rescaling to fix the determinant. The stabilizer preserves both diagonal frames, and the lift condition kills exactly the diagonal entries of the upper right block. The prime divisors outside this orbit are the two frame determinants and the four diagonals. The frame degeneracy loci are irreducible by the ordinary rank-three matrix parametrization on the dense rank-three stratum, and all later choices are bundles.
+
+The determinant divisors have classes $\sum A_i-3J$ and $\sum B_i-3J$. For example, each annihilator line for $A_i$ has class $J-A_i$ and the wedge takes values in $\det J^*$ of class $J$. The second computation uses the lines $B_i/J$ of class $J-B_i$. The diagonal classes are $C_i+J-A_i-B_i$. The projective bundle tangent formula gives
+$$
+ -K=8J+\sum_i(4A_i-3J+4B_i-3J)+\sum_i(2C_i-A_i-B_i).
+$$
+Indeed the three-space bundles parametrize lines in $J^*$ and $V/J$, both of first Chern class $J$, and the relative hyperplane classes are $A_i-J$ and $B_i-J$.
+
+Fix a three-space $F$ inside a five-space $E$. Set all $A_i=F$ and $B_i=E$, keep the $C_i$ fixed between them, and vary $J$ along the pencil from $F$ to $E$. Only $J$ has positive degree, equal to one. Thus $-K$ has degree $-16$, each frame divisor degree $-3$, and each diagonal degree one. Every invariant effective boundary is supported on those six divisors by transitivity and connectedness. For a klt pair the two determinant coefficients are less than one, so even after subtracting the boundary the degree is less than $-10$. This rules out ampleness. It gives no obstruction to finite generation itself.
+
+In the [four-pair crown proof](crown.md), $S,L_i,R_i$ take the roles of $J,A_i,B_i$ here. The proof uses general members of linear systems associated to triples, and then perturbs the resulting log canonical pair to obtain a klt log Fano pair.
